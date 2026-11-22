@@ -53,6 +53,33 @@ abstract final class AppColors {
   static const Color unit3 = Color(0xFF13A89B);
   static const Color unit3Shadow = Color(0xFF0D8379);
 
+  static const Color transparent = Color(0x00000000);
+
+  static const Color lightLockedShadow = Color(0xFFC9D1C2);
+  static const Color lightLockedIcon = Color(0xFF7D8777);
+  static const Color darkLockedShadow = Color(0xFF1E271C);
+
+  static const Color unit1GuideBorder = Color(0xFF7FC23A);
+  static const Color unit2Label = Color(0xFFEDE9FF);
+  static const Color unit2GuideButton = Color(0xFF6A4FF0);
+  static const Color unit2GuideBorder = Color(0xFF9D8BFF);
+  static const Color darkUnit2Halo = Color(0xFF2A2350);
+  static const Color unit3Label = Color(0xFFDDF6F3);
+  static const Color unit3GuideButton = Color(0xFF0F968A);
+  static const Color unit3GuideBorder = Color(0xFF4CC9BC);
+  static const Color darkUnit3Halo = Color(0xFF123330);
+  static const Color darkUnit3Text = Color(0xFF5FD9CC);
+
+  static const Color navActiveBorderLight = Color(0xFF9ED35F);
+  static const Color darkStreakText = Color(0xFFFFA640);
+  static const Color darkHeartText = Color(0xFFFF7A8C);
+
+  static const Color lightTipBackground = Color(0xFFFFF4D6);
+  static const Color lightTipTitle = Color(0xFF6B4700);
+  static const Color lightTipBody = Color(0xFF4A3A10);
+  static const Color darkTipBackground = Color(0xFF2E2713);
+  static const Color darkTipBody = Color(0xFFE8DDBA);
+
   static const Color lightMascotBody = Color(0xFF58A700);
   static const Color darkMascotBody = Color(0xFF7ACC1E);
   static const Color lightMascotBelly = Color(0xFFC8EC8F);

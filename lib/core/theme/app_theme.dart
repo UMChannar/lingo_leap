@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lingo_leap/core/theme/app_colors.dart';
 import 'package:lingo_leap/core/theme/app_text.dart';
+import 'package:lingo_leap/core/theme/course_colors.dart';
 import 'package:lingo_leap/core/theme/game_colors.dart';
 
 abstract final class AppTheme {
@@ -19,6 +20,7 @@ abstract final class AppTheme {
       surfaceContainer: AppColors.lightSurfaceContainer,
     ),
     game: GameColors.light,
+    course: CourseColors.light,
   );
 
   static final ThemeData dark = _build(
@@ -40,18 +42,20 @@ abstract final class AppTheme {
           surfaceContainer: AppColors.darkSurfaceContainer,
         ),
     game: GameColors.dark,
+    course: CourseColors.dark,
   );
 
   static ThemeData _build({
     required ColorScheme scheme,
     required GameColors game,
+    required CourseColors course,
   }) {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
       textTheme: AppText.textTheme(scheme.onSurface),
-      extensions: [game],
+      extensions: [game, course],
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surface,
         indicatorColor: scheme.primaryContainer,

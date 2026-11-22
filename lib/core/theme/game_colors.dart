@@ -26,6 +26,7 @@ class GameColors extends ThemeExtension<GameColors> {
     required this.mascotCheek,
     required this.mascotInk,
     required this.onAccent,
+    required this.navActiveBorder,
   });
 
   final Color primaryShadow;
@@ -52,6 +53,7 @@ class GameColors extends ThemeExtension<GameColors> {
   final Color mascotCheek;
   final Color mascotInk;
   final Color onAccent;
+  final Color navActiveBorder;
 
   static const GameColors light = GameColors(
     primaryShadow: AppColors.lightPrimaryShadow,
@@ -76,6 +78,7 @@ class GameColors extends ThemeExtension<GameColors> {
     mascotCheek: AppColors.mascotCheek,
     mascotInk: AppColors.mascotInk,
     onAccent: AppColors.white,
+    navActiveBorder: AppColors.navActiveBorderLight,
   );
 
   static const GameColors dark = GameColors(
@@ -101,6 +104,7 @@ class GameColors extends ThemeExtension<GameColors> {
     mascotCheek: AppColors.mascotCheek,
     mascotInk: AppColors.mascotInk,
     onAccent: AppColors.white,
+    navActiveBorder: AppColors.darkPrimaryShadow,
   );
 
   @override
@@ -127,6 +131,7 @@ class GameColors extends ThemeExtension<GameColors> {
     Color? mascotCheek,
     Color? mascotInk,
     Color? onAccent,
+    Color? navActiveBorder,
   }) {
     return GameColors(
       primaryShadow: primaryShadow ?? this.primaryShadow,
@@ -151,6 +156,7 @@ class GameColors extends ThemeExtension<GameColors> {
       mascotCheek: mascotCheek ?? this.mascotCheek,
       mascotInk: mascotInk ?? this.mascotInk,
       onAccent: onAccent ?? this.onAccent,
+      navActiveBorder: navActiveBorder ?? this.navActiveBorder,
     );
   }
 
@@ -181,6 +187,7 @@ class GameColors extends ThemeExtension<GameColors> {
       mascotCheek: mix(mascotCheek, other.mascotCheek),
       mascotInk: mix(mascotInk, other.mascotInk),
       onAccent: mix(onAccent, other.onAccent),
+      navActiveBorder: mix(navActiveBorder, other.navActiveBorder),
     );
   }
 }
