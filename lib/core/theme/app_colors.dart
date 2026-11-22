@@ -1,0 +1,70 @@
+import 'dart:ui';
+
+abstract final class AppColors {
+  static const Color seed = Color(0xFF58A700);
+
+  static const Color white = Color(0xFFFFFFFF);
+
+  static const Color lightPrimary = Color(0xFF58A700);
+  static const Color lightOnPrimary = Color(0xFFFFFFFF);
+  static const Color lightPrimaryContainer = Color(0xFFE8F5D6);
+  static const Color lightOnPrimaryContainer = Color(0xFF2E5A00);
+  static const Color lightSurface = Color(0xFFFFFFFF);
+  static const Color lightOnSurface = Color(0xFF1F2A1C);
+  static const Color lightOnSurfaceVariant = Color(0xFF55604F);
+  static const Color lightOutline = Color(0xFF6E7868);
+  static const Color lightOutlineVariant = Color(0xFFE3E8DE);
+  static const Color lightSurfaceContainerLow = Color(0xFFF7F9F5);
+  static const Color lightSurfaceContainer = Color(0xFFF2F5EF);
+
+  static const Color darkPrimary = Color(0xFF7ACC1E);
+  static const Color darkOnPrimary = Color(0xFF121812);
+  static const Color darkPrimaryContainer = Color(0xFF1F2E14);
+  static const Color darkOnPrimaryContainer = Color(0xFF9BE04A);
+  static const Color darkSurface = Color(0xFF121812);
+  static const Color darkOnSurface = Color(0xFFEEF3EA);
+  static const Color darkOnSurfaceVariant = Color(0xFFA9B5A3);
+  static const Color darkOutline = Color(0xFF8F9B89);
+  static const Color darkOutlineVariant = Color(0xFF2B3629);
+  static const Color darkSurfaceContainerLow = Color(0xFF1B231A);
+  static const Color darkSurfaceContainer = Color(0xFF1B231A);
+
+  static const Color lightPrimaryShadow = Color(0xFF3F7A00);
+  static const Color darkPrimaryShadow = Color(0xFF4F8A0C);
+  static const Color lightLink = Color(0xFF3F7A00);
+  static const Color darkLink = Color(0xFF7ACC1E);
+  static const Color lightProgressShadow = Color(0xFF4C9200);
+  static const Color darkProgressShadow = Color(0xFF4F8A0C);
+
+  static const Color streak = Color(0xFFFF8A00);
+  static const Color streakShadow = Color(0xFFD96F00);
+  static const Color gem = Color(0xFF1FA8F0);
+  static const Color gemShadow = Color(0xFF1287C7);
+  static const Color lightGemText = Color(0xFF0C6A9E);
+  static const Color darkGemText = Color(0xFF5CC4F7);
+  static const Color heart = Color(0xFFF2435A);
+  static const Color heartShadow = Color(0xFFC42A40);
+  static const Color sun = Color(0xFFFFC22E);
+  static const Color sunShadow = Color(0xFFE0A000);
+  static const Color unit2 = Color(0xFF7B61FF);
+  static const Color unit2Shadow = Color(0xFF5A43D6);
+  static const Color lightUnit2Text = Color(0xFF5A43D6);
+  static const Color darkUnit2Text = Color(0xFFB9AAFF);
+  static const Color unit3 = Color(0xFF13A89B);
+  static const Color unit3Shadow = Color(0xFF0D8379);
+
+  static const Color lightMascotBody = Color(0xFF58A700);
+  static const Color darkMascotBody = Color(0xFF7ACC1E);
+  static const Color lightMascotBelly = Color(0xFFC8EC8F);
+  static const Color darkMascotBelly = Color(0xFFD6F2AE);
+  static const Color mascotCheek = Color(0xFFFF9EAA);
+  static const Color mascotInk = Color(0xFF1F2A1C);
+
+  static const Color flagRed = Color(0xFFE5243B);
+  static const Color flagYellow = Color(0xFFFFC22E);
+  static const Color flagBlue = Color(0xFF2A5CC4);
+  static const Color flagWhite = Color(0xFFFFFFFF);
+  static const Color flagInk = Color(0xFF1F2A1C);
+  static const Color flagGreen = Color(0xFF2E9B4A);
+  static const Color flagBorder = Color(0xFFE3E8DE);
+}
