@@ -1,0 +1,1 @@
+enum LessonKind { lesson, checkpoint }
