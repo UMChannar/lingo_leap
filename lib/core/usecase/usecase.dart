@@ -11,3 +11,7 @@ final class NoParams extends Equatable {
   @override
   List<Object?> get props => [];
 }
+
+abstract interface class StreamUseCase<T, P> {
+  Stream<Result<T>> call(P params);
+}
