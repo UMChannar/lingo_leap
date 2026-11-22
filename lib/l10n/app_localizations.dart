@@ -1,0 +1,500 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lingo Leap'**
+  String get appTitle;
+
+  /// No description provided for @mascotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hop, the Lingo Leap frog'**
+  String get mascotLabel;
+
+  /// No description provided for @welcomeChipOne.
+  ///
+  /// In en, this message translates to:
+  /// **'¡Hola!'**
+  String get welcomeChipOne;
+
+  /// No description provided for @welcomeChipTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'gracias'**
+  String get welcomeChipTwo;
+
+  /// No description provided for @welcomeChipThree.
+  ///
+  /// In en, this message translates to:
+  /// **'el café'**
+  String get welcomeChipThree;
+
+  /// No description provided for @welcomeWordmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Lingo Leap'**
+  String get welcomeWordmark;
+
+  /// No description provided for @welcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a language in 5 minutes a day. Free, fun and hop-by-hop.'**
+  String get welcomeSubtitle;
+
+  /// No description provided for @welcomeGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'GET STARTED'**
+  String get welcomeGetStarted;
+
+  /// No description provided for @welcomeHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I ALREADY HAVE AN ACCOUNT'**
+  String get welcomeHaveAccount;
+
+  /// No description provided for @accountComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts are coming soon. Start as a guest for now.'**
+  String get accountComingSoon;
+
+  /// No description provided for @onboardingStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStepLabel(int current, int total);
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTINUE'**
+  String get continueButton;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'COMING SOON'**
+  String get comingSoon;
+
+  /// No description provided for @languageBubble.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to learn?'**
+  String get languageBubble;
+
+  /// No description provided for @languageForEnglishSpeakers.
+  ///
+  /// In en, this message translates to:
+  /// **'For English speakers'**
+  String get languageForEnglishSpeakers;
+
+  /// No description provided for @languageSpanish.
+  ///
+  /// In en, this message translates to:
+  /// **'Spanish'**
+  String get languageSpanish;
+
+  /// No description provided for @languageFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get languageFrench;
+
+  /// No description provided for @languageGerman.
+  ///
+  /// In en, this message translates to:
+  /// **'German'**
+  String get languageGerman;
+
+  /// No description provided for @languageItalian.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian'**
+  String get languageItalian;
+
+  /// No description provided for @languageJapanese.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese'**
+  String get languageJapanese;
+
+  /// No description provided for @reasonBubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you learning {language}?'**
+  String reasonBubble(String language);
+
+  /// No description provided for @reasonTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get reasonTravel;
+
+  /// No description provided for @reasonCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get reasonCareer;
+
+  /// No description provided for @reasonSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get reasonSchool;
+
+  /// No description provided for @reasonFun.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for fun'**
+  String get reasonFun;
+
+  /// No description provided for @levelBubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Now let’s find the best place to start!'**
+  String get levelBubble;
+
+  /// No description provided for @levelScratchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from scratch'**
+  String get levelScratchTitle;
+
+  /// No description provided for @levelScratchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the easiest lesson of the {language} course'**
+  String levelScratchSubtitle(String language);
+
+  /// No description provided for @levelPlacementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find my level'**
+  String get levelPlacementTitle;
+
+  /// No description provided for @levelPlacementSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a short placement test and skip ahead'**
+  String get levelPlacementSubtitle;
+
+  /// No description provided for @goalBubble.
+  ///
+  /// In en, this message translates to:
+  /// **'How much time can you give each day?'**
+  String get goalBubble;
+
+  /// No description provided for @goalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min / day'**
+  String goalTitle(int minutes);
+
+  /// No description provided for @goalTagCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual'**
+  String get goalTagCasual;
+
+  /// No description provided for @goalTagRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get goalTagRegular;
+
+  /// No description provided for @goalTagSerious.
+  ///
+  /// In en, this message translates to:
+  /// **'Serious'**
+  String get goalTagSerious;
+
+  /// No description provided for @goalTagIntense.
+  ///
+  /// In en, this message translates to:
+  /// **'Intense'**
+  String get goalTagIntense;
+
+  /// No description provided for @goalFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this anytime in Settings.'**
+  String get goalFootnote;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When should Hop remind you?'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learners with a daily reminder are far more likely to keep their streak.'**
+  String get reminderSubtitle;
+
+  /// No description provided for @reminderMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get reminderMorning;
+
+  /// No description provided for @reminderLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get reminderLunch;
+
+  /// No description provided for @reminderEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get reminderEvening;
+
+  /// No description provided for @reminderCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get reminderCustom;
+
+  /// No description provided for @reminderPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick'**
+  String get reminderPick;
+
+  /// No description provided for @reminderPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PREVIEW'**
+  String get reminderPreviewLabel;
+
+  /// No description provided for @reminderPreviewApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Lingo Leap · {time}'**
+  String reminderPreviewApp(String time);
+
+  /// No description provided for @reminderPreviewText.
+  ///
+  /// In en, this message translates to:
+  /// **'Hop says: {minutes} minutes of {language} keeps your streak alive!'**
+  String reminderPreviewText(int minutes, String language);
+
+  /// No description provided for @reminderTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'TURN ON REMINDERS'**
+  String get reminderTurnOn;
+
+  /// No description provided for @reminderNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'NOT NOW'**
+  String get reminderNotNow;
+
+  /// No description provided for @tabLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get tabLearn;
+
+  /// No description provided for @tabPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get tabPractice;
+
+  /// No description provided for @tabLeagues.
+  ///
+  /// In en, this message translates to:
+  /// **'Leagues'**
+  String get tabLeagues;
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabProfile;
+
+  /// No description provided for @placeholderLearnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your learning path'**
+  String get placeholderLearnTitle;
+
+  /// No description provided for @placeholderLearnMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons are coming soon.'**
+  String get placeholderLearnMessage;
+
+  /// No description provided for @placeholderPracticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get placeholderPracticeTitle;
+
+  /// No description provided for @placeholderPracticeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Review what you have learned. Coming soon.'**
+  String get placeholderPracticeMessage;
+
+  /// No description provided for @placeholderLeaguesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leagues'**
+  String get placeholderLeaguesTitle;
+
+  /// No description provided for @placeholderLeaguesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Compete with other learners. Coming soon.'**
+  String get placeholderLeaguesMessage;
+
+  /// No description provided for @placeholderProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get placeholderProfileTitle;
+
+  /// No description provided for @placeholderProfileMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats and achievements are coming soon.'**
+  String get placeholderProfileMessage;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

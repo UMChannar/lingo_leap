@@ -1,0 +1,112 @@
+{
+  "appTitle": "Lingo Leap",
+  "mascotLabel": "Hop, the Lingo Leap frog",
+  "welcomeChipOne": "¡Hola!",
+  "welcomeChipTwo": "gracias",
+  "welcomeChipThree": "el café",
+  "welcomeWordmark": "Lingo Leap",
+  "welcomeSubtitle": "Learn a language in 5 minutes a day. Free, fun and hop-by-hop.",
+  "welcomeGetStarted": "GET STARTED",
+  "welcomeHaveAccount": "I ALREADY HAVE AN ACCOUNT",
+  "accountComingSoon": "Accounts are coming soon. Start as a guest for now.",
+  "onboardingStepLabel": "Step {current} of {total}",
+  "@onboardingStepLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingBack": "Back",
+  "continueButton": "CONTINUE",
+  "comingSoon": "COMING SOON",
+  "languageBubble": "What would you like to learn?",
+  "languageForEnglishSpeakers": "For English speakers",
+  "languageSpanish": "Spanish",
+  "languageFrench": "French",
+  "languageGerman": "German",
+  "languageItalian": "Italian",
+  "languageJapanese": "Japanese",
+  "reasonBubble": "Why are you learning {language}?",
+  "@reasonBubble": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonTravel": "Travel",
+  "reasonCareer": "Career",
+  "reasonSchool": "School",
+  "reasonFun": "Just for fun",
+  "levelBubble": "Now let’s find the best place to start!",
+  "levelScratchTitle": "Start from scratch",
+  "levelScratchSubtitle": "Take the easiest lesson of the {language} course",
+  "@levelScratchSubtitle": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "levelPlacementTitle": "Find my level",
+  "levelPlacementSubtitle": "Take a short placement test and skip ahead",
+  "goalBubble": "How much time can you give each day?",
+  "goalTitle": "{minutes} min / day",
+  "@goalTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "goalTagCasual": "Casual",
+  "goalTagRegular": "Regular",
+  "goalTagSerious": "Serious",
+  "goalTagIntense": "Intense",
+  "goalFootnote": "You can change this anytime in Settings.",
+  "reminderTitle": "When should Hop remind you?",
+  "reminderSubtitle": "Learners with a daily reminder are far more likely to keep their streak.",
+  "reminderMorning": "Morning",
+  "reminderLunch": "Lunch",
+  "reminderEvening": "Evening",
+  "reminderCustom": "Custom",
+  "reminderPick": "Pick",
+  "reminderPreviewLabel": "PREVIEW",
+  "reminderPreviewApp": "Lingo Leap · {time}",
+  "@reminderPreviewApp": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPreviewText": "Hop says: {minutes} minutes of {language} keeps your streak alive!",
+  "@reminderPreviewText": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTurnOn": "TURN ON REMINDERS",
+  "reminderNotNow": "NOT NOW",
+  "tabLearn": "Learn",
+  "tabPractice": "Practice",
+  "tabLeagues": "Leagues",
+  "tabProfile": "Profile",
+  "placeholderLearnTitle": "Your learning path",
+  "placeholderLearnMessage": "Lessons are coming soon.",
+  "placeholderPracticeTitle": "Practice",
+  "placeholderPracticeMessage": "Review what you have learned. Coming soon.",
+  "placeholderLeaguesTitle": "Leagues",
+  "placeholderLeaguesMessage": "Compete with other learners. Coming soon.",
+  "placeholderProfileTitle": "Your profile",
+  "placeholderProfileMessage": "Stats and achievements are coming soon."
+}
