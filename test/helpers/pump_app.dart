@@ -8,10 +8,21 @@ extension PumpApp on WidgetTester {
   Future<void> pumpApp(
     Widget widget, {
     List<BlocProvider<dynamic>> providers = const [],
+    Size surfaceSize = const Size(400, 900),
+    double textScale = 1.0,
+    bool disableAnimations = true,
+    ThemeData? theme,
   }) async {
-    view.physicalSize = const Size(400, 900);
+    view.physicalSize = surfaceSize;
     view.devicePixelRatio = 1;
-    addTearDown(view.reset);
+    platformDispatcher.textScaleFactorTestValue = textScale;
+    platformDispatcher.accessibilityFeaturesTestValue =
+        FakeAccessibilityFeatures(disableAnimations: disableAnimations);
+    addTearDown(() {
+      view.reset();
+      platformDispatcher.clearTextScaleFactorTestValue();
+      platformDispatcher.clearAccessibilityFeaturesTestValue();
+    });
 
     Widget home = widget;
     if (providers.isNotEmpty) {
@@ -19,7 +30,7 @@ extension PumpApp on WidgetTester {
     }
     await pumpWidget(
       MaterialApp(
-        theme: AppTheme.light,
+        theme: theme ?? AppTheme.light,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,

@@ -6,9 +6,9 @@ import 'package:lingo_leap/core/utils/extensions/context_theme.dart';
 import 'package:lingo_leap/core/widgets/app_choice_card.dart';
 import 'package:lingo_leap/core/widgets/app_radio_indicator.dart';
 import 'package:lingo_leap/core/widgets/choice_card_palette.dart';
+import 'package:lingo_leap/core/widgets/flag_icon.dart';
 import 'package:lingo_leap/features/onboarding/domain/entities/course_language.dart';
 import 'package:lingo_leap/features/onboarding/presentation/widgets/coming_soon_tag.dart';
-import 'package:lingo_leap/features/onboarding/presentation/widgets/flag_icon.dart';
 import 'package:lingo_leap/features/onboarding/presentation/widgets/mascot_prompt.dart';
 import 'package:lingo_leap/features/onboarding/presentation/widgets/onboarding_labels.dart';
 
