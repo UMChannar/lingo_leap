@@ -1,0 +1,47 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lingo_leap/core/constants/app_constants.dart';
+import 'package:lingo_leap/core/database/app_database.dart';
+import 'package:lingo_leap/core/router/app_router.dart';
+import 'package:lingo_leap/core/storage/first_run_cleanup.dart';
+import 'package:lingo_leap/core/storage/preferences_service.dart';
+import 'package:lingo_leap/core/storage/preferences_service_impl.dart';
+import 'package:lingo_leap/core/storage/secure_storage_service.dart';
+import 'package:lingo_leap/core/storage/secure_storage_service_impl.dart';
+import 'package:lingo_leap/core/utils/clock.dart';
+import 'package:lingo_leap/core/utils/system_clock.dart';
+import 'package:lingo_leap/features/onboarding/onboarding_injection.dart';
+import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
+import 'package:path/path.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:uuid/uuid.dart';
+
+final GetIt sl = GetIt.instance;
+
+Future<void> configureDependencies() async {
+  final prefs = await PreferencesServiceImpl.create();
+  final database = await AppDatabase.open(
+    factory: databaseFactory,
+    path: join(await getDatabasesPath(), AppConstants.databaseName),
+  );
+
+  sl
+    ..registerSingleton<PreferencesService>(prefs)
+    ..registerSingleton<SecureStorageService>(
+      const SecureStorageServiceImpl(FlutterSecureStorage()),
+    )
+    ..registerSingleton<Database>(database)
+    ..registerSingleton<Clock>(const SystemClock())
+    ..registerSingleton<Uuid>(const Uuid())
+    ..registerLazySingleton<FirstRunCleanup>(
+      () =>
+          FirstRunCleanup(sl<PreferencesService>(), sl<SecureStorageService>()),
+    );
+
+  registerOnboardingFeature(sl);
+
+  sl.registerLazySingleton<GoRouter>(
+    () => createAppRouter(sl<OnboardingStatusCubit>()),
+  );
+}

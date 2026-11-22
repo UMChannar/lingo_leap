@@ -1,0 +1,63 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lingo_leap/core/router/app_router.dart';
+import 'package:lingo_leap/core/theme/app_theme.dart';
+import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
+import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_state.dart';
+import 'package:lingo_leap/l10n/app_localizations.dart';
+
+class _MockStatusCubit extends MockCubit<OnboardingStatusState>
+    implements OnboardingStatusCubit {}
+
+void main() {
+  Future<void> pumpRouter(WidgetTester tester, {required bool complete}) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final status = _MockStatusCubit();
+    whenListen(
+      status,
+      const Stream<OnboardingStatusState>.empty(),
+      initialState: OnboardingStatusState(
+        status: OnboardingStatusStatus.success,
+        isComplete: complete,
+      ),
+    );
+    await tester.pumpWidget(
+      BlocProvider<OnboardingStatusCubit>.value(
+        value: status,
+        child: MaterialApp.router(
+          theme: AppTheme.light,
+          routerConfig: createAppRouter(status),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('onboarded users land on the Learn tab with 4 tabs', (
+    tester,
+  ) async {
+    await pumpRouter(tester, complete: true);
+    expect(find.text('Your learning path'), findsOneWidget);
+    expect(find.byType(NavigationDestination), findsNWidgets(4));
+
+    await tester.tap(find.text('Leagues'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Compete with other learners. Coming soon.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('users who have not onboarded see Welcome', (tester) async {
+    await pumpRouter(tester, complete: false);
+    expect(find.text('GET STARTED'), findsOneWidget);
+    expect(find.byType(NavigationDestination), findsNothing);
+  });
+}
