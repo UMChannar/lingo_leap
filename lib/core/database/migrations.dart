@@ -14,6 +14,55 @@ CREATE TABLE user_stats (
   updated_at INTEGER NOT NULL
 )''',
     ],
+    2: [
+      '''
+CREATE TABLE units (
+  id TEXT PRIMARY KEY,
+  course_id TEXT NOT NULL,
+  position INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL,
+  color TEXT NOT NULL,
+  guidebook TEXT NOT NULL
+)''',
+      'CREATE INDEX idx_units_course_position ON units (course_id, position)',
+      '''
+CREATE TABLE lessons (
+  id TEXT PRIMARY KEY,
+  unit_id TEXT NOT NULL REFERENCES units (id) ON DELETE CASCADE,
+  position INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  title TEXT NOT NULL
+)''',
+      'CREATE INDEX idx_lessons_unit_position ON lessons (unit_id, position)',
+      '''
+CREATE TABLE exercises (
+  id TEXT PRIMARY KEY,
+  lesson_id TEXT NOT NULL REFERENCES lessons (id) ON DELETE CASCADE,
+  position INTEGER NOT NULL,
+  type TEXT NOT NULL,
+  data TEXT NOT NULL
+)''',
+      'CREATE INDEX idx_exercises_lesson_position ON exercises (lesson_id, position)',
+      '''
+CREATE TABLE content_meta (
+  course_id TEXT PRIMARY KEY,
+  content_version INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+)''',
+      // No foreign key to lessons on purpose: re-seeding deletes and reinserts
+      // lessons, and a cascade would wipe the learner's progress.
+      '''
+CREATE TABLE lesson_progress (
+  lesson_id TEXT PRIMARY KEY,
+  course_id TEXT NOT NULL,
+  started_at INTEGER,
+  completed_at INTEGER,
+  times_completed INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL
+)''',
+      'CREATE INDEX idx_lesson_progress_course ON lesson_progress (course_id)',
+    ],
   };
 
   static int get latestVersion => all.keys.reduce((a, b) => a > b ? a : b);

@@ -1,0 +1,2794 @@
+{
+  "id": "es_en",
+  "from": "en",
+  "to": "es",
+  "contentVersion": 2,
+  "units": [
+    {
+      "id": "es_en.u1",
+      "title": "Greetings & basics",
+      "description": "Say hello, introduce yourself and be polite.",
+      "color": "leap",
+      "guidebook": {
+        "keyPhrases": [
+          {
+            "target": "Hola, ¿qué tal?",
+            "native": "Hi, how’s it going?"
+          },
+          {
+            "target": "Me llamo Ana.",
+            "native": "My name is Ana."
+          },
+          {
+            "target": "Mucho gusto.",
+            "native": "Nice to meet you."
+          },
+          {
+            "target": "¿Cómo te llamas?",
+            "native": "What’s your name?"
+          },
+          {
+            "target": "Buenos días.",
+            "native": "Good morning."
+          }
+        ],
+        "tips": [
+          {
+            "title": "Two ways to say “you”",
+            "body": "Use **tú** with friends and family. Use **usted** with strangers, elders and at work.",
+            "examples": [
+              {
+                "target": "¿Cómo estás?",
+                "label": "informal"
+              },
+              {
+                "target": "¿Cómo está?",
+                "label": "formal"
+              }
+            ]
+          },
+          {
+            "title": "Saying who you are",
+            "body": "Use **soy** to talk about yourself. Use **eres** to ask a friend about themselves.",
+            "examples": [
+              {
+                "target": "Soy de México.",
+                "label": "I’m from Mexico"
+              },
+              {
+                "target": "¿De dónde eres?",
+                "label": "Where are you from?"
+              }
+            ]
+          }
+        ]
+      },
+      "lessons": [
+        {
+          "id": "es_en.u1.l1",
+          "kind": "lesson",
+          "title": "Hello!",
+          "exercises": [
+            {
+              "id": "es_en.u1.l1.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the woman”?",
+              "options": [
+                {
+                  "text": "la mujer",
+                  "imageKey": "woman"
+                },
+                {
+                  "text": "la niña",
+                  "imageKey": "girl"
+                },
+                {
+                  "text": "el hombre",
+                  "imageKey": "man"
+                }
+              ],
+              "answer": "la mujer"
+            },
+            {
+              "id": "es_en.u1.l1.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "Hola",
+                  "native": "Hello"
+                },
+                {
+                  "target": "Adiós",
+                  "native": "Goodbye"
+                },
+                {
+                  "target": "Buenos días",
+                  "native": "Good morning"
+                },
+                {
+                  "target": "Buenas noches",
+                  "native": "Good night"
+                },
+                {
+                  "target": "Hasta luego",
+                  "native": "See you later"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u1.l1.e03",
+              "type": "word_bank",
+              "prompt": "Good morning, Ana.",
+              "answer": "Buenos días, Ana.",
+              "acceptedAnswers": [
+                "Buen día, Ana.",
+                "Ana, buenos días."
+              ],
+              "tiles": [
+                "hola",
+                "buenos",
+                "Ana",
+                "noches",
+                "días"
+              ]
+            },
+            {
+              "id": "es_en.u1.l1.e04",
+              "type": "fill_blank",
+              "prompt": "¡___ días!",
+              "translation": "Good morning!",
+              "options": [
+                "Bueno",
+                "Buenas",
+                "Buenos"
+              ],
+              "answer": "Buenos"
+            },
+            {
+              "id": "es_en.u1.l1.e05",
+              "type": "listen_tap",
+              "answer": "Buenas tardes, ¿qué tal?",
+              "tiles": [
+                "buenas",
+                "tardes",
+                "qué",
+                "noches",
+                "adiós",
+                "tal"
+              ]
+            },
+            {
+              "id": "es_en.u1.l1.e06",
+              "type": "type_translate",
+              "prompt": "Hi, how's it going?",
+              "answer": "Hola, ¿qué tal?",
+              "acceptedAnswers": [
+                "Hola, ¿cómo estás?",
+                "Hola, ¿cómo andas?",
+                "Hola, ¿cómo te va?",
+                "Hola, ¿cómo va?"
+              ]
+            },
+            {
+              "id": "es_en.u1.l1.e07",
+              "type": "fill_blank",
+              "prompt": "Hasta ___.",
+              "translation": "See you later.",
+              "options": [
+                "hola",
+                "noche",
+                "luego"
+              ],
+              "answer": "luego"
+            },
+            {
+              "id": "es_en.u1.l1.e08",
+              "type": "word_bank",
+              "prompt": "Hello! Good afternoon.",
+              "answer": "¡Hola! Buenas tardes.",
+              "tiles": [
+                "tardes",
+                "días",
+                "buenas",
+                "luego",
+                "hola",
+                "adiós"
+              ]
+            },
+            {
+              "id": "es_en.u1.l1.e09",
+              "type": "listen_type",
+              "answer": "Buenas noches."
+            },
+            {
+              "id": "es_en.u1.l1.e10",
+              "type": "speak",
+              "answer": "Hola, buenos días.",
+              "translation": "Hello, good morning."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u1.l2",
+          "kind": "lesson",
+          "title": "My name is...",
+          "exercises": [
+            {
+              "id": "es_en.u1.l2.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the man”?",
+              "options": [
+                {
+                  "text": "el hombre",
+                  "imageKey": "man"
+                },
+                {
+                  "text": "el niño",
+                  "imageKey": "boy"
+                },
+                {
+                  "text": "la mujer",
+                  "imageKey": "woman"
+                }
+              ],
+              "answer": "el hombre"
+            },
+            {
+              "id": "es_en.u1.l2.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "Me llamo",
+                  "native": "My name is"
+                },
+                {
+                  "target": "¿Cómo te llamas?",
+                  "native": "What's your name?"
+                },
+                {
+                  "target": "Mucho gusto",
+                  "native": "Nice to meet you"
+                },
+                {
+                  "target": "Estoy bien",
+                  "native": "I'm fine"
+                },
+                {
+                  "target": "¿Y tú?",
+                  "native": "And you?"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u1.l2.e03",
+              "type": "word_bank",
+              "prompt": "My name is Ana.",
+              "answer": "Me llamo Ana.",
+              "tiles": [
+                "gusto",
+                "llamo",
+                "Ana",
+                "me",
+                "eres"
+              ]
+            },
+            {
+              "id": "es_en.u1.l2.e04",
+              "type": "fill_blank",
+              "prompt": "Me ___ Ana.",
+              "translation": "My name is Ana.",
+              "options": [
+                "llamo",
+                "llama",
+                "llamas"
+              ],
+              "answer": "llamo"
+            },
+            {
+              "id": "es_en.u1.l2.e05",
+              "type": "listen_tap",
+              "answer": "Mucho gusto, me llamo Luis.",
+              "tiles": [
+                "eres",
+                "llamo",
+                "llamas",
+                "me",
+                "gusto",
+                "mucho",
+                "Luis"
+              ],
+              "acceptedAnswers": [
+                "Me llamo Luis, mucho gusto."
+              ]
+            },
+            {
+              "id": "es_en.u1.l2.e06",
+              "type": "type_translate",
+              "prompt": "I am Ana.",
+              "answer": "Soy Ana.",
+              "acceptedAnswers": [
+                "Yo soy Ana."
+              ]
+            },
+            {
+              "id": "es_en.u1.l2.e07",
+              "type": "fill_blank",
+              "prompt": "¿Cómo te ___?",
+              "translation": "What's your name?",
+              "options": [
+                "llamo",
+                "llamas",
+                "llama"
+              ],
+              "answer": "llamas"
+            },
+            {
+              "id": "es_en.u1.l2.e08",
+              "type": "word_bank",
+              "prompt": "What's your name?",
+              "answer": "¿Cómo te llamas?",
+              "tiles": [
+                "te",
+                "cómo",
+                "llamas",
+                "llamo",
+                "estás",
+                "soy"
+              ]
+            },
+            {
+              "id": "es_en.u1.l2.e09",
+              "type": "listen_type",
+              "answer": "Estoy bien, ¿y tú?"
+            },
+            {
+              "id": "es_en.u1.l2.e10",
+              "type": "speak",
+              "answer": "Mucho gusto.",
+              "translation": "Nice to meet you."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u1.l3",
+          "kind": "lesson",
+          "title": "Friends and family",
+          "exercises": [
+            {
+              "id": "es_en.u1.l3.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the boy”?",
+              "options": [
+                {
+                  "text": "el niño",
+                  "imageKey": "boy"
+                },
+                {
+                  "text": "el hombre",
+                  "imageKey": "man"
+                },
+                {
+                  "text": "la niña",
+                  "imageKey": "girl"
+                }
+              ],
+              "answer": "el niño"
+            },
+            {
+              "id": "es_en.u1.l3.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "el niño",
+                  "native": "the boy"
+                },
+                {
+                  "target": "la niña",
+                  "native": "the girl"
+                },
+                {
+                  "target": "el amigo",
+                  "native": "the friend (male)"
+                },
+                {
+                  "target": "la amiga",
+                  "native": "the friend (female)"
+                },
+                {
+                  "target": "la familia",
+                  "native": "the family"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u1.l3.e03",
+              "type": "word_bank",
+              "prompt": "The boy is my friend.",
+              "answer": "El niño es mi amigo.",
+              "tiles": [
+                "amiga",
+                "soy",
+                "amigo",
+                "la",
+                "mi",
+                "niño",
+                "el",
+                "es"
+              ]
+            },
+            {
+              "id": "es_en.u1.l3.e04",
+              "type": "fill_blank",
+              "prompt": "La ___ es mi amiga.",
+              "translation": "The girl is my friend.",
+              "options": [
+                "hombre",
+                "niña",
+                "niño"
+              ],
+              "answer": "niña"
+            },
+            {
+              "id": "es_en.u1.l3.e05",
+              "type": "listen_tap",
+              "answer": "Él es mi amigo.",
+              "tiles": [
+                "amigo",
+                "amiga",
+                "ella",
+                "es",
+                "mi",
+                "soy",
+                "él"
+              ]
+            },
+            {
+              "id": "es_en.u1.l3.e06",
+              "type": "type_translate",
+              "prompt": "Mi familia es grande.",
+              "answer": "My family is big.",
+              "acceptedAnswers": [
+                "My family is large."
+              ]
+            },
+            {
+              "id": "es_en.u1.l3.e07",
+              "type": "fill_blank",
+              "prompt": "Mi familia ___ grande.",
+              "translation": "My family is big.",
+              "options": [
+                "eres",
+                "es",
+                "soy"
+              ],
+              "answer": "es"
+            },
+            {
+              "id": "es_en.u1.l3.e08",
+              "type": "word_bank",
+              "prompt": "The man and the woman.",
+              "answer": "El hombre y la mujer.",
+              "tiles": [
+                "y",
+                "mujer",
+                "hombre",
+                "niño",
+                "la",
+                "es",
+                "el"
+              ]
+            },
+            {
+              "id": "es_en.u1.l3.e09",
+              "type": "listen_type",
+              "answer": "El hombre es mi amigo."
+            },
+            {
+              "id": "es_en.u1.l3.e10",
+              "type": "speak",
+              "answer": "Ella es mi amiga.",
+              "translation": "She is my friend."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u1.l4",
+          "kind": "lesson",
+          "title": "Please and thank you",
+          "exercises": [
+            {
+              "id": "es_en.u1.l4.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the girl”?",
+              "options": [
+                {
+                  "text": "el niño",
+                  "imageKey": "boy"
+                },
+                {
+                  "text": "la mujer",
+                  "imageKey": "woman"
+                },
+                {
+                  "text": "la niña",
+                  "imageKey": "girl"
+                }
+              ],
+              "answer": "la niña"
+            },
+            {
+              "id": "es_en.u1.l4.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "Por favor",
+                  "native": "Please"
+                },
+                {
+                  "target": "Gracias",
+                  "native": "Thank you"
+                },
+                {
+                  "target": "De nada",
+                  "native": "You're welcome"
+                },
+                {
+                  "target": "Perdón",
+                  "native": "Excuse me"
+                },
+                {
+                  "target": "Lo siento",
+                  "native": "I'm sorry"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u1.l4.e03",
+              "type": "word_bank",
+              "prompt": "Thank you very much.",
+              "answer": "Muchas gracias.",
+              "tiles": [
+                "nada",
+                "favor",
+                "muchas",
+                "gracias",
+                "mucho"
+              ]
+            },
+            {
+              "id": "es_en.u1.l4.e04",
+              "type": "fill_blank",
+              "prompt": "De ___.",
+              "translation": "You're welcome.",
+              "options": [
+                "nada",
+                "gracias",
+                "favor"
+              ],
+              "answer": "nada"
+            },
+            {
+              "id": "es_en.u1.l4.e05",
+              "type": "listen_tap",
+              "answer": "Sí, por favor.",
+              "tiles": [
+                "por",
+                "no",
+                "sí",
+                "favor",
+                "gracias"
+              ]
+            },
+            {
+              "id": "es_en.u1.l4.e06",
+              "type": "type_translate",
+              "prompt": "I'm sorry.",
+              "answer": "Lo siento.",
+              "acceptedAnswers": [
+                "Perdón.",
+                "Lo lamento."
+              ]
+            },
+            {
+              "id": "es_en.u1.l4.e07",
+              "type": "fill_blank",
+              "prompt": "Por ___.",
+              "translation": "Please.",
+              "options": [
+                "favor",
+                "nada",
+                "gracias"
+              ],
+              "answer": "favor"
+            },
+            {
+              "id": "es_en.u1.l4.e08",
+              "type": "word_bank",
+              "prompt": "Excuse me, please.",
+              "answer": "Perdón, por favor.",
+              "tiles": [
+                "nada",
+                "favor",
+                "gracias",
+                "por",
+                "perdón"
+              ],
+              "acceptedAnswers": [
+                "Por favor, perdón."
+              ]
+            },
+            {
+              "id": "es_en.u1.l4.e09",
+              "type": "listen_type",
+              "answer": "Muchas gracias."
+            },
+            {
+              "id": "es_en.u1.l4.e10",
+              "type": "speak",
+              "answer": "De nada.",
+              "translation": "You're welcome."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u1.l5",
+          "kind": "lesson",
+          "title": "Where are you from?",
+          "exercises": [
+            {
+              "id": "es_en.u1.l5.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the house”?",
+              "options": [
+                {
+                  "text": "la playa",
+                  "imageKey": "beach"
+                },
+                {
+                  "text": "la casa",
+                  "imageKey": "house"
+                },
+                {
+                  "text": "el hotel",
+                  "imageKey": "hotel"
+                }
+              ],
+              "answer": "la casa"
+            },
+            {
+              "id": "es_en.u1.l5.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "¿De dónde eres?",
+                  "native": "Where are you from?"
+                },
+                {
+                  "target": "Soy de México.",
+                  "native": "I'm from Mexico."
+                },
+                {
+                  "target": "Hablo español.",
+                  "native": "I speak Spanish."
+                },
+                {
+                  "target": "Hablo inglés.",
+                  "native": "I speak English."
+                },
+                {
+                  "target": "Un poco.",
+                  "native": "A little."
+                }
+              ]
+            },
+            {
+              "id": "es_en.u1.l5.e03",
+              "type": "word_bank",
+              "prompt": "I'm from Mexico.",
+              "answer": "Soy de México.",
+              "tiles": [
+                "soy",
+                "México",
+                "en",
+                "vivo",
+                "de",
+                "eres"
+              ]
+            },
+            {
+              "id": "es_en.u1.l5.e04",
+              "type": "fill_blank",
+              "prompt": "¿De ___ eres?",
+              "translation": "Where are you from?",
+              "options": [
+                "dónde",
+                "qué",
+                "cómo"
+              ],
+              "answer": "dónde"
+            },
+            {
+              "id": "es_en.u1.l5.e05",
+              "type": "listen_tap",
+              "answer": "Hablo un poco de español.",
+              "tiles": [
+                "poco",
+                "hablas",
+                "mucho",
+                "de",
+                "español",
+                "hablo",
+                "inglés",
+                "un"
+              ]
+            },
+            {
+              "id": "es_en.u1.l5.e06",
+              "type": "type_translate",
+              "prompt": "I speak English.",
+              "answer": "Hablo inglés.",
+              "acceptedAnswers": [
+                "Yo hablo inglés."
+              ]
+            },
+            {
+              "id": "es_en.u1.l5.e07",
+              "type": "fill_blank",
+              "prompt": "Yo ___ en una casa.",
+              "translation": "I live in a house.",
+              "options": [
+                "vives",
+                "vivo",
+                "viven"
+              ],
+              "answer": "vivo"
+            },
+            {
+              "id": "es_en.u1.l5.e08",
+              "type": "word_bank",
+              "prompt": "I live in Mexico.",
+              "answer": "Vivo en México.",
+              "tiles": [
+                "México",
+                "de",
+                "vivo",
+                "casa",
+                "en",
+                "soy"
+              ]
+            },
+            {
+              "id": "es_en.u1.l5.e09",
+              "type": "listen_type",
+              "answer": "¿De dónde eres?"
+            },
+            {
+              "id": "es_en.u1.l5.e10",
+              "type": "speak",
+              "answer": "Soy de México.",
+              "translation": "I'm from Mexico."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u1.cp",
+          "kind": "checkpoint",
+          "title": "Unit checkpoint",
+          "exercises": [
+            {
+              "id": "es_en.u1.cp.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the boy”?",
+              "options": [
+                {
+                  "text": "la mujer",
+                  "imageKey": "woman"
+                },
+                {
+                  "text": "el niño",
+                  "imageKey": "boy"
+                },
+                {
+                  "text": "el hombre",
+                  "imageKey": "man"
+                },
+                {
+                  "text": "la niña",
+                  "imageKey": "girl"
+                }
+              ],
+              "answer": "el niño"
+            },
+            {
+              "id": "es_en.u1.cp.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "Hola",
+                  "native": "Hello"
+                },
+                {
+                  "target": "Gracias",
+                  "native": "Thank you"
+                },
+                {
+                  "target": "Me llamo",
+                  "native": "My name is"
+                },
+                {
+                  "target": "Buenas noches",
+                  "native": "Good night"
+                },
+                {
+                  "target": "De nada",
+                  "native": "You're welcome"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u1.cp.e03",
+              "type": "word_bank",
+              "prompt": "How are you? I'm fine, thank you.",
+              "answer": "¿Cómo estás? Estoy bien, gracias.",
+              "tiles": [
+                "bien",
+                "gracias",
+                "soy",
+                "eres",
+                "estás",
+                "cómo",
+                "estoy"
+              ]
+            },
+            {
+              "id": "es_en.u1.cp.e04",
+              "type": "fill_blank",
+              "prompt": "Buenas ___.",
+              "translation": "Good night.",
+              "options": [
+                "días",
+                "noches",
+                "gracias"
+              ],
+              "answer": "noches"
+            },
+            {
+              "id": "es_en.u1.cp.e05",
+              "type": "listen_tap",
+              "answer": "Mucho gusto, ¿cómo estás?",
+              "tiles": [
+                "estás",
+                "soy",
+                "llamo",
+                "bien",
+                "mucho",
+                "gusto",
+                "cómo"
+              ]
+            },
+            {
+              "id": "es_en.u1.cp.e06",
+              "type": "type_translate",
+              "prompt": "Nice to meet you. What's your name?",
+              "answer": "Mucho gusto. ¿Cómo te llamas?",
+              "acceptedAnswers": [
+                "Mucho gusto, ¿cómo te llamas?",
+                "Encantado. ¿Cómo te llamas?",
+                "Encantada. ¿Cómo te llamas?",
+                "Mucho gusto. ¿Cuál es tu nombre?",
+                "Mucho gusto. ¿Cómo se llama?"
+              ]
+            },
+            {
+              "id": "es_en.u1.cp.e07",
+              "type": "fill_blank",
+              "prompt": "Muchas ___.",
+              "translation": "Thank you very much.",
+              "options": [
+                "favor",
+                "gracias",
+                "nada"
+              ],
+              "answer": "gracias"
+            },
+            {
+              "id": "es_en.u1.cp.e08",
+              "type": "word_bank",
+              "prompt": "Hello, I'm Ana.",
+              "answer": "Hola, soy Ana.",
+              "tiles": [
+                "vives",
+                "estás",
+                "hola",
+                "tú",
+                "soy",
+                "Ana"
+              ]
+            },
+            {
+              "id": "es_en.u1.cp.e09",
+              "type": "listen_type",
+              "answer": "Hasta luego, buenas noches."
+            },
+            {
+              "id": "es_en.u1.cp.e10",
+              "type": "speak",
+              "answer": "Me llamo Ana y soy de México.",
+              "translation": "My name is Ana and I'm from Mexico."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_en.u2",
+      "title": "Food & drink",
+      "description": "Order food and talk about what you like.",
+      "color": "unit2",
+      "guidebook": {
+        "keyPhrases": [
+          {
+            "target": "Un café, por favor.",
+            "native": "A coffee, please."
+          },
+          {
+            "target": "Quisiera agua.",
+            "native": "I’d like some water."
+          },
+          {
+            "target": "Me gusta la pizza.",
+            "native": "I like pizza."
+          },
+          {
+            "target": "¿Cuánto cuesta?",
+            "native": "How much is it?"
+          },
+          {
+            "target": "La cuenta, por favor.",
+            "native": "The check, please."
+          }
+        ],
+        "tips": [
+          {
+            "title": "Liking one thing or many",
+            "body": "Use **me gusta** for one thing and **me gustan** for many things.",
+            "examples": [
+              {
+                "target": "Me gusta el café.",
+                "label": "one thing"
+              },
+              {
+                "target": "Me gustan los huevos.",
+                "label": "many things"
+              }
+            ]
+          },
+          {
+            "title": "El or la?",
+            "body": "Every noun is masculine (**el**) or feminine (**la**). **Un** and **una** mean “a”.",
+            "examples": [
+              {
+                "target": "el pan",
+                "label": "masculine"
+              },
+              {
+                "target": "la leche",
+                "label": "feminine"
+              }
+            ]
+          }
+        ]
+      },
+      "lessons": [
+        {
+          "id": "es_en.u2.l1",
+          "kind": "lesson",
+          "title": "At the café",
+          "exercises": [
+            {
+              "id": "es_en.u2.l1.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the coffee”?",
+              "options": [
+                {
+                  "text": "el pan",
+                  "imageKey": "bread"
+                },
+                {
+                  "text": "el agua",
+                  "imageKey": "water"
+                },
+                {
+                  "text": "el café",
+                  "imageKey": "coffee"
+                }
+              ],
+              "answer": "el café"
+            },
+            {
+              "id": "es_en.u2.l1.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "el café",
+                  "native": "the coffee"
+                },
+                {
+                  "target": "el agua",
+                  "native": "the water"
+                },
+                {
+                  "target": "el té",
+                  "native": "the tea"
+                },
+                {
+                  "target": "la leche",
+                  "native": "the milk"
+                },
+                {
+                  "target": "el jugo",
+                  "native": "the juice"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u2.l1.e03",
+              "type": "word_bank",
+              "prompt": "A coffee, please.",
+              "answer": "Un café, por favor.",
+              "tiles": [
+                "un",
+                "una",
+                "café",
+                "favor",
+                "agua",
+                "por"
+              ],
+              "acceptedAnswers": [
+                "Por favor, un café."
+              ]
+            },
+            {
+              "id": "es_en.u2.l1.e04",
+              "type": "fill_blank",
+              "prompt": "Quiero un ___.",
+              "translation": "I want a coffee.",
+              "options": [
+                "casa",
+                "café",
+                "leche"
+              ],
+              "answer": "café"
+            },
+            {
+              "id": "es_en.u2.l1.e05",
+              "type": "listen_tap",
+              "answer": "Quiero agua, por favor.",
+              "tiles": [
+                "quiero",
+                "leche",
+                "agua",
+                "té",
+                "favor",
+                "por",
+                "un"
+              ],
+              "acceptedAnswers": [
+                "Por favor, quiero agua."
+              ]
+            },
+            {
+              "id": "es_en.u2.l1.e06",
+              "type": "type_translate",
+              "prompt": "I want milk.",
+              "answer": "Quiero leche.",
+              "acceptedAnswers": [
+                "Yo quiero leche."
+              ]
+            },
+            {
+              "id": "es_en.u2.l1.e07",
+              "type": "fill_blank",
+              "prompt": "¿Quieres té o ___?",
+              "translation": "Do you want tea or coffee?",
+              "options": [
+                "quiero",
+                "por",
+                "café"
+              ],
+              "answer": "café"
+            },
+            {
+              "id": "es_en.u2.l1.e08",
+              "type": "word_bank",
+              "prompt": "The milk and the juice.",
+              "answer": "La leche y el jugo.",
+              "tiles": [
+                "la",
+                "el",
+                "y",
+                "agua",
+                "jugo",
+                "un",
+                "leche",
+                "té"
+              ]
+            },
+            {
+              "id": "es_en.u2.l1.e09",
+              "type": "listen_type",
+              "answer": "Quiero un café, por favor."
+            },
+            {
+              "id": "es_en.u2.l1.e10",
+              "type": "speak",
+              "answer": "Un té, por favor.",
+              "translation": "A tea, please."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u2.l2",
+          "kind": "lesson",
+          "title": "Breakfast",
+          "exercises": [
+            {
+              "id": "es_en.u2.l2.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the egg”?",
+              "options": [
+                {
+                  "text": "el pan",
+                  "imageKey": "bread"
+                },
+                {
+                  "text": "el huevo",
+                  "imageKey": "egg"
+                },
+                {
+                  "text": "el pastel",
+                  "imageKey": "cake"
+                }
+              ],
+              "answer": "el huevo"
+            },
+            {
+              "id": "es_en.u2.l2.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "el pan",
+                  "native": "the bread"
+                },
+                {
+                  "target": "el huevo",
+                  "native": "the egg"
+                },
+                {
+                  "target": "la fruta",
+                  "native": "the fruit"
+                },
+                {
+                  "target": "el queso",
+                  "native": "the cheese"
+                },
+                {
+                  "target": "el desayuno",
+                  "native": "breakfast"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u2.l2.e03",
+              "type": "word_bank",
+              "prompt": "I eat bread.",
+              "answer": "Como pan.",
+              "tiles": [
+                "pan",
+                "comes",
+                "fruta",
+                "huevo",
+                "como"
+              ]
+            },
+            {
+              "id": "es_en.u2.l2.e04",
+              "type": "fill_blank",
+              "prompt": "Yo ___ huevos.",
+              "translation": "I eat eggs.",
+              "options": [
+                "come",
+                "comes",
+                "como"
+              ],
+              "answer": "como"
+            },
+            {
+              "id": "es_en.u2.l2.e05",
+              "type": "listen_tap",
+              "answer": "Desayuno pan con queso.",
+              "tiles": [
+                "queso",
+                "con",
+                "pan",
+                "desayuno",
+                "huevo",
+                "fruta",
+                "comes"
+              ]
+            },
+            {
+              "id": "es_en.u2.l2.e06",
+              "type": "type_translate",
+              "prompt": "I have eggs for breakfast.",
+              "answer": "Desayuno huevos.",
+              "acceptedAnswers": [
+                "Yo desayuno huevos.",
+                "Como huevos en el desayuno.",
+                "Desayuno huevo."
+              ]
+            },
+            {
+              "id": "es_en.u2.l2.e07",
+              "type": "fill_blank",
+              "prompt": "El pan y el ___.",
+              "translation": "The bread and the cheese.",
+              "options": [
+                "quiero",
+                "queso",
+                "como"
+              ],
+              "answer": "queso"
+            },
+            {
+              "id": "es_en.u2.l2.e08",
+              "type": "word_bank",
+              "prompt": "Bread with cheese.",
+              "answer": "Pan con queso.",
+              "tiles": [
+                "huevo",
+                "queso",
+                "con",
+                "pan",
+                "fruta"
+              ]
+            },
+            {
+              "id": "es_en.u2.l2.e09",
+              "type": "listen_type",
+              "answer": "Como fruta y queso."
+            },
+            {
+              "id": "es_en.u2.l2.e10",
+              "type": "speak",
+              "answer": "Desayuno pan y huevos.",
+              "translation": "I have bread and eggs for breakfast."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u2.l3",
+          "kind": "lesson",
+          "title": "What do you like?",
+          "exercises": [
+            {
+              "id": "es_en.u2.l3.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the pizza”?",
+              "options": [
+                {
+                  "text": "el pan",
+                  "imageKey": "bread"
+                },
+                {
+                  "text": "el pastel",
+                  "imageKey": "cake"
+                },
+                {
+                  "text": "la pizza",
+                  "imageKey": "pizza"
+                }
+              ],
+              "answer": "la pizza"
+            },
+            {
+              "id": "es_en.u2.l3.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "Me gusta",
+                  "native": "I like it"
+                },
+                {
+                  "target": "No me gusta",
+                  "native": "I don't like it"
+                },
+                {
+                  "target": "la pizza",
+                  "native": "the pizza"
+                },
+                {
+                  "target": "el pastel",
+                  "native": "the cake"
+                },
+                {
+                  "target": "mucho",
+                  "native": "a lot"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u2.l3.e03",
+              "type": "word_bank",
+              "prompt": "I like pizza.",
+              "answer": "Me gusta la pizza.",
+              "tiles": [
+                "gusta",
+                "gustan",
+                "el",
+                "pastel",
+                "me",
+                "la",
+                "pizza"
+              ]
+            },
+            {
+              "id": "es_en.u2.l3.e04",
+              "type": "fill_blank",
+              "prompt": "Me ___ el pastel.",
+              "translation": "I like the cake.",
+              "options": [
+                "gusto",
+                "gusta",
+                "gustan"
+              ],
+              "answer": "gusta"
+            },
+            {
+              "id": "es_en.u2.l3.e05",
+              "type": "listen_tap",
+              "answer": "No me gusta el pan.",
+              "tiles": [
+                "la",
+                "me",
+                "pizza",
+                "mucho",
+                "el",
+                "gusta",
+                "no",
+                "pan"
+              ]
+            },
+            {
+              "id": "es_en.u2.l3.e06",
+              "type": "type_translate",
+              "prompt": "I like the cake a lot.",
+              "answer": "Me gusta mucho el pastel.",
+              "acceptedAnswers": [
+                "Me gusta el pastel mucho.",
+                "Me encanta el pastel."
+              ]
+            },
+            {
+              "id": "es_en.u2.l3.e07",
+              "type": "fill_blank",
+              "prompt": "No me gusta ___ pizza.",
+              "translation": "I don't like the pizza.",
+              "options": [
+                "la",
+                "un",
+                "el"
+              ],
+              "answer": "la"
+            },
+            {
+              "id": "es_en.u2.l3.e08",
+              "type": "word_bank",
+              "prompt": "I don't like cake.",
+              "answer": "No me gusta el pastel.",
+              "tiles": [
+                "gusta",
+                "gustan",
+                "el",
+                "pastel",
+                "no",
+                "mucho",
+                "me",
+                "la"
+              ]
+            },
+            {
+              "id": "es_en.u2.l3.e09",
+              "type": "listen_type",
+              "answer": "Me gusta mucho la pizza."
+            },
+            {
+              "id": "es_en.u2.l3.e10",
+              "type": "speak",
+              "answer": "Me gusta la pizza.",
+              "translation": "I like pizza."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u2.l4",
+          "kind": "lesson",
+          "title": "Ordering",
+          "exercises": [
+            {
+              "id": "es_en.u2.l4.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the water”?",
+              "options": [
+                {
+                  "text": "el huevo",
+                  "imageKey": "egg"
+                },
+                {
+                  "text": "el café",
+                  "imageKey": "coffee"
+                },
+                {
+                  "text": "el agua",
+                  "imageKey": "water"
+                }
+              ],
+              "answer": "el agua"
+            },
+            {
+              "id": "es_en.u2.l4.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "Quisiera",
+                  "native": "I would like"
+                },
+                {
+                  "target": "La cuenta",
+                  "native": "The check"
+                },
+                {
+                  "target": "¿Cuánto cuesta?",
+                  "native": "How much is it?"
+                },
+                {
+                  "target": "Tengo hambre",
+                  "native": "I'm hungry"
+                },
+                {
+                  "target": "Tengo sed",
+                  "native": "I'm thirsty"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u2.l4.e03",
+              "type": "word_bank",
+              "prompt": "I would like water, please.",
+              "answer": "Quisiera agua, por favor.",
+              "tiles": [
+                "té",
+                "por",
+                "una",
+                "favor",
+                "quisiera",
+                "agua"
+              ],
+              "acceptedAnswers": [
+                "Por favor, quisiera agua."
+              ]
+            },
+            {
+              "id": "es_en.u2.l4.e04",
+              "type": "fill_blank",
+              "prompt": "La ___, por favor.",
+              "translation": "The check, please.",
+              "options": [
+                "hambre",
+                "cuenta",
+                "casa"
+              ],
+              "answer": "cuenta"
+            },
+            {
+              "id": "es_en.u2.l4.e05",
+              "type": "listen_tap",
+              "answer": "Tengo mucha sed.",
+              "tiles": [
+                "tengo",
+                "agua",
+                "sed",
+                "tienes",
+                "la",
+                "mucha"
+              ]
+            },
+            {
+              "id": "es_en.u2.l4.e06",
+              "type": "type_translate",
+              "prompt": "I'm hungry.",
+              "answer": "Tengo hambre.",
+              "acceptedAnswers": [
+                "Yo tengo hambre."
+              ]
+            },
+            {
+              "id": "es_en.u2.l4.e07",
+              "type": "fill_blank",
+              "prompt": "¿Cuánto ___?",
+              "translation": "How much is it?",
+              "options": [
+                "cuento",
+                "cuestan",
+                "cuesta"
+              ],
+              "answer": "cuesta"
+            },
+            {
+              "id": "es_en.u2.l4.e08",
+              "type": "word_bank",
+              "prompt": "The check, please.",
+              "answer": "La cuenta, por favor.",
+              "tiles": [
+                "favor",
+                "quisiera",
+                "la",
+                "por",
+                "cuenta",
+                "agua"
+              ],
+              "acceptedAnswers": [
+                "Por favor, la cuenta."
+              ]
+            },
+            {
+              "id": "es_en.u2.l4.e09",
+              "type": "listen_type",
+              "answer": "¿Cuánto cuesta el café?"
+            },
+            {
+              "id": "es_en.u2.l4.e10",
+              "type": "speak",
+              "answer": "Quisiera un café, por favor.",
+              "translation": "I would like a coffee, please."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u2.l5",
+          "kind": "lesson",
+          "title": "At the restaurant",
+          "exercises": [
+            {
+              "id": "es_en.u2.l5.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the cake”?",
+              "options": [
+                {
+                  "text": "el pastel",
+                  "imageKey": "cake"
+                },
+                {
+                  "text": "el huevo",
+                  "imageKey": "egg"
+                },
+                {
+                  "text": "la pizza",
+                  "imageKey": "pizza"
+                }
+              ],
+              "answer": "el pastel"
+            },
+            {
+              "id": "es_en.u2.l5.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "la mesa",
+                  "native": "the table"
+                },
+                {
+                  "target": "el menú",
+                  "native": "the menu"
+                },
+                {
+                  "target": "la sopa",
+                  "native": "the soup"
+                },
+                {
+                  "target": "la ensalada",
+                  "native": "the salad"
+                },
+                {
+                  "target": "para dos",
+                  "native": "for two"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u2.l5.e03",
+              "type": "word_bank",
+              "prompt": "A table for two, please.",
+              "answer": "Una mesa para dos, por favor.",
+              "tiles": [
+                "mesa",
+                "una",
+                "para",
+                "por",
+                "favor",
+                "un",
+                "cuenta",
+                "dos"
+              ],
+              "acceptedAnswers": [
+                "Por favor, una mesa para dos."
+              ]
+            },
+            {
+              "id": "es_en.u2.l5.e04",
+              "type": "fill_blank",
+              "prompt": "El ___, por favor.",
+              "translation": "The menu, please.",
+              "options": [
+                "sopa",
+                "menú",
+                "mesa"
+              ],
+              "answer": "menú"
+            },
+            {
+              "id": "es_en.u2.l5.e05",
+              "type": "listen_tap",
+              "answer": "Quisiera la sopa, por favor.",
+              "tiles": [
+                "la",
+                "ensalada",
+                "quisiera",
+                "por",
+                "quiero",
+                "sopa",
+                "una",
+                "favor"
+              ],
+              "acceptedAnswers": [
+                "Por favor, quisiera la sopa."
+              ]
+            },
+            {
+              "id": "es_en.u2.l5.e06",
+              "type": "type_translate",
+              "prompt": "I would like the salad.",
+              "answer": "Quisiera la ensalada.",
+              "acceptedAnswers": [
+                "Yo quisiera la ensalada.",
+                "Quiero la ensalada.",
+                "Me gustaría la ensalada."
+              ]
+            },
+            {
+              "id": "es_en.u2.l5.e07",
+              "type": "fill_blank",
+              "prompt": "La sopa y la ___.",
+              "translation": "The soup and the salad.",
+              "options": [
+                "ensalada",
+                "menú",
+                "pan"
+              ],
+              "answer": "ensalada"
+            },
+            {
+              "id": "es_en.u2.l5.e08",
+              "type": "word_bank",
+              "prompt": "The table and the menu.",
+              "answer": "La mesa y el menú.",
+              "tiles": [
+                "mesa",
+                "la",
+                "el",
+                "menú",
+                "sopa",
+                "un",
+                "y"
+              ]
+            },
+            {
+              "id": "es_en.u2.l5.e09",
+              "type": "listen_type",
+              "answer": "Una mesa para dos."
+            },
+            {
+              "id": "es_en.u2.l5.e10",
+              "type": "speak",
+              "answer": "Quisiera una ensalada.",
+              "translation": "I would like a salad."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u2.cp",
+          "kind": "checkpoint",
+          "title": "Unit checkpoint",
+          "exercises": [
+            {
+              "id": "es_en.u2.cp.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the bread”?",
+              "options": [
+                {
+                  "text": "el café",
+                  "imageKey": "coffee"
+                },
+                {
+                  "text": "el pan",
+                  "imageKey": "bread"
+                },
+                {
+                  "text": "la pizza",
+                  "imageKey": "pizza"
+                },
+                {
+                  "text": "el pastel",
+                  "imageKey": "cake"
+                }
+              ],
+              "answer": "el pan"
+            },
+            {
+              "id": "es_en.u2.cp.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "el café",
+                  "native": "the coffee"
+                },
+                {
+                  "target": "el huevo",
+                  "native": "the egg"
+                },
+                {
+                  "target": "la sopa",
+                  "native": "the soup"
+                },
+                {
+                  "target": "la cuenta",
+                  "native": "the check"
+                },
+                {
+                  "target": "la mesa",
+                  "native": "the table"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u2.cp.e03",
+              "type": "word_bank",
+              "prompt": "I would like a coffee and bread.",
+              "answer": "Quisiera un café y pan.",
+              "tiles": [
+                "pan",
+                "café",
+                "un",
+                "quisiera",
+                "una",
+                "agua",
+                "leche",
+                "y"
+              ]
+            },
+            {
+              "id": "es_en.u2.cp.e04",
+              "type": "fill_blank",
+              "prompt": "Me ___ la pizza.",
+              "translation": "I like the pizza.",
+              "options": [
+                "gustan",
+                "gusta",
+                "quiero"
+              ],
+              "answer": "gusta"
+            },
+            {
+              "id": "es_en.u2.cp.e05",
+              "type": "listen_tap",
+              "answer": "Un café con leche, por favor.",
+              "tiles": [
+                "favor",
+                "un",
+                "y",
+                "agua",
+                "café",
+                "leche",
+                "con",
+                "por",
+                "té"
+              ],
+              "acceptedAnswers": [
+                "Por favor, un café con leche."
+              ]
+            },
+            {
+              "id": "es_en.u2.cp.e06",
+              "type": "type_translate",
+              "prompt": "I don't like the soup.",
+              "answer": "No me gusta la sopa."
+            },
+            {
+              "id": "es_en.u2.cp.e07",
+              "type": "fill_blank",
+              "prompt": "Tengo ___.",
+              "translation": "I'm thirsty.",
+              "options": [
+                "cuenta",
+                "sed",
+                "ensalada"
+              ],
+              "answer": "sed"
+            },
+            {
+              "id": "es_en.u2.cp.e08",
+              "type": "word_bank",
+              "prompt": "Water and bread, please.",
+              "answer": "Agua y pan, por favor.",
+              "tiles": [
+                "un",
+                "queso",
+                "pan",
+                "favor",
+                "agua",
+                "por",
+                "y"
+              ],
+              "acceptedAnswers": [
+                "Por favor, agua y pan."
+              ]
+            },
+            {
+              "id": "es_en.u2.cp.e09",
+              "type": "listen_type",
+              "answer": "La cuenta, por favor."
+            },
+            {
+              "id": "es_en.u2.cp.e10",
+              "type": "speak",
+              "answer": "Me gusta el café con leche.",
+              "translation": "I like coffee with milk."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_en.u3",
+      "title": "Travel & places",
+      "description": "Get around, find places and book a room.",
+      "color": "unit3",
+      "guidebook": {
+        "keyPhrases": [
+          {
+            "target": "¿Dónde está el baño?",
+            "native": "Where is the bathroom?"
+          },
+          {
+            "target": "Voy al aeropuerto.",
+            "native": "I’m going to the airport."
+          },
+          {
+            "target": "Tengo una reserva.",
+            "native": "I have a reservation."
+          },
+          {
+            "target": "Todo recto.",
+            "native": "Straight ahead."
+          },
+          {
+            "target": "¿A qué hora sale el tren?",
+            "native": "What time does the train leave?"
+          }
+        ],
+        "tips": [
+          {
+            "title": "Where is it?",
+            "body": "Use **estar** to say where something is. Use **voy a** to say where you are going.",
+            "examples": [
+              {
+                "target": "El hotel está aquí.",
+                "label": "The hotel is here"
+              },
+              {
+                "target": "Voy a la playa.",
+                "label": "I’m going to the beach"
+              }
+            ]
+          },
+          {
+            "title": "A + el = al",
+            "body": "When **a** meets **el**, they join into **al**. With **la**, nothing changes.",
+            "examples": [
+              {
+                "target": "Voy al museo.",
+                "label": "a + el = al"
+              },
+              {
+                "target": "Voy a la ciudad.",
+                "label": "a + la stays"
+              }
+            ]
+          }
+        ]
+      },
+      "lessons": [
+        {
+          "id": "es_en.u3.l1",
+          "kind": "lesson",
+          "title": "Getting around",
+          "exercises": [
+            {
+              "id": "es_en.u3.l1.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the taxi”?",
+              "options": [
+                {
+                  "text": "el autobús",
+                  "imageKey": "bus"
+                },
+                {
+                  "text": "el tren",
+                  "imageKey": "train"
+                },
+                {
+                  "text": "el taxi",
+                  "imageKey": "taxi"
+                }
+              ],
+              "answer": "el taxi"
+            },
+            {
+              "id": "es_en.u3.l1.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "el taxi",
+                  "native": "the taxi"
+                },
+                {
+                  "target": "el autobús",
+                  "native": "the bus"
+                },
+                {
+                  "target": "el tren",
+                  "native": "the train"
+                },
+                {
+                  "target": "el avión",
+                  "native": "the airplane"
+                },
+                {
+                  "target": "el boleto",
+                  "native": "the ticket"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u3.l1.e03",
+              "type": "word_bank",
+              "prompt": "I go by train.",
+              "answer": "Voy en tren.",
+              "tiles": [
+                "un",
+                "en",
+                "tren",
+                "voy",
+                "taxi"
+              ],
+              "acceptedAnswers": [
+                "En tren voy."
+              ]
+            },
+            {
+              "id": "es_en.u3.l1.e04",
+              "type": "fill_blank",
+              "prompt": "Voy en ___.",
+              "translation": "I'm going by bus.",
+              "options": [
+                "café",
+                "mesa",
+                "autobús"
+              ],
+              "answer": "autobús"
+            },
+            {
+              "id": "es_en.u3.l1.e05",
+              "type": "listen_tap",
+              "answer": "Quiero un boleto de tren.",
+              "tiles": [
+                "quiero",
+                "boleto",
+                "autobús",
+                "taxi",
+                "tren",
+                "un",
+                "una",
+                "de"
+              ]
+            },
+            {
+              "id": "es_en.u3.l1.e06",
+              "type": "type_translate",
+              "prompt": "I go by taxi.",
+              "answer": "Voy en taxi.",
+              "acceptedAnswers": [
+                "Yo voy en taxi.",
+                "Voy en un taxi."
+              ]
+            },
+            {
+              "id": "es_en.u3.l1.e07",
+              "type": "fill_blank",
+              "prompt": "¿Dónde ___ el taxi?",
+              "translation": "Where is the taxi?",
+              "options": [
+                "están",
+                "está",
+                "estás"
+              ],
+              "answer": "está"
+            },
+            {
+              "id": "es_en.u3.l1.e08",
+              "type": "word_bank",
+              "prompt": "The train and the bus.",
+              "answer": "El tren y el autobús.",
+              "tiles": [
+                "y",
+                "taxi",
+                "el",
+                "el",
+                "autobús",
+                "avión",
+                "tren"
+              ]
+            },
+            {
+              "id": "es_en.u3.l1.e09",
+              "type": "listen_type",
+              "answer": "Voy en autobús."
+            },
+            {
+              "id": "es_en.u3.l1.e10",
+              "type": "speak",
+              "answer": "¿Dónde está el tren?",
+              "translation": "Where is the train?"
+            }
+          ]
+        },
+        {
+          "id": "es_en.u3.l2",
+          "kind": "lesson",
+          "title": "Directions",
+          "exercises": [
+            {
+              "id": "es_en.u3.l2.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the bus”?",
+              "options": [
+                {
+                  "text": "el autobús",
+                  "imageKey": "bus"
+                },
+                {
+                  "text": "el avión",
+                  "imageKey": "airplane"
+                },
+                {
+                  "text": "el taxi",
+                  "imageKey": "taxi"
+                }
+              ],
+              "answer": "el autobús"
+            },
+            {
+              "id": "es_en.u3.l2.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "a la derecha",
+                  "native": "to the right"
+                },
+                {
+                  "target": "a la izquierda",
+                  "native": "to the left"
+                },
+                {
+                  "target": "todo recto",
+                  "native": "straight ahead"
+                },
+                {
+                  "target": "cerca",
+                  "native": "near"
+                },
+                {
+                  "target": "lejos",
+                  "native": "far"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u3.l2.e03",
+              "type": "word_bank",
+              "prompt": "Where is the bathroom?",
+              "answer": "¿Dónde está el baño?",
+              "tiles": [
+                "casa",
+                "baño",
+                "el",
+                "está",
+                "cerca",
+                "dónde"
+              ]
+            },
+            {
+              "id": "es_en.u3.l2.e04",
+              "type": "fill_blank",
+              "prompt": "Está a la ___.",
+              "translation": "It's on the left.",
+              "options": [
+                "cerca",
+                "lejos",
+                "izquierda"
+              ],
+              "answer": "izquierda"
+            },
+            {
+              "id": "es_en.u3.l2.e05",
+              "type": "listen_tap",
+              "answer": "El baño está a la derecha.",
+              "tiles": [
+                "la",
+                "baño",
+                "derecha",
+                "aquí",
+                "a",
+                "está",
+                "izquierda",
+                "el",
+                "lejos"
+              ]
+            },
+            {
+              "id": "es_en.u3.l2.e06",
+              "type": "type_translate",
+              "prompt": "Go straight ahead.",
+              "answer": "Sigue todo recto.",
+              "acceptedAnswers": [
+                "Siga todo recto.",
+                "Sigue derecho.",
+                "Ve todo recto.",
+                "Siga derecho.",
+                "Sigue todo derecho.",
+                "Siga todo derecho.",
+                "Todo recto."
+              ]
+            },
+            {
+              "id": "es_en.u3.l2.e07",
+              "type": "fill_blank",
+              "prompt": "El hotel está ___.",
+              "translation": "The hotel is far.",
+              "options": [
+                "recto",
+                "lejos",
+                "tren"
+              ],
+              "answer": "lejos"
+            },
+            {
+              "id": "es_en.u3.l2.e08",
+              "type": "word_bank",
+              "prompt": "It is near.",
+              "answer": "Está cerca.",
+              "tiles": [
+                "derecha",
+                "el",
+                "está",
+                "cerca",
+                "lejos"
+              ]
+            },
+            {
+              "id": "es_en.u3.l2.e09",
+              "type": "listen_type",
+              "answer": "A la izquierda."
+            },
+            {
+              "id": "es_en.u3.l2.e10",
+              "type": "speak",
+              "answer": "Todo recto, a la derecha.",
+              "translation": "Straight ahead, to the right."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u3.l3",
+          "kind": "lesson",
+          "title": "At the hotel",
+          "exercises": [
+            {
+              "id": "es_en.u3.l3.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the hotel”?",
+              "options": [
+                {
+                  "text": "el hotel",
+                  "imageKey": "hotel"
+                },
+                {
+                  "text": "la playa",
+                  "imageKey": "beach"
+                },
+                {
+                  "text": "la casa",
+                  "imageKey": "house"
+                }
+              ],
+              "answer": "el hotel"
+            },
+            {
+              "id": "es_en.u3.l3.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "el hotel",
+                  "native": "the hotel"
+                },
+                {
+                  "target": "la habitación",
+                  "native": "the room"
+                },
+                {
+                  "target": "la llave",
+                  "native": "the key"
+                },
+                {
+                  "target": "la reserva",
+                  "native": "the reservation"
+                },
+                {
+                  "target": "la noche",
+                  "native": "the night"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u3.l3.e03",
+              "type": "word_bank",
+              "prompt": "I have a reservation.",
+              "answer": "Tengo una reserva.",
+              "tiles": [
+                "tengo",
+                "hotel",
+                "una",
+                "un",
+                "reserva",
+                "tienes"
+              ]
+            },
+            {
+              "id": "es_en.u3.l3.e04",
+              "type": "fill_blank",
+              "prompt": "Quisiera una ___.",
+              "translation": "I would like a room.",
+              "options": [
+                "hotel",
+                "taxi",
+                "habitación"
+              ],
+              "answer": "habitación"
+            },
+            {
+              "id": "es_en.u3.l3.e05",
+              "type": "listen_tap",
+              "answer": "Quisiera la llave, por favor.",
+              "tiles": [
+                "llave",
+                "quisiera",
+                "la",
+                "habitación",
+                "por",
+                "una",
+                "favor",
+                "reserva"
+              ],
+              "acceptedAnswers": [
+                "Por favor, quisiera la llave."
+              ]
+            },
+            {
+              "id": "es_en.u3.l3.e06",
+              "type": "type_translate",
+              "prompt": "I have a room.",
+              "answer": "Tengo una habitación.",
+              "acceptedAnswers": [
+                "Yo tengo una habitación."
+              ]
+            },
+            {
+              "id": "es_en.u3.l3.e07",
+              "type": "fill_blank",
+              "prompt": "Tengo una ___ en el hotel.",
+              "translation": "I have a reservation at the hotel.",
+              "options": [
+                "taxi",
+                "tren",
+                "reserva"
+              ],
+              "answer": "reserva"
+            },
+            {
+              "id": "es_en.u3.l3.e08",
+              "type": "word_bank",
+              "prompt": "The key and the room.",
+              "answer": "La llave y la habitación.",
+              "tiles": [
+                "y",
+                "habitación",
+                "la",
+                "la",
+                "el",
+                "hotel",
+                "llave"
+              ]
+            },
+            {
+              "id": "es_en.u3.l3.e09",
+              "type": "listen_type",
+              "answer": "Una habitación para dos noches."
+            },
+            {
+              "id": "es_en.u3.l3.e10",
+              "type": "speak",
+              "answer": "Tengo una reserva.",
+              "translation": "I have a reservation."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u3.l4",
+          "kind": "lesson",
+          "title": "Places",
+          "exercises": [
+            {
+              "id": "es_en.u3.l4.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the beach”?",
+              "options": [
+                {
+                  "text": "la casa",
+                  "imageKey": "house"
+                },
+                {
+                  "text": "el hotel",
+                  "imageKey": "hotel"
+                },
+                {
+                  "text": "la playa",
+                  "imageKey": "beach"
+                }
+              ],
+              "answer": "la playa"
+            },
+            {
+              "id": "es_en.u3.l4.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "la playa",
+                  "native": "the beach"
+                },
+                {
+                  "target": "la ciudad",
+                  "native": "the city"
+                },
+                {
+                  "target": "el aeropuerto",
+                  "native": "the airport"
+                },
+                {
+                  "target": "el museo",
+                  "native": "the museum"
+                },
+                {
+                  "target": "la estación",
+                  "native": "the station"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u3.l4.e03",
+              "type": "word_bank",
+              "prompt": "I want to go to the museum.",
+              "answer": "Quiero ir al museo.",
+              "tiles": [
+                "a",
+                "la",
+                "museo",
+                "al",
+                "playa",
+                "quiero",
+                "ir"
+              ]
+            },
+            {
+              "id": "es_en.u3.l4.e04",
+              "type": "fill_blank",
+              "prompt": "Voy ___ museo.",
+              "translation": "I'm going to the museum.",
+              "options": [
+                "al",
+                "del",
+                "a la"
+              ],
+              "answer": "al"
+            },
+            {
+              "id": "es_en.u3.l4.e05",
+              "type": "listen_tap",
+              "answer": "Voy al aeropuerto en taxi.",
+              "tiles": [
+                "a",
+                "en",
+                "tren",
+                "voy",
+                "al",
+                "taxi",
+                "la",
+                "aeropuerto"
+              ],
+              "acceptedAnswers": [
+                "En taxi voy al aeropuerto."
+              ]
+            },
+            {
+              "id": "es_en.u3.l4.e06",
+              "type": "type_translate",
+              "prompt": "I'm going to the city.",
+              "answer": "Voy a la ciudad.",
+              "acceptedAnswers": [
+                "Yo voy a la ciudad."
+              ]
+            },
+            {
+              "id": "es_en.u3.l4.e07",
+              "type": "fill_blank",
+              "prompt": "Quiero ir a ___ playa.",
+              "translation": "I want to go to the beach.",
+              "options": [
+                "el",
+                "al",
+                "la"
+              ],
+              "answer": "la"
+            },
+            {
+              "id": "es_en.u3.l4.e08",
+              "type": "word_bank",
+              "prompt": "The airport is near.",
+              "answer": "El aeropuerto está cerca.",
+              "tiles": [
+                "el",
+                "la",
+                "está",
+                "aeropuerto",
+                "cerca",
+                "museo",
+                "lejos"
+              ]
+            },
+            {
+              "id": "es_en.u3.l4.e09",
+              "type": "listen_type",
+              "answer": "El museo está en la ciudad."
+            },
+            {
+              "id": "es_en.u3.l4.e10",
+              "type": "speak",
+              "answer": "Quiero ir a la playa.",
+              "translation": "I want to go to the beach."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u3.l5",
+          "kind": "lesson",
+          "title": "Time and plans",
+          "exercises": [
+            {
+              "id": "es_en.u3.l5.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the airplane”?",
+              "options": [
+                {
+                  "text": "el avión",
+                  "imageKey": "airplane"
+                },
+                {
+                  "text": "el tren",
+                  "imageKey": "train"
+                },
+                {
+                  "text": "el autobús",
+                  "imageKey": "bus"
+                }
+              ],
+              "answer": "el avión"
+            },
+            {
+              "id": "es_en.u3.l5.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "hoy",
+                  "native": "today"
+                },
+                {
+                  "target": "mañana",
+                  "native": "tomorrow"
+                },
+                {
+                  "target": "ahora",
+                  "native": "now"
+                },
+                {
+                  "target": "después",
+                  "native": "later"
+                },
+                {
+                  "target": "¿A qué hora?",
+                  "native": "At what time?"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u3.l5.e03",
+              "type": "word_bank",
+              "prompt": "The plane leaves tomorrow.",
+              "answer": "El avión sale mañana.",
+              "tiles": [
+                "tren",
+                "ahora",
+                "hoy",
+                "sale",
+                "el",
+                "avión",
+                "mañana"
+              ],
+              "acceptedAnswers": [
+                "Mañana sale el avión."
+              ]
+            },
+            {
+              "id": "es_en.u3.l5.e04",
+              "type": "fill_blank",
+              "prompt": "El tren sale ___.",
+              "translation": "The train leaves today.",
+              "options": [
+                "hoy",
+                "cerca",
+                "playa"
+              ],
+              "answer": "hoy"
+            },
+            {
+              "id": "es_en.u3.l5.e05",
+              "type": "listen_tap",
+              "answer": "¿A qué hora sale el tren?",
+              "tiles": [
+                "avión",
+                "hoy",
+                "sale",
+                "qué",
+                "cuándo",
+                "a",
+                "el",
+                "hora",
+                "tren"
+              ]
+            },
+            {
+              "id": "es_en.u3.l5.e06",
+              "type": "type_translate",
+              "prompt": "I'm going to the airport today.",
+              "answer": "Hoy voy al aeropuerto.",
+              "acceptedAnswers": [
+                "Voy al aeropuerto hoy.",
+                "Yo voy al aeropuerto hoy."
+              ]
+            },
+            {
+              "id": "es_en.u3.l5.e07",
+              "type": "fill_blank",
+              "prompt": "¿A qué ___ sale el avión?",
+              "translation": "What time does the plane leave?",
+              "options": [
+                "ciudad",
+                "hora",
+                "mañana"
+              ],
+              "answer": "hora"
+            },
+            {
+              "id": "es_en.u3.l5.e08",
+              "type": "word_bank",
+              "prompt": "See you tomorrow.",
+              "answer": "Hasta mañana.",
+              "tiles": [
+                "luego",
+                "hasta",
+                "mañana",
+                "hoy"
+              ]
+            },
+            {
+              "id": "es_en.u3.l5.e09",
+              "type": "listen_type",
+              "answer": "El tren sale mañana."
+            },
+            {
+              "id": "es_en.u3.l5.e10",
+              "type": "speak",
+              "answer": "Voy al aeropuerto mañana.",
+              "translation": "I'm going to the airport tomorrow."
+            }
+          ]
+        },
+        {
+          "id": "es_en.u3.cp",
+          "kind": "checkpoint",
+          "title": "Unit checkpoint",
+          "exercises": [
+            {
+              "id": "es_en.u3.cp.e01",
+              "type": "mcq_image",
+              "prompt": "Which one is “the train”?",
+              "options": [
+                {
+                  "text": "el avión",
+                  "imageKey": "airplane"
+                },
+                {
+                  "text": "el tren",
+                  "imageKey": "train"
+                },
+                {
+                  "text": "el taxi",
+                  "imageKey": "taxi"
+                },
+                {
+                  "text": "el autobús",
+                  "imageKey": "bus"
+                }
+              ],
+              "answer": "el tren"
+            },
+            {
+              "id": "es_en.u3.cp.e02",
+              "type": "match_pairs",
+              "pairs": [
+                {
+                  "target": "el hotel",
+                  "native": "the hotel"
+                },
+                {
+                  "target": "la playa",
+                  "native": "the beach"
+                },
+                {
+                  "target": "el aeropuerto",
+                  "native": "the airport"
+                },
+                {
+                  "target": "a la derecha",
+                  "native": "to the right"
+                },
+                {
+                  "target": "la llave",
+                  "native": "the key"
+                }
+              ]
+            },
+            {
+              "id": "es_en.u3.cp.e03",
+              "type": "word_bank",
+              "prompt": "Where is the airport?",
+              "answer": "¿Dónde está el aeropuerto?",
+              "tiles": [
+                "el",
+                "la",
+                "está",
+                "hotel",
+                "dónde",
+                "aeropuerto",
+                "cerca"
+              ]
+            },
+            {
+              "id": "es_en.u3.cp.e04",
+              "type": "fill_blank",
+              "prompt": "Tengo una ___.",
+              "translation": "I have a reservation.",
+              "options": [
+                "tren",
+                "playa",
+                "reserva"
+              ],
+              "answer": "reserva"
+            },
+            {
+              "id": "es_en.u3.cp.e05",
+              "type": "listen_tap",
+              "answer": "El hotel está a la izquierda.",
+              "tiles": [
+                "izquierda",
+                "lejos",
+                "está",
+                "aquí",
+                "derecha",
+                "a",
+                "el",
+                "hotel",
+                "la"
+              ]
+            },
+            {
+              "id": "es_en.u3.cp.e06",
+              "type": "type_translate",
+              "prompt": "I want to go to the museum tomorrow.",
+              "answer": "Quiero ir al museo mañana.",
+              "acceptedAnswers": [
+                "Mañana quiero ir al museo.",
+                "Yo quiero ir al museo mañana."
+              ]
+            },
+            {
+              "id": "es_en.u3.cp.e07",
+              "type": "fill_blank",
+              "prompt": "Voy al aeropuerto en ___.",
+              "translation": "I'm going to the airport by taxi.",
+              "options": [
+                "playa",
+                "llave",
+                "taxi"
+              ],
+              "answer": "taxi"
+            },
+            {
+              "id": "es_en.u3.cp.e08",
+              "type": "word_bank",
+              "prompt": "The bathroom is far.",
+              "answer": "El baño está lejos.",
+              "tiles": [
+                "está",
+                "lejos",
+                "baño",
+                "cerca",
+                "el",
+                "hotel"
+              ]
+            },
+            {
+              "id": "es_en.u3.cp.e09",
+              "type": "listen_type",
+              "answer": "Voy a la playa mañana."
+            },
+            {
+              "id": "es_en.u3.cp.e10",
+              "type": "speak",
+              "answer": "¿Dónde está la estación?",
+              "translation": "Where is the station?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
