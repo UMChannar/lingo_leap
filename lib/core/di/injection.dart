@@ -1,8 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lingo_leap/core/constants/app_constants.dart';
 import 'package:lingo_leap/core/database/app_database.dart';
+import 'package:lingo_leap/core/database/db_change_notifier.dart';
 import 'package:lingo_leap/core/router/app_router.dart';
 import 'package:lingo_leap/core/storage/first_run_cleanup.dart';
 import 'package:lingo_leap/core/storage/preferences_service.dart';
@@ -11,6 +13,7 @@ import 'package:lingo_leap/core/storage/secure_storage_service.dart';
 import 'package:lingo_leap/core/storage/secure_storage_service_impl.dart';
 import 'package:lingo_leap/core/utils/clock.dart';
 import 'package:lingo_leap/core/utils/system_clock.dart';
+import 'package:lingo_leap/features/course/course_injection.dart';
 import 'package:lingo_leap/features/onboarding/onboarding_injection.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:path/path.dart';
@@ -34,12 +37,15 @@ Future<void> configureDependencies() async {
     ..registerSingleton<Database>(database)
     ..registerSingleton<Clock>(const SystemClock())
     ..registerSingleton<Uuid>(const Uuid())
+    ..registerSingleton<DbChangeNotifier>(DbChangeNotifier())
+    ..registerSingleton<AssetBundle>(rootBundle)
     ..registerLazySingleton<FirstRunCleanup>(
       () =>
           FirstRunCleanup(sl<PreferencesService>(), sl<SecureStorageService>()),
     );
 
   registerOnboardingFeature(sl);
+  registerCourseFeature(sl);
 
   sl.registerLazySingleton<GoRouter>(
     () => createAppRouter(sl<OnboardingStatusCubit>()),

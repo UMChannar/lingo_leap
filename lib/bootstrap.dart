@@ -9,6 +9,8 @@ import 'package:lingo_leap/core/di/injection.dart';
 import 'package:lingo_leap/core/storage/first_run_cleanup.dart';
 import 'package:lingo_leap/core/utils/app_bloc_observer.dart';
 import 'package:lingo_leap/core/utils/app_logger.dart';
+import 'package:lingo_leap/features/course/domain/usecases/seed_course_content.dart';
+import 'package:lingo_leap/features/onboarding/domain/entities/course_language.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 
 const List<(String, String)> _fontLicenses = [
@@ -39,6 +41,10 @@ Future<void> bootstrap() async {
 
   await configureDependencies();
   await sl<FirstRunCleanup>().run();
+  // Failures are logged inside the repository; the path screen offers a retry.
+  for (final course in CourseLanguage.values.where((c) => c.isAvailable)) {
+    await sl<SeedCourseContent>()(course.courseId);
+  }
   await sl<OnboardingStatusCubit>().check();
 
   runApp(const App());
