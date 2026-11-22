@@ -101,12 +101,112 @@
   "tabPractice": "Practice",
   "tabLeagues": "Leagues",
   "tabProfile": "Profile",
-  "placeholderLearnTitle": "Your learning path",
-  "placeholderLearnMessage": "Lessons are coming soon.",
   "placeholderPracticeTitle": "Practice",
   "placeholderPracticeMessage": "Review what you have learned. Coming soon.",
   "placeholderLeaguesTitle": "Leagues",
   "placeholderLeaguesMessage": "Compete with other learners. Coming soon.",
   "placeholderProfileTitle": "Your profile",
-  "placeholderProfileMessage": "Stats and achievements are coming soon."
+  "placeholderProfileMessage": "Stats and achievements are coming soon.",
+  "commonRetry": "Try again",
+  "commonLoading": "Loading",
+  "pathUnitLabel": "Unit {unit} · Section 1",
+  "@pathUnitLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "int"
+      }
+    }
+  },
+  "pathOpenGuidebook": "Open guidebook",
+  "pathStart": "START",
+  "pathJumpBackIn": "JUMP BACK IN",
+  "pathLessonCompleted": "Lesson {number}, completed",
+  "@pathLessonCompleted": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pathLessonStart": "Lesson {number}, start",
+  "@pathLessonStart": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pathLessonContinue": "Lesson {number}, continue",
+  "@pathLessonContinue": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pathLessonLocked": "Lesson {number}, locked",
+  "@pathLessonLocked": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pathCheckpointCompleted": "Unit checkpoint, completed",
+  "pathCheckpointStart": "Unit checkpoint, start",
+  "pathCheckpointContinue": "Unit checkpoint, continue",
+  "pathCheckpointLocked": "Unit checkpoint, locked",
+  "pathLockedLessonMessage": "Complete the lessons above to unlock this one.",
+  "pathLockedCheckpointMessage": "Finish every lesson in this unit to unlock the checkpoint.",
+  "pathCourseChipLabel": "Course: {language}",
+  "@pathCourseChipLabel": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "pathStreakLabel": "{count, plural, =1{Streak {count} day} other{Streak {count} days}}",
+  "@pathStreakLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pathGemsLabel": "{count, plural, =1{{count} gem} other{{count} gems}}",
+  "@pathGemsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pathHeartsLabel": "{count, plural, =1{{count} heart} other{{count} hearts}}",
+  "@pathHeartsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pathErrorTitle": "We couldn't load your path",
+  "pathEmptyTitle": "No lessons yet",
+  "pathEmptyMessage": "Your lessons are not on this device yet. Try again to load them.",
+  "pathLoadingLabel": "Loading your learning path",
+  "guidebookUnitLabel": "Unit {unit} guidebook",
+  "@guidebookUnitLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "int"
+      }
+    }
+  },
+  "guidebookClose": "Close guidebook",
+  "guidebookKeyPhrases": "Key phrases",
+  "guidebookGrammarTip": "Grammar tip",
+  "guidebookErrorTitle": "We couldn't load the guidebook",
+  "lessonPlaceholderTitle": "Lessons are almost here",
+  "lessonPlaceholderMessage": "The lesson player arrives in the next update.",
+  "lessonPlaceholderClose": "Close lesson"
 }

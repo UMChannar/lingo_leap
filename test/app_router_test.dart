@@ -2,8 +2,14 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lingo_leap/core/di/injection.dart';
 import 'package:lingo_leap/core/router/app_router.dart';
 import 'package:lingo_leap/core/theme/app_theme.dart';
+import 'package:lingo_leap/core/widgets/app_nav_item.dart';
+import 'package:lingo_leap/core/widgets/loading_view.dart';
+import 'package:lingo_leap/features/course/presentation/bloc/path_bloc.dart';
+import 'package:lingo_leap/features/course/presentation/bloc/path_event.dart';
+import 'package:lingo_leap/features/course/presentation/bloc/path_state.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_state.dart';
 import 'package:lingo_leap/l10n/app_localizations.dart';
@@ -11,7 +17,22 @@ import 'package:lingo_leap/l10n/app_localizations.dart';
 class _MockStatusCubit extends MockCubit<OnboardingStatusState>
     implements OnboardingStatusCubit {}
 
+class _MockPathBloc extends MockBloc<PathEvent, PathState>
+    implements PathBloc {}
+
 void main() {
+  setUp(() {
+    final pathBloc = _MockPathBloc();
+    whenListen(
+      pathBloc,
+      const Stream<PathState>.empty(),
+      initialState: const PathState(status: PathStatus.loading),
+    );
+    sl.registerFactory<PathBloc>(() => pathBloc);
+  });
+
+  tearDown(sl.reset);
+
   Future<void> pumpRouter(WidgetTester tester, {required bool complete}) async {
     tester.view.physicalSize = const Size(400, 900);
     tester.view.devicePixelRatio = 1;
@@ -44,8 +65,8 @@ void main() {
     tester,
   ) async {
     await pumpRouter(tester, complete: true);
-    expect(find.text('Your learning path'), findsOneWidget);
-    expect(find.byType(NavigationDestination), findsNWidgets(4));
+    expect(find.byType(LoadingView), findsOneWidget);
+    expect(find.byType(AppNavItem), findsNWidgets(4));
 
     await tester.tap(find.text('Leagues'));
     await tester.pumpAndSettle();
@@ -58,6 +79,6 @@ void main() {
   testWidgets('users who have not onboarded see Welcome', (tester) async {
     await pumpRouter(tester, complete: false);
     expect(find.text('GET STARTED'), findsOneWidget);
-    expect(find.byType(NavigationDestination), findsNothing);
+    expect(find.byType(AppNavItem), findsNothing);
   });
 }

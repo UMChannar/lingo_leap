@@ -6,12 +6,17 @@ import 'package:lingo_leap/core/router/routes.dart';
 import 'package:lingo_leap/core/utils/extensions/context_l10n.dart';
 import 'package:lingo_leap/core/widgets/app_shell.dart';
 import 'package:lingo_leap/core/widgets/placeholder_tab_page.dart';
+import 'package:lingo_leap/features/course/presentation/pages/guidebook_page.dart';
+import 'package:lingo_leap/features/course/presentation/pages/learning_path_page.dart';
+import 'package:lingo_leap/features/course/presentation/pages/lesson_placeholder_page.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:lingo_leap/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lingo_leap/features/onboarding/presentation/pages/welcome_page.dart';
 
 GoRouter createAppRouter(OnboardingStatusCubit status) {
+  final rootNavigatorKey = GlobalKey<NavigatorState>();
   return GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: Routes.learn,
     refreshListenable: GoRouterRefreshStream(status.stream),
     redirect: (context, state) => resolveRedirect(
@@ -37,11 +42,25 @@ GoRouter createAppRouter(OnboardingStatusCubit status) {
               GoRoute(
                 path: Routes.learn,
                 name: Routes.learnName,
-                builder: (context, state) => PlaceholderTabPage(
-                  icon: Icons.map_outlined,
-                  title: context.l10n.placeholderLearnTitle,
-                  message: context.l10n.placeholderLearnMessage,
-                ),
+                builder: (context, state) => const LearningPathPage(),
+                routes: [
+                  GoRoute(
+                    path: Routes.lessonSegment,
+                    name: Routes.lessonName,
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => LessonPlaceholderPage(
+                      lessonId: state.pathParameters[Routes.lessonIdParam]!,
+                    ),
+                  ),
+                  GoRoute(
+                    path: Routes.guidebookSegment,
+                    name: Routes.guidebookName,
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => GuidebookPage(
+                      unitId: state.pathParameters[Routes.unitIdParam]!,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

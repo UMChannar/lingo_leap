@@ -418,18 +418,6 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get tabProfile;
 
-  /// No description provided for @placeholderLearnTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your learning path'**
-  String get placeholderLearnTitle;
-
-  /// No description provided for @placeholderLearnMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Lessons are coming soon.'**
-  String get placeholderLearnMessage;
-
   /// No description provided for @placeholderPracticeTitle.
   ///
   /// In en, this message translates to:
@@ -465,6 +453,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stats and achievements are coming soon.'**
   String get placeholderProfileMessage;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonRetry;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get commonLoading;
+
+  /// No description provided for @pathUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit {unit} · Section 1'**
+  String pathUnitLabel(int unit);
+
+  /// No description provided for @pathOpenGuidebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Open guidebook'**
+  String get pathOpenGuidebook;
+
+  /// No description provided for @pathStart.
+  ///
+  /// In en, this message translates to:
+  /// **'START'**
+  String get pathStart;
+
+  /// No description provided for @pathJumpBackIn.
+  ///
+  /// In en, this message translates to:
+  /// **'JUMP BACK IN'**
+  String get pathJumpBackIn;
+
+  /// No description provided for @pathLessonCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {number}, completed'**
+  String pathLessonCompleted(int number);
+
+  /// No description provided for @pathLessonStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {number}, start'**
+  String pathLessonStart(int number);
+
+  /// No description provided for @pathLessonContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {number}, continue'**
+  String pathLessonContinue(int number);
+
+  /// No description provided for @pathLessonLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {number}, locked'**
+  String pathLessonLocked(int number);
+
+  /// No description provided for @pathCheckpointCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit checkpoint, completed'**
+  String get pathCheckpointCompleted;
+
+  /// No description provided for @pathCheckpointStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit checkpoint, start'**
+  String get pathCheckpointStart;
+
+  /// No description provided for @pathCheckpointContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit checkpoint, continue'**
+  String get pathCheckpointContinue;
+
+  /// No description provided for @pathCheckpointLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit checkpoint, locked'**
+  String get pathCheckpointLocked;
+
+  /// No description provided for @pathLockedLessonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the lessons above to unlock this one.'**
+  String get pathLockedLessonMessage;
+
+  /// No description provided for @pathLockedCheckpointMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish every lesson in this unit to unlock the checkpoint.'**
+  String get pathLockedCheckpointMessage;
+
+  /// No description provided for @pathCourseChipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Course: {language}'**
+  String pathCourseChipLabel(String language);
+
+  /// No description provided for @pathStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Streak {count} day} other{Streak {count} days}}'**
+  String pathStreakLabel(int count);
+
+  /// No description provided for @pathGemsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} gem} other{{count} gems}}'**
+  String pathGemsLabel(int count);
+
+  /// No description provided for @pathHeartsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} heart} other{{count} hearts}}'**
+  String pathHeartsLabel(int count);
+
+  /// No description provided for @pathErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your path'**
+  String get pathErrorTitle;
+
+  /// No description provided for @pathEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons yet'**
+  String get pathEmptyTitle;
+
+  /// No description provided for @pathEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lessons are not on this device yet. Try again to load them.'**
+  String get pathEmptyMessage;
+
+  /// No description provided for @pathLoadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your learning path'**
+  String get pathLoadingLabel;
+
+  /// No description provided for @guidebookUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit {unit} guidebook'**
+  String guidebookUnitLabel(int unit);
+
+  /// No description provided for @guidebookClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close guidebook'**
+  String get guidebookClose;
+
+  /// No description provided for @guidebookKeyPhrases.
+  ///
+  /// In en, this message translates to:
+  /// **'Key phrases'**
+  String get guidebookKeyPhrases;
+
+  /// No description provided for @guidebookGrammarTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar tip'**
+  String get guidebookGrammarTip;
+
+  /// No description provided for @guidebookErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the guidebook'**
+  String get guidebookErrorTitle;
+
+  /// No description provided for @lessonPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons are almost here'**
+  String get lessonPlaceholderTitle;
+
+  /// No description provided for @lessonPlaceholderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson player arrives in the next update.'**
+  String get lessonPlaceholderMessage;
+
+  /// No description provided for @lessonPlaceholderClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close lesson'**
+  String get lessonPlaceholderClose;
 }
 
 class _AppLocalizationsDelegate
