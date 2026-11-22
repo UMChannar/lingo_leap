@@ -18,9 +18,9 @@
 - [ ] Sign up later (guest mode first, prompt after first lesson to save progress)
 
 ## 2. Learning Path (Home)
-- [ ] Vertical winding path of lesson nodes per unit
-- [ ] Node states: locked / current (bouncing) / completed (crown/stars)
-- [ ] Unit header: title, description, color theme, guidebook (key phrases & grammar tips)
+- [x] Vertical winding path of lesson nodes per unit
+- [x] Node states: locked / current (bouncing) / completed (crown/stars)
+- [x] Unit header: title, description, color theme, guidebook (key phrases & grammar tips)
 - [ ] Unit checkpoint test at the end of each unit (unlocks next)
 - [ ] Top bar: streak 🔥, XP/gems 💎, hearts ❤️, language flag
 
@@ -129,9 +129,22 @@ exercise {
 - **Level step:** "Find my level" (placement test) is shown disabled with a COMING SOON tag; "Start from scratch" is the only selectable option. `StartLevel.placement` exists in domain for later. The Level checkbox stays unticked.
 - **Reminder:** only the time and the on/off choice are stored. Notification permission and scheduling are not built yet, so "Reminder time + notification permission" stays unticked.
 - **Daily goal XP:** Casual 5 min = 10 XP, Regular 10 = 20, Serious 15 = 30, Intense 20 = 40 (2 XP/min). The goal is stored by name; XP is derived in domain code so numbers can change without a migration.
-- **Storage:** answers live in one `user_stats` row (migration v1, onboarding columns only; M5 adds XP/streak/hearts in v2). The `onboarding_seen` flag lives in SharedPreferences and is written only after the SQLite write succeeds. Because nothing syncs, `user_stats` has no `is_deleted` / `sync_status` columns.
+- **Storage:** answers live in one `user_stats` row (migration v1, onboarding columns only; M2 added the content tables and `lesson_progress` in v2; M5 adds XP/streak/hearts in v3). The `onboarding_seen` flag lives in SharedPreferences and is written only after the SQLite write succeeds. Because nothing syncs, `user_stats` has no `is_deleted` / `sync_status` columns.
 - **Guest mode:** setup finished with no account. "I already have an account" on Welcome shows a "coming soon" snackbar placeholder. The guest "save your progress" prompt after the first lesson is still pending (M3).
 - **`OnboardingStatusCubit`** is an app-scoped lazy singleton (not a factory like other cubits) because both the router redirect and the pages share it.
 - **Killing the app mid-onboarding** discards the answers; the next launch starts at Welcome.
-- **Deferred core files/packages:** `firestore_paths`, `db_change_notifier`, `connectivity_service`, `notification_service`, TTS/STT services, `validators`, `env.dart`, `StreamUseCase`; packages `bloc_concurrency`, `cryptography`, `connectivity_plus`, `flutter_local_notifications` and the section 20 extras arrive with the milestone that needs them.
+- **Deferred core files/packages:** `firestore_paths`, `connectivity_service`, `notification_service`, TTS/STT services, `validators`, `env.dart`; packages `cryptography`, `connectivity_plus`, `flutter_local_notifications` and the section 20 extras arrive with the milestone that needs them.
 - **Fonts:** Fredoka and Nunito static TTFs are bundled in `assets/fonts/` (SIL OFL, license texts registered with `LicenseRegistry`).
+- **Course content (M2):** `assets/content/es_en/course.json` holds 3 units (Greetings & basics, Food & drink, Travel & places), each with 5 lessons and a checkpoint, 10 exercises each (180 total). `ContentSeeder` is the `SeedCourseContent` use case, run in `bootstrap()` before the first screen. It imports only when the bundled `contentVersion` is higher than the stored one (`content_meta` table), so **bump `contentVersion` whenever `course.json` changes** (currently 2). A failed import is logged and never crashes the app; the path shows an error with "Try again".
+- **Course id** is `<target>_<source>`: `es_en` means you learn Spanish (es) from English (en). `course.json` states it with `"from": "en", "to": "es"`.
+- **Content ids** are stable readable strings (`es_en.u1.l3`, `es_en.u1.cp`), not UUIDs, because they are bundled content rather than user records and progress must survive re-seeding.
+- **`lesson_progress` has no foreign key to `lessons` on purpose.** Re-seeding deletes and reinserts lessons; a cascade would wipe progress. Progress rows for lessons that no longer exist are ignored.
+- **Migration v2** (M2) adds `units`, `lessons`, `exercises`, `content_meta` and `lesson_progress`. M5's XP/streak/hearts columns therefore go in v3.
+- **Reactive reads:** `DbChangeNotifier`, `StreamUseCase`, `guardStream` and the `bloc_concurrency` package were added in M2 (`PathBloc` uses `restartable()`).
+- **Exercise mix:** every lesson contains all 8 exercise types across the unit. M3 skips types that have no widget yet (listen, speak, type) until M4.
+- **Top bar:** the Learn tab shows starting values (streak 0, gems 0, hearts 5) until M5 supplies real data, so "Top bar" stays unticked. The checkpoint test is played in M3, so that item stays unticked too.
+- **Unit description** is shown as a subtitle on the Guidebook page, not on the path card.
+- **Guidebook speaker buttons** are hidden until M4 adds text-to-speech.
+- **Picture exercises:** `mcq_image` options store an `imageKey` from a fixed list of 17 words (`PictureKey`). M3 renders each as a Material icon on a tinted card.
+- **Derived colours (M2)** that the mockups do not define: unit 3 teal label/halo `#DDF6F3`, guidebook button `#0F968A` (border `#4CC9BC`), START text `#0D8379`, dark halo `#123330`, dark START text `#5FD9CC`; unit 1 dark halo `#1F2E14`, START text `#9BE04A`; unit 2 light halo `#EDE9FF`, START text `#5A43D6`; dark guidebook tip card background `#2E2713`, title `#FFC22E`, text `#E8DDBA`, mini cards `#121812`.
+- **Typography:** the path uses the nearest existing text styles (unit title 24 instead of 22, stat numbers 18 instead of 17, "Key phrases" 20 instead of 19, START bubble 17 instead of 16).
