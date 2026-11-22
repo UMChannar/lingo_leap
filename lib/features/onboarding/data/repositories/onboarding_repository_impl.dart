@@ -1,3 +1,4 @@
+import 'package:lingo_leap/core/error/exceptions.dart';
 import 'package:lingo_leap/core/error/guard.dart';
 import 'package:lingo_leap/core/error/result.dart';
 import 'package:lingo_leap/features/onboarding/data/datasources/onboarding_local_data_source.dart';
@@ -22,5 +23,16 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
   @override
   Future<Result<bool>> isOnboardingComplete() {
     return guard(() async => _local.isOnboardingComplete());
+  }
+
+  @override
+  Future<Result<LearningPreferences>> getLearningPreferences() {
+    return guard(() async {
+      final model = await _local.readPreferences();
+      if (model == null) {
+        throw const CacheException('No learning preferences saved');
+      }
+      return model.toEntity();
+    }, cacheMessage: loadFailureMessage);
   }
 }

@@ -6,6 +6,7 @@ import 'package:lingo_leap/features/onboarding/data/repositories/onboarding_repo
 import 'package:lingo_leap/features/onboarding/domain/repositories/onboarding_repository.dart';
 import 'package:lingo_leap/features/onboarding/domain/usecases/check_onboarding_status.dart';
 import 'package:lingo_leap/features/onboarding/domain/usecases/complete_onboarding.dart';
+import 'package:lingo_leap/features/onboarding/domain/usecases/get_learning_preferences.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_cubit.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:sqflite/sqflite.dart';
@@ -29,6 +30,9 @@ void registerOnboardingFeature(GetIt sl) {
     )
     ..registerLazySingleton<CheckOnboardingStatus>(
       () => CheckOnboardingStatus(sl<OnboardingRepository>()),
+    )
+    ..registerLazySingleton<GetLearningPreferences>(
+      () => GetLearningPreferences(sl<OnboardingRepository>()),
     )
     ..registerFactory<OnboardingCubit>(
       () => OnboardingCubit(sl<CompleteOnboarding>()),

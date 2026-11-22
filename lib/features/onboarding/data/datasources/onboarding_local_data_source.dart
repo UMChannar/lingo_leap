@@ -50,5 +50,15 @@ class OnboardingLocalDataSource {
     }
   }
 
+  Future<LearningPreferencesModel?> readPreferences() async {
+    try {
+      final rows = await _db.query(DbTables.userStats, limit: 1);
+      if (rows.isEmpty) return null;
+      return LearningPreferencesModel.fromMap(rows.first);
+    } on Object {
+      throw const CacheException('Could not read learning preferences');
+    }
+  }
+
   bool isOnboardingComplete() => _prefs.onboardingSeen;
 }

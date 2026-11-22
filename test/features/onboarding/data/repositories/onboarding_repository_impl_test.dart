@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lingo_leap/core/error/exceptions.dart';
 import 'package:lingo_leap/core/error/failures.dart';
+import 'package:lingo_leap/core/error/guard.dart';
 import 'package:lingo_leap/core/error/result.dart';
 import 'package:lingo_leap/features/onboarding/data/datasources/onboarding_local_data_source.dart';
 import 'package:lingo_leap/features/onboarding/data/models/learning_preferences_model.dart';
@@ -60,5 +61,20 @@ void main() {
         .thenThrow(const CacheException('x'));
     final result = await repo.isOnboardingComplete();
     expect((result as Err<bool>).failure, isA<CacheFailure>());
+  });
+
+  test('getLearningPreferences returns the stored preferences', () async {
+    when(() => source.readPreferences())
+        .thenAnswer((_) async => LearningPreferencesModel.fromEntity(prefs));
+    final result = await repo.getLearningPreferences();
+    expect((result as Ok<LearningPreferences>).value, prefs);
+  });
+
+  test('getLearningPreferences returns Err when no row exists', () async {
+    when(() => source.readPreferences()).thenAnswer((_) async => null);
+    final result = await repo.getLearningPreferences();
+    final failure = (result as Err<LearningPreferences>).failure;
+    expect(failure, isA<CacheFailure>());
+    expect(failure.message, loadFailureMessage);
   });
 }

@@ -4,4 +4,5 @@ import 'package:lingo_leap/features/onboarding/domain/entities/learning_preferen
 abstract interface class OnboardingRepository {
   Future<Result<void>> completeOnboarding(LearningPreferences prefs);
   Future<Result<bool>> isOnboardingComplete();
+  Future<Result<LearningPreferences>> getLearningPreferences();
 }

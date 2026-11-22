@@ -86,4 +86,18 @@ void main() {
     when(() => prefs.onboardingSeen).thenReturn(true);
     expect(source.isOnboardingComplete(), isTrue);
   });
+
+  test('readPreferences returns null when nothing is saved', () async {
+    expect(await source.readPreferences(), isNull);
+  });
+
+  test('readPreferences returns the saved row', () async {
+    await source.saveAndMarkComplete(model);
+    expect(await source.readPreferences(), model);
+  });
+
+  test('readPreferences throws CacheException on a closed database', () async {
+    await db.close();
+    await expectLater(source.readPreferences(), throwsA(isA<CacheException>()));
+  });
 }

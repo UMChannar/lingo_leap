@@ -9,4 +9,8 @@ enum CourseLanguage {
 
   final String courseId;
   final bool isAvailable;
+
+  /// Course ids are `<target>_<source>`: `es_en` teaches Spanish to English
+  /// speakers.
+  String get targetLanguageCode => courseId.split('_').first.toUpperCase();
 }
