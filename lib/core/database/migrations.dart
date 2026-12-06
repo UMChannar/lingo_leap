@@ -63,6 +63,22 @@ CREATE TABLE lesson_progress (
 )''',
       'CREATE INDEX idx_lesson_progress_course ON lesson_progress (course_id)',
     ],
+    3: [
+      'ALTER TABLE user_stats ADD COLUMN total_xp INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE user_stats ADD COLUMN gems INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE user_stats ADD COLUMN hearts INTEGER NOT NULL DEFAULT 5',
+      'ALTER TABLE user_stats ADD COLUMN hearts_last_regen_at INTEGER',
+      'ALTER TABLE user_stats ADD COLUMN streak_current INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE user_stats ADD COLUMN streak_longest INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE user_stats ADD COLUMN streak_last_active_date TEXT',
+      'ALTER TABLE user_stats ADD COLUMN streak_freezes INTEGER NOT NULL DEFAULT 0',
+      '''
+CREATE TABLE xp_log (
+  date TEXT PRIMARY KEY,
+  xp INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL
+)''',
+    ],
   };
 
   static int get latestVersion => all.keys.reduce((a, b) => a > b ? a : b);

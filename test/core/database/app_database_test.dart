@@ -16,8 +16,8 @@ Future<Set<String>> _tables(Database db) async {
 void main() {
   sqfliteFfiInit();
 
-  test('latest version is 2', () {
-    expect(Migrations.latestVersion, 2);
+  test('latest version is 3', () {
+    expect(Migrations.latestVersion, 3);
   });
 
   test('opens with user_stats table and foreign keys on', () async {
@@ -40,13 +40,21 @@ void main() {
       'reminders_enabled',
       'created_at',
       'updated_at',
+      'total_xp',
+      'gems',
+      'hearts',
+      'hearts_last_regen_at',
+      'streak_current',
+      'streak_longest',
+      'streak_last_active_date',
+      'streak_freezes',
     });
 
     final fk = await db.rawQuery('PRAGMA foreign_keys');
     expect(fk.first['foreign_keys'], 1);
   });
 
-  test('a fresh open creates every v2 table', () async {
+  test('a fresh open creates every v3 table', () async {
     final db = await AppDatabase.open(
       factory: databaseFactoryFfi,
       path: inMemoryDatabasePath,
@@ -62,6 +70,7 @@ void main() {
         'exercises',
         'content_meta',
         'lesson_progress',
+        'xp_log',
       ]),
     );
   });
@@ -100,8 +109,11 @@ void main() {
 
     final rows = await db.query('user_stats');
     expect(rows.single['id'], 'row-1');
+    expect(rows.single['hearts'], 5);
+    expect(rows.single['total_xp'], 0);
     expect(await _tables(db), contains('lesson_progress'));
     expect(await _tables(db), contains('units'));
+    expect(await _tables(db), contains('xp_log'));
   });
 
   test('deleting a unit cascades to lessons and exercises', () async {
