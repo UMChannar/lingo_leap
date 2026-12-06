@@ -29,9 +29,9 @@
 - [x] Progress bar at top, close (with "are you sure?" sheet)
 - [x] Check button → feedback sheet: green (correct) / red (correct answer shown)
 - [x] Wrong answers re-queued at end of lesson
-- [ ] Sound effects for correct / wrong; haptics
+- [x] Sound effects for correct / wrong; haptics
 - [x] Lesson complete screen: XP earned, accuracy %, time taken, combo bonus
-- [ ] Animated celebration (Lottie / Rive mascot)
+- [x] Animated celebration (Lottie / Rive mascot)
 
 ### Exercise Types
 - [x] **Multiple choice (image)**: "Which one is 'the apple'?", 3–4 picture cards
@@ -157,3 +157,4 @@ exercise {
 - **Practice & review (M6):** Migration v4 adds `words` (SM-2 strength, ease, interval_days, repetitions, due_at) and `mistakes` tables. `LessonBloc` records missed exercises via `RecordMistake` and extracts vocabulary from completed lessons via `LessonWordExtractor` + `RecordLearnedWords`. `Sm2Scheduler` drives `PracticeSessionPage` (due/weak word recall with TTS and +1 heart earned via `EarnPracticeHeart`), `MistakesReviewPage` replays and clears missed exercises, and `VocabularyPage` shows searchable learned words with color-coded strength bars and tap-to-hear TTS.
 - **Leagues, achievements & profile (M7):** Added `fl_chart` for the 7-day XP bar chart. `LeagueRules` (top 7 promote, bottom 5 demote, Bronze → Diamond) + deterministic `LeagueBotSeeder` (20 bots per week) power `LeaguesPage` from local weekly `xp_log`. `AchievementEvaluator` computes 6 milestones (First Steps, Wildfire 7-day streak, XP Champion 1000 XP, Steady Learner 5 lessons, Word Collector 20 words, Unit Master checkpoint) displayed in `AchievementsGrid` on `ProfilePage`. Friends remain unticked (stretch, local-only MVP).
 - **Settings & local notifications (M8):** Added `flutter_local_notifications`, `timezone`, and `flutter_timezone` with Android `POST_NOTIFICATIONS` permission. `LocalNotificationService` requests notification permission and schedules repeating daily + 20:00 streak-at-risk reminders. `SettingsPage` (opened from Profile header) updates daily goal, reminder time, sound/speaking/listening toggles (wired into `LoadLesson` exercise filtering), live `ThemeCubit` (System/Light/Dark), and local progress reset. Cloud account auth/FCM push remain unticked per the local-only MVP decision.
+- **Polish & celebrations (M9):** Added `audioplayers` + bundled WAV chimes (`assets/audio/correct.wav`, `wrong.wav`, `complete.wav`) behind `SoundEffectsService` (respects `soundEffectsEnabled` preference) wired into `LessonScreen` alongside haptics. Added `CelebrationMascot` (bouncing `HopMascot` + theme-colored confetti burst painter, respecting `disableAnimations`) on `LessonCompleteView`.
