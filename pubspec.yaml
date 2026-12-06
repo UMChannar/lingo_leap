@@ -25,6 +25,8 @@ dependencies:
   logger: ^2.8.0
   bloc_concurrency: ^0.3.0
   diacritic: ^0.1.6
+  flutter_tts: ^4.2.5
+  speech_to_text: ^7.5.0
 
 dev_dependencies:
   flutter_test:

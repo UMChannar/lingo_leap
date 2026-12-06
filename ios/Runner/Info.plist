@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Lingo Leap uses the microphone for speaking exercises.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Lingo Leap uses speech recognition to check your pronunciation during speaking exercises.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
