@@ -13,6 +13,8 @@ import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_event.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_phase.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_state.dart';
 import 'package:lingo_leap/features/lesson/presentation/pages/lesson_screen.dart';
+import 'package:lingo_leap/features/progress/domain/entities/lesson_reward_result.dart';
+import 'package:lingo_leap/features/progress/domain/entities/lesson_xp_breakdown.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/pump_app.dart';
@@ -209,6 +211,19 @@ void main() {
         queue: LessonQueue.fromExercises([mcqExercise]).markCorrect(),
         elapsed: const Duration(seconds: 75),
         isFirstCompletedLesson: true,
+        reward: const LessonRewardResult(
+          xpBreakdown: LessonXpBreakdown(
+            exerciseXp: 20,
+            completionBonus: 10,
+            perfectBonus: 5,
+            comboBonus: 5,
+            gemsEarned: 10,
+          ),
+          dailyGoalMetNow: true,
+          streakAfter: 1,
+          todayXpAfter: 40,
+          dailyGoalXp: 20,
+        ),
       );
 
       for (final theme in [AppTheme.light, AppTheme.dark]) {
@@ -220,8 +235,13 @@ void main() {
           textScale: 1.3,
         );
         expect(find.text('Lesson complete!'), findsOneWidget);
+        expect(find.text('+40'), findsOneWidget);
         expect(find.text('100%'), findsOneWidget);
         expect(find.text('1:15'), findsOneWidget);
+        expect(find.text('+5 combo'), findsOneWidget);
+        expect(find.text('+5 perfect'), findsOneWidget);
+        expect(find.text('+10 gems'), findsOneWidget);
+        expect(find.text('Daily goal met!'), findsOneWidget);
         expect(find.text('Save your progress'), findsOneWidget);
         expect(tester.takeException(), isNull);
       }

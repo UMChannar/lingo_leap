@@ -7,6 +7,7 @@ import 'package:lingo_leap/features/lesson/domain/entities/lesson_answer.dart';
 import 'package:lingo_leap/features/lesson/domain/entities/lesson_content.dart';
 import 'package:lingo_leap/features/lesson/domain/services/lesson_queue.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_phase.dart';
+import 'package:lingo_leap/features/progress/domain/entities/lesson_reward_result.dart';
 
 const Object _unset = Object();
 
@@ -18,12 +19,14 @@ final class LessonState extends Equatable {
     this.queue = const LessonQueue(),
     this.hearts = AppConstants.startingHearts,
     this.combo = 0,
+    this.maxCombo = 0,
     this.mistakes = 0,
     this.startedAt,
     this.answer = const NoAnswer(),
     this.lastResult,
     this.isFirstCompletedLesson = false,
     this.elapsed = Duration.zero,
+    this.reward,
     this.isListening = false,
     this.speechUnavailable = false,
     this.failure,
@@ -35,12 +38,14 @@ final class LessonState extends Equatable {
   final LessonQueue queue;
   final int hearts;
   final int combo;
+  final int maxCombo;
   final int mistakes;
   final DateTime? startedAt;
   final LessonAnswer answer;
   final AnswerResult? lastResult;
   final bool isFirstCompletedLesson;
   final Duration elapsed;
+  final LessonRewardResult? reward;
   final bool isListening;
   final bool speechUnavailable;
   final Failure? failure;
@@ -87,12 +92,14 @@ final class LessonState extends Equatable {
     LessonQueue? queue,
     int? hearts,
     int? combo,
+    int? maxCombo,
     int? mistakes,
     Object? startedAt = _unset,
     LessonAnswer? answer,
     Object? lastResult = _unset,
     bool? isFirstCompletedLesson,
     Duration? elapsed,
+    Object? reward = _unset,
     bool? isListening,
     bool? speechUnavailable,
     Object? failure = _unset,
@@ -106,6 +113,7 @@ final class LessonState extends Equatable {
       queue: queue ?? this.queue,
       hearts: hearts ?? this.hearts,
       combo: combo ?? this.combo,
+      maxCombo: maxCombo ?? this.maxCombo,
       mistakes: mistakes ?? this.mistakes,
       startedAt: identical(startedAt, _unset)
           ? this.startedAt
@@ -117,6 +125,9 @@ final class LessonState extends Equatable {
       isFirstCompletedLesson:
           isFirstCompletedLesson ?? this.isFirstCompletedLesson,
       elapsed: elapsed ?? this.elapsed,
+      reward: identical(reward, _unset)
+          ? this.reward
+          : reward as LessonRewardResult?,
       isListening: isListening ?? this.isListening,
       speechUnavailable: speechUnavailable ?? this.speechUnavailable,
       failure: identical(failure, _unset) ? this.failure : failure as Failure?,
@@ -131,12 +142,14 @@ final class LessonState extends Equatable {
     queue,
     hearts,
     combo,
+    maxCombo,
     mistakes,
     startedAt,
     answer,
     lastResult,
     isFirstCompletedLesson,
     elapsed,
+    reward,
     isListening,
     speechUnavailable,
     failure,

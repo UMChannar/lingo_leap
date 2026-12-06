@@ -7,6 +7,8 @@ import 'package:lingo_leap/core/widgets/app_button.dart';
 import 'package:lingo_leap/core/widgets/app_button_variant.dart';
 import 'package:lingo_leap/core/widgets/mascot/hop_gaze.dart';
 import 'package:lingo_leap/core/widgets/mascot/hop_mascot.dart';
+import 'package:lingo_leap/features/progress/domain/entities/lesson_reward_result.dart';
+import 'package:lingo_leap/features/progress/presentation/widgets/daily_goal_ring.dart';
 
 class LessonCompleteView extends StatelessWidget {
   const LessonCompleteView({
@@ -18,6 +20,7 @@ class LessonCompleteView extends StatelessWidget {
     required this.isFirstCompletedLesson,
     required this.onContinue,
     required this.onCreateAccount,
+    this.reward,
     super.key,
   });
 
@@ -26,6 +29,7 @@ class LessonCompleteView extends StatelessWidget {
   final int accuracyPercent;
   final Duration elapsed;
   final int exerciseCount;
+  final LessonRewardResult? reward;
   final bool isFirstCompletedLesson;
   final VoidCallback onContinue;
   final VoidCallback onCreateAccount;
@@ -42,6 +46,7 @@ class LessonCompleteView extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final game = context.gameColors;
+    final breakdown = reward?.xpBreakdown;
 
     return SafeArea(
       child: Padding(
@@ -56,7 +61,7 @@ class LessonCompleteView extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const HopMascot(
-                        width: 128,
+                        width: 120,
                         gaze: HopGaze.center,
                         showCheeks: true,
                       ),
@@ -81,6 +86,18 @@ class LessonCompleteView extends StatelessWidget {
                         children: [
                           Expanded(
                             child: _StatCard(
+                              label: breakdown != null
+                                  ? l10n.lessonStatXp
+                                  : l10n.lessonStatExercises,
+                              value: breakdown != null
+                                  ? '+${breakdown.totalXp}'
+                                  : '$exerciseCount',
+                              accent: game.streak,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.m),
+                          Expanded(
+                            child: _StatCard(
                               label: l10n.lessonStatAccuracy,
                               value: '$accuracyPercent%',
                               accent: colors.primary,
@@ -94,18 +111,67 @@ class LessonCompleteView extends StatelessWidget {
                               accent: game.gem,
                             ),
                           ),
-                          const SizedBox(width: AppSpacing.m),
-                          Expanded(
-                            child: _StatCard(
-                              label: l10n.lessonStatExercises,
-                              value: '$exerciseCount',
-                              accent: game.streak,
-                            ),
-                          ),
                         ],
                       ),
+                      if (breakdown != null &&
+                          (breakdown.comboBonus > 0 ||
+                              breakdown.perfectBonus > 0 ||
+                              breakdown.gemsEarned > 0)) ...[
+                        const SizedBox(height: AppSpacing.m),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: AppSpacing.s,
+                          runSpacing: AppSpacing.s,
+                          children: [
+                            if (breakdown.comboBonus > 0)
+                              _BonusPill(
+                                label: l10n.lessonBonusCombo(
+                                  breakdown.comboBonus,
+                                ),
+                                color: game.streak,
+                              ),
+                            if (breakdown.perfectBonus > 0)
+                              _BonusPill(
+                                label: l10n.lessonBonusPerfect(
+                                  breakdown.perfectBonus,
+                                ),
+                                color: colors.primary,
+                              ),
+                            if (breakdown.gemsEarned > 0)
+                              _BonusPill(
+                                label: l10n.lessonGemsEarned(
+                                  breakdown.gemsEarned,
+                                ),
+                                color: game.gem,
+                              ),
+                          ],
+                        ),
+                      ],
+                      if (reward != null) ...[
+                        const SizedBox(height: AppSpacing.l),
+                        Container(
+                          padding: const EdgeInsets.all(AppSpacing.l),
+                          decoration: BoxDecoration(
+                            color: reward!.dailyGoalMetNow
+                                ? colors.primaryContainer
+                                : colors.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(AppRadius.card),
+                            border: Border.all(
+                              color: reward!.dailyGoalMetNow
+                                  ? colors.primary
+                                  : colors.outlineVariant,
+                              width: 2,
+                            ),
+                          ),
+                          child: DailyGoalRing(
+                            todayXp: reward!.todayXpAfter,
+                            dailyGoalXp: reward!.dailyGoalXp,
+                            size: 64,
+                          ),
+                        ),
+                      ],
                       if (isFirstCompletedLesson) ...[
-                        const SizedBox(height: AppSpacing.xl),
+                        const SizedBox(height: AppSpacing.l),
                         DecoratedBox(
                           decoration: BoxDecoration(
                             color: colors.surfaceContainerLow,
@@ -151,6 +217,32 @@ class LessonCompleteView extends StatelessWidget {
             AppButton(label: l10n.lessonContinue, onPressed: onContinue),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _BonusPill extends StatelessWidget {
+  const _BonusPill({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.m,
+        vertical: AppSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        border: Border.all(color: color, width: 1.5),
+      ),
+      child: Text(
+        label,
+        style: context.textTheme.labelSmall?.copyWith(color: color),
       ),
     );
   }

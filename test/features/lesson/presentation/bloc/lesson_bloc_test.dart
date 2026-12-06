@@ -18,6 +18,13 @@ import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_bloc.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_event.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_phase.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_state.dart';
+import 'package:lingo_leap/features/progress/domain/entities/lesson_reward_result.dart';
+import 'package:lingo_leap/features/progress/domain/entities/lesson_xp_breakdown.dart';
+import 'package:lingo_leap/features/progress/domain/entities/record_lesson_reward_params.dart';
+import 'package:lingo_leap/features/progress/domain/entities/user_progress.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/consume_heart.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/get_user_progress.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/record_lesson_reward.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../lesson_fixtures.dart';
@@ -30,6 +37,12 @@ class _MockCompleteLesson extends Mock implements CompleteLesson {}
 
 class _MockDisableSpeakingTemporarily extends Mock
     implements DisableSpeakingTemporarily {}
+
+class _MockGetUserProgress extends Mock implements GetUserProgress {}
+
+class _MockConsumeHeart extends Mock implements ConsumeHeart {}
+
+class _MockRecordLessonReward extends Mock implements RecordLessonReward {}
 
 class _MockTextToSpeechService extends Mock implements TextToSpeechService {}
 
@@ -50,15 +63,53 @@ void main() {
   late MarkLessonStarted markLessonStarted;
   late CompleteLesson completeLesson;
   late DisableSpeakingTemporarily disableSpeakingTemporarily;
+  late GetUserProgress getUserProgress;
+  late ConsumeHeart consumeHeart;
+  late RecordLessonReward recordLessonReward;
   late TextToSpeechService ttsService;
   late SpeechRecognitionService speechService;
   late _StepClock clock;
+
+  const defaultProgress = UserProgress(
+    totalXp: 0,
+    dailyGoalXp: 20,
+    todayXp: 0,
+    gems: 0,
+    hearts: 5,
+    heartsLastRegenAt: null,
+    streakCurrent: 0,
+    streakLongest: 0,
+    streakLastActiveDate: null,
+    streakFreezes: 0,
+  );
+
+  const sampleReward = LessonRewardResult(
+    xpBreakdown: LessonXpBreakdown(
+      exerciseXp: 6,
+      completionBonus: 10,
+      perfectBonus: 5,
+      comboBonus: 2,
+      gemsEarned: 10,
+    ),
+    dailyGoalMetNow: true,
+    streakAfter: 1,
+    todayXpAfter: 23,
+    dailyGoalXp: 20,
+  );
 
   setUpAll(() {
     registerFallbackValue(
       const LessonProgressParams(lessonId: 'l', courseId: 'c'),
     );
     registerFallbackValue(const NoParams());
+    registerFallbackValue(
+      const RecordLessonRewardParams(
+        exercisesCompleted: 1,
+        mistakes: 0,
+        maxCombo: 1,
+        isCheckpoint: false,
+      ),
+    );
   });
 
   setUp(() {
@@ -66,6 +117,9 @@ void main() {
     markLessonStarted = _MockMarkLessonStarted();
     completeLesson = _MockCompleteLesson();
     disableSpeakingTemporarily = _MockDisableSpeakingTemporarily();
+    getUserProgress = _MockGetUserProgress();
+    consumeHeart = _MockConsumeHeart();
+    recordLessonReward = _MockRecordLessonReward();
     ttsService = _MockTextToSpeechService();
     speechService = _MockSpeechRecognitionService();
     clock = _StepClock(DateTime.utc(2026, 3, 1, 12));
@@ -75,6 +129,11 @@ void main() {
     when(() => completeLesson(any())).thenAnswer((_) async => const Ok(true));
     when(() => disableSpeakingTemporarily(any()))
         .thenAnswer((_) async => const Ok<void>(null));
+    when(() => getUserProgress(any()))
+        .thenAnswer((_) async => const Ok(defaultProgress));
+    when(() => consumeHeart(any())).thenAnswer((_) async => const Ok(4));
+    when(() => recordLessonReward(any()))
+        .thenAnswer((_) async => const Ok(sampleReward));
     when(
       () => ttsService.speak(
         any(),
@@ -92,6 +151,9 @@ void main() {
     markLessonStarted,
     completeLesson,
     disableSpeakingTemporarily,
+    getUserProgress,
+    consumeHeart,
+    recordLessonReward,
     const AnswerChecker(),
     ttsService,
     speechService,

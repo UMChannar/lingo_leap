@@ -141,6 +141,7 @@ class LessonScreen extends StatelessWidget {
                   accuracyPercent: state.accuracyPercent,
                   elapsed: state.elapsed,
                   exerciseCount: state.queue.initialCount,
+                  reward: state.reward,
                   isFirstCompletedLesson: state.isFirstCompletedLesson,
                   onContinue: () => context.pop(),
                   onCreateAccount: () {

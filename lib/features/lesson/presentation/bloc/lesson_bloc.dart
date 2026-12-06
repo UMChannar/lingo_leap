@@ -10,6 +10,7 @@ import 'package:lingo_leap/core/usecase/usecase.dart';
 import 'package:lingo_leap/core/utils/app_logger.dart';
 import 'package:lingo_leap/core/utils/clock.dart';
 import 'package:lingo_leap/features/course/domain/entities/exercise.dart';
+import 'package:lingo_leap/features/course/domain/entities/lesson_kind.dart';
 import 'package:lingo_leap/features/lesson/domain/entities/answer_result.dart';
 import 'package:lingo_leap/features/lesson/domain/entities/lesson_answer.dart';
 import 'package:lingo_leap/features/lesson/domain/entities/lesson_progress_params.dart';
@@ -22,6 +23,11 @@ import 'package:lingo_leap/features/lesson/domain/usecases/mark_lesson_started.d
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_event.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_phase.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_state.dart';
+import 'package:lingo_leap/features/progress/domain/entities/lesson_reward_result.dart';
+import 'package:lingo_leap/features/progress/domain/entities/record_lesson_reward_params.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/consume_heart.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/get_user_progress.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/record_lesson_reward.dart';
 
 class LessonBloc extends Bloc<LessonEvent, LessonState> {
   LessonBloc(
@@ -29,6 +35,9 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     this._markLessonStarted,
     this._completeLesson,
     this._disableSpeakingTemporarily,
+    this._getUserProgress,
+    this._consumeHeart,
+    this._recordLessonReward,
     this._answerChecker,
     this._ttsService,
     this._speechService,
@@ -57,6 +66,9 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
   final MarkLessonStarted _markLessonStarted;
   final CompleteLesson _completeLesson;
   final DisableSpeakingTemporarily _disableSpeakingTemporarily;
+  final GetUserProgress _getUserProgress;
+  final ConsumeHeart _consumeHeart;
+  final RecordLessonReward _recordLessonReward;
   final AnswerChecker _answerChecker;
   final TextToSpeechService _ttsService;
   final SpeechRecognitionService _speechService;
@@ -106,14 +118,31 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
             'Could not record lesson start: ${failure.message}',
           );
         }
+        final progressResult = await _getUserProgress(const NoParams());
+        final startingHearts = switch (progressResult) {
+          Ok(:final value) => value.hearts,
+          Err() => AppConstants.startingHearts,
+        };
         final queue = LessonQueue.fromExercises(value.exercises);
+        if (startingHearts <= 0) {
+          emit(
+            LessonState(
+              lessonId: lessonId,
+              phase: LessonPhase.outOfHearts,
+              content: value,
+              queue: queue,
+              hearts: 0,
+            ),
+          );
+          return;
+        }
         emit(
           LessonState(
             lessonId: lessonId,
             phase: LessonPhase.answering,
             content: value,
             queue: queue,
-            hearts: AppConstants.startingHearts,
+            hearts: startingHearts,
             startedAt: _clock.now(),
             answer: _initialAnswerFor(queue.current),
           ),
@@ -291,10 +320,14 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
         target,
       });
       final nextCombo = state.combo + 1;
+      final nextMaxCombo = nextCombo > state.maxCombo
+          ? nextCombo
+          : state.maxCombo;
       final allMatched = updatedMatched.length >= exercise.pairs.length;
       emit(
         state.copyWith(
           combo: nextCombo,
+          maxCombo: nextMaxCombo,
           answer: MatchPairsAnswer(matchedTargets: updatedMatched),
           phase: allMatched ? LessonPhase.feedback : LessonPhase.answering,
           lastResult: allMatched
@@ -307,6 +340,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
 
     final remainingHearts = state.hearts > 0 ? state.hearts - 1 : 0;
     final nextMistakes = state.mistakes + 1;
+    unawaited(_consumeHeart(const NoParams()));
     emit(
       state.copyWith(
         hearts: remainingHearts,
@@ -521,16 +555,22 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     }
 
     if (result.correct) {
+      final nextCombo = state.combo + 1;
+      final nextMaxCombo = nextCombo > state.maxCombo
+          ? nextCombo
+          : state.maxCombo;
       emit(
         state.copyWith(
           phase: LessonPhase.feedback,
-          combo: state.combo + 1,
+          combo: nextCombo,
+          maxCombo: nextMaxCombo,
           lastResult: result,
           isListening: false,
         ),
       );
     } else {
       final remainingHearts = state.hearts > 0 ? state.hearts - 1 : 0;
+      unawaited(_consumeHeart(const NoParams()));
       emit(
         state.copyWith(
           phase: LessonPhase.feedback,
@@ -585,6 +625,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
   ) async {
     final content = state.content;
     var isFirstLesson = false;
+    LessonRewardResult? reward;
     if (content != null) {
       final saveResult = await _completeLesson(
         LessonProgressParams(
@@ -600,6 +641,22 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
             'Could not record lesson completion: ${failure.message}',
           );
       }
+      final rewardResult = await _recordLessonReward(
+        RecordLessonRewardParams(
+          exercisesCompleted: nextQueue.completedCount,
+          mistakes: state.mistakes,
+          maxCombo: state.maxCombo,
+          isCheckpoint: content.lesson.kind == LessonKind.checkpoint,
+        ),
+      );
+      switch (rewardResult) {
+        case Ok(:final value):
+          reward = value;
+        case Err(:final failure):
+          AppLogger.warning(
+            'Could not record lesson rewards: ${failure.message}',
+          );
+      }
     }
     final startedAt = state.startedAt ?? _clock.now();
     final elapsed = _clock.now().difference(startedAt);
@@ -610,6 +667,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
         lastResult: null,
         isFirstCompletedLesson: isFirstLesson,
         elapsed: elapsed.isNegative ? Duration.zero : elapsed,
+        reward: reward,
         isListening: false,
         speechUnavailable: false,
       ),

@@ -13,6 +13,9 @@ class PathTopBar extends StatelessWidget {
     required this.streakDays,
     required this.gems,
     required this.hearts,
+    this.onStreakTap,
+    this.onGemsTap,
+    this.onHeartsTap,
     super.key,
   });
 
@@ -20,6 +23,9 @@ class PathTopBar extends StatelessWidget {
   final int streakDays;
   final int gems;
   final int hearts;
+  final VoidCallback? onStreakTap;
+  final VoidCallback? onGemsTap;
+  final VoidCallback? onHeartsTap;
 
   @override
   Widget build(BuildContext context) {
@@ -47,18 +53,21 @@ class PathTopBar extends StatelessWidget {
               value: streakDays,
               color: courseColors.streakText,
               semanticsLabel: l10n.pathStreakLabel(streakDays),
+              onTap: onStreakTap,
             ),
             StatCounter(
               kind: GameIconKind.gem,
               value: gems,
               color: courseColors.gemText,
               semanticsLabel: l10n.pathGemsLabel(gems),
+              onTap: onGemsTap,
             ),
             StatCounter(
               kind: GameIconKind.heart,
               value: hearts,
               color: courseColors.heartText,
               semanticsLabel: l10n.pathHeartsLabel(hearts),
+              onTap: onHeartsTap,
             ),
           ],
         ),

@@ -13,6 +13,9 @@ import 'package:lingo_leap/features/lesson/domain/usecases/disable_speaking_temp
 import 'package:lingo_leap/features/lesson/domain/usecases/load_lesson.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/mark_lesson_started.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_bloc.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/consume_heart.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/get_user_progress.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/record_lesson_reward.dart';
 import 'package:sqflite/sqflite.dart';
 
 void registerLessonFeature(GetIt sl) {
@@ -50,6 +53,9 @@ void registerLessonFeature(GetIt sl) {
         sl<MarkLessonStarted>(),
         sl<CompleteLesson>(),
         sl<DisableSpeakingTemporarily>(),
+        sl<GetUserProgress>(),
+        sl<ConsumeHeart>(),
+        sl<RecordLessonReward>(),
         sl<AnswerChecker>(),
         sl<TextToSpeechService>(),
         sl<SpeechRecognitionService>(),

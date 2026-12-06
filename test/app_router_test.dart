@@ -12,6 +12,8 @@ import 'package:lingo_leap/features/course/presentation/bloc/path_event.dart';
 import 'package:lingo_leap/features/course/presentation/bloc/path_state.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_state.dart';
+import 'package:lingo_leap/features/progress/presentation/bloc/progress_cubit.dart';
+import 'package:lingo_leap/features/progress/presentation/bloc/progress_state.dart';
 import 'package:lingo_leap/l10n/app_localizations.dart';
 
 class _MockStatusCubit extends MockCubit<OnboardingStatusState>
@@ -19,6 +21,9 @@ class _MockStatusCubit extends MockCubit<OnboardingStatusState>
 
 class _MockPathBloc extends MockBloc<PathEvent, PathState>
     implements PathBloc {}
+
+class _MockProgressCubit extends MockCubit<ProgressState>
+    implements ProgressCubit {}
 
 void main() {
   setUp(() {
@@ -29,6 +34,14 @@ void main() {
       initialState: const PathState(status: PathStatus.loading),
     );
     sl.registerFactory<PathBloc>(() => pathBloc);
+
+    final progressCubit = _MockProgressCubit();
+    whenListen(
+      progressCubit,
+      const Stream<ProgressState>.empty(),
+      initialState: const ProgressState(status: ProgressStatus.loading),
+    );
+    sl.registerFactory<ProgressCubit>(() => progressCubit);
   });
 
   tearDown(sl.reset);
