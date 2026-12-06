@@ -16,6 +16,7 @@ import 'package:lingo_leap/features/practice/presentation/pages/practice_page.da
 import 'package:lingo_leap/features/practice/presentation/pages/practice_session_page.dart';
 import 'package:lingo_leap/features/practice/presentation/pages/vocabulary_page.dart';
 import 'package:lingo_leap/features/profile/presentation/pages/profile_page.dart';
+import 'package:lingo_leap/features/settings/presentation/pages/settings_page.dart';
 
 GoRouter createAppRouter(OnboardingStatusCubit status) {
   final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -112,6 +113,14 @@ GoRouter createAppRouter(OnboardingStatusCubit status) {
                 path: Routes.profile,
                 name: Routes.profileName,
                 builder: (context, state) => const ProfilePage(),
+                routes: [
+                  GoRoute(
+                    path: Routes.settingsSegment,
+                    name: Routes.settingsName,
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => const SettingsPage(),
+                  ),
+                ],
               ),
             ],
           ),

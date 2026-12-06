@@ -1437,6 +1437,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pass a unit checkpoint'**
   String get achievementUnitMasterDesc;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLoadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading settings'**
+  String get settingsLoadingLabel;
+
+  /// No description provided for @settingsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your settings'**
+  String get settingsErrorTitle;
+
+  /// No description provided for @settingsSectionLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get settingsSectionLearning;
+
+  /// No description provided for @settingsDailyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get settingsDailyGoal;
+
+  /// No description provided for @settingsDailyReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get settingsDailyReminder;
+
+  /// No description provided for @settingsReminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get settingsReminderTime;
+
+  /// No description provided for @settingsSectionPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsSectionPreferences;
+
+  /// No description provided for @settingsSoundEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get settingsSoundEffects;
+
+  /// No description provided for @settingsSpeakingExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking exercises'**
+  String get settingsSpeakingExercises;
+
+  /// No description provided for @settingsListeningExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening exercises'**
+  String get settingsListeningExercises;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsSectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & Data'**
+  String get settingsSectionAccount;
+
+  /// No description provided for @settingsGuestNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re learning offline in guest mode. Cloud account sync is not enabled in this build.'**
+  String get settingsGuestNotice;
+
+  /// No description provided for @settingsResetProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'RESET PROGRESS'**
+  String get settingsResetProgress;
+
+  /// No description provided for @settingsResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset local progress?'**
+  String get settingsResetTitle;
+
+  /// No description provided for @settingsResetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This clears your XP, streak, completed lessons, and learned words on this device.'**
+  String get settingsResetMessage;
+
+  /// No description provided for @settingsResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'RESET'**
+  String get settingsResetConfirm;
+
+  /// No description provided for @settingsResetCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'CANCEL'**
+  String get settingsResetCancel;
+
+  /// No description provided for @settingsResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Local progress has been reset.'**
+  String get settingsResetDone;
 }
 
 class _AppLocalizationsDelegate

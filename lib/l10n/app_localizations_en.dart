@@ -836,4 +836,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get achievementUnitMasterDesc => 'Pass a unit checkpoint';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLoadingLabel => 'Loading settings';
+
+  @override
+  String get settingsErrorTitle => 'We couldn\'t load your settings';
+
+  @override
+  String get settingsSectionLearning => 'Learning';
+
+  @override
+  String get settingsDailyGoal => 'Daily goal';
+
+  @override
+  String get settingsDailyReminder => 'Daily reminder';
+
+  @override
+  String get settingsReminderTime => 'Reminder time';
+
+  @override
+  String get settingsSectionPreferences => 'Preferences';
+
+  @override
+  String get settingsSoundEffects => 'Sound effects';
+
+  @override
+  String get settingsSpeakingExercises => 'Speaking exercises';
+
+  @override
+  String get settingsListeningExercises => 'Listening exercises';
+
+  @override
+  String get settingsTheme => 'Appearance';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsSectionAccount => 'Account & Data';
+
+  @override
+  String get settingsGuestNotice =>
+      'You’re learning offline in guest mode. Cloud account sync is not enabled in this build.';
+
+  @override
+  String get settingsResetProgress => 'RESET PROGRESS';
+
+  @override
+  String get settingsResetTitle => 'Reset local progress?';
+
+  @override
+  String get settingsResetMessage =>
+      'This clears your XP, streak, completed lessons, and learned words on this device.';
+
+  @override
+  String get settingsResetConfirm => 'RESET';
+
+  @override
+  String get settingsResetCancel => 'CANCEL';
+
+  @override
+  String get settingsResetDone => 'Local progress has been reset.';
 }

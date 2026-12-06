@@ -8,6 +8,8 @@ import 'package:lingo_leap/core/database/db_change_notifier.dart';
 import 'package:lingo_leap/core/router/app_router.dart';
 import 'package:lingo_leap/core/services/device_speech_recognition_service.dart';
 import 'package:lingo_leap/core/services/flutter_text_to_speech_service.dart';
+import 'package:lingo_leap/core/services/local_notification_service.dart';
+import 'package:lingo_leap/core/services/notification_service.dart';
 import 'package:lingo_leap/core/services/speech_recognition_service.dart';
 import 'package:lingo_leap/core/services/text_to_speech_service.dart';
 import 'package:lingo_leap/core/storage/first_run_cleanup.dart';
@@ -25,6 +27,7 @@ import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_stat
 import 'package:lingo_leap/features/practice/practice_injection.dart';
 import 'package:lingo_leap/features/profile/profile_injection.dart';
 import 'package:lingo_leap/features/progress/progress_injection.dart';
+import 'package:lingo_leap/features/settings/settings_injection.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
@@ -52,6 +55,7 @@ Future<void> configureDependencies() async {
     ..registerLazySingleton<SpeechRecognitionService>(
       DeviceSpeechRecognitionService.new,
     )
+    ..registerLazySingleton<NotificationService>(LocalNotificationService.new)
     ..registerLazySingleton<FirstRunCleanup>(
       () =>
           FirstRunCleanup(sl<PreferencesService>(), sl<SecureStorageService>()),
@@ -62,6 +66,7 @@ Future<void> configureDependencies() async {
   registerPracticeFeature(sl);
   registerLeaguesFeature(sl);
   registerProfileFeature(sl);
+  registerSettingsFeature(sl);
   registerCourseFeature(sl);
   registerLessonFeature(sl);
 

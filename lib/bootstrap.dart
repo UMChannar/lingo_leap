@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lingo_leap/app.dart';
 import 'package:lingo_leap/core/di/injection.dart';
+import 'package:lingo_leap/core/services/notification_service.dart';
 import 'package:lingo_leap/core/storage/first_run_cleanup.dart';
 import 'package:lingo_leap/core/utils/app_bloc_observer.dart';
 import 'package:lingo_leap/core/utils/app_logger.dart';
@@ -41,6 +42,7 @@ Future<void> bootstrap() async {
 
   await configureDependencies();
   await sl<FirstRunCleanup>().run();
+  await sl<NotificationService>().initialize();
   // Failures are logged inside the repository; the path screen offers a retry.
   for (final course in CourseLanguage.values.where((c) => c.isAvailable)) {
     await sl<SeedCourseContent>()(course.courseId);

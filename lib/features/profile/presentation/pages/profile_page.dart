@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lingo_leap/core/di/injection.dart';
+import 'package:lingo_leap/core/router/routes.dart';
 import 'package:lingo_leap/core/theme/app_radius.dart';
 import 'package:lingo_leap/core/theme/app_spacing.dart';
 import 'package:lingo_leap/core/utils/extensions/context_l10n.dart';
@@ -112,6 +114,12 @@ class _ProfileContent extends StatelessWidget {
                 ),
               ),
               const FlagIcon(language: CourseLanguage.spanish),
+              const SizedBox(width: AppSpacing.xs),
+              IconButton(
+                onPressed: () => context.pushNamed(Routes.settingsName),
+                tooltip: l10n.settingsTitle,
+                icon: const Icon(Icons.settings_rounded),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.xl),

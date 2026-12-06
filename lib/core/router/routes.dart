@@ -15,6 +15,9 @@ abstract final class Routes {
   static const String mistakesReviewSegment = 'mistakes';
   static const String vocabularySegment = 'vocabulary';
 
+  /// Child segments under [profile].
+  static const String settingsSegment = 'settings';
+
   static const String welcomeName = 'welcome';
   static const String onboardingName = 'onboarding';
   static const String learnName = 'learn';
@@ -24,6 +27,7 @@ abstract final class Routes {
   static const String vocabularyName = 'vocabulary';
   static const String leaguesName = 'leagues';
   static const String profileName = 'profile';
+  static const String settingsName = 'settings';
   static const String lessonName = 'lesson';
   static const String guidebookName = 'guidebook';
 
