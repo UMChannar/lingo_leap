@@ -494,4 +494,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonSpeakTranscriptLabel => 'You said:';
+
+  @override
+  String get lessonStatXp => 'XP earned';
+
+  @override
+  String lessonBonusCombo(int xp) {
+    return '+$xp combo';
+  }
+
+  @override
+  String lessonBonusPerfect(int xp) {
+    return '+$xp perfect';
+  }
+
+  @override
+  String lessonGemsEarned(int gems) {
+    return '+$gems gems';
+  }
+
+  @override
+  String progressStreakTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count day streak',
+      one: '1 day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLongestStreak(int count) {
+    return 'Longest streak: $count';
+  }
+
+  @override
+  String get progressDailyGoalTitle => 'Daily goal';
+
+  @override
+  String progressDailyGoalProgress(int today, int target) {
+    return '$today / $target XP';
+  }
+
+  @override
+  String get progressDailyGoalMet => 'Daily goal met!';
+
+  @override
+  String get progressStreakCalendarTitle => 'Last 7 days';
+
+  @override
+  String progressStreakFreezesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count freezes equipped',
+      one: '1 freeze equipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressBuyFreeze => 'BUY STREAK FREEZE (30 GEMS)';
+
+  @override
+  String progressGemsTitle(int count) {
+    return '$count Gems';
+  }
+
+  @override
+  String get progressGemsSubtitle =>
+      'Earn gems by completing lessons and perfect sessions.';
+
+  @override
+  String progressHeartsTitle(int count) {
+    return '$count / 5 Hearts';
+  }
+
+  @override
+  String get progressHeartsFull => 'Your hearts are full!';
+
+  @override
+  String progressHeartsNextRegen(String time) {
+    return 'Next heart in $time';
+  }
+
+  @override
+  String get progressRefillHearts => 'REFILL HEARTS (50 GEMS)';
+
+  @override
+  String get progressOutOfHeartsBanner =>
+      'You have 0 hearts left. Refill with gems or wait for one to regenerate.';
 }

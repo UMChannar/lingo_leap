@@ -921,6 +921,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You said:'**
   String get lessonSpeakTranscriptLabel;
+
+  /// No description provided for @lessonStatXp.
+  ///
+  /// In en, this message translates to:
+  /// **'XP earned'**
+  String get lessonStatXp;
+
+  /// No description provided for @lessonBonusCombo.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} combo'**
+  String lessonBonusCombo(int xp);
+
+  /// No description provided for @lessonBonusPerfect.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} perfect'**
+  String lessonBonusPerfect(int xp);
+
+  /// No description provided for @lessonGemsEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'+{gems} gems'**
+  String lessonGemsEarned(int gems);
+
+  /// No description provided for @progressStreakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day streak} other{{count} day streak}}'**
+  String progressStreakTitle(int count);
+
+  /// No description provided for @progressLongestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak: {count}'**
+  String progressLongestStreak(int count);
+
+  /// No description provided for @progressDailyGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get progressDailyGoalTitle;
+
+  /// No description provided for @progressDailyGoalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{today} / {target} XP'**
+  String progressDailyGoalProgress(int today, int target);
+
+  /// No description provided for @progressDailyGoalMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal met!'**
+  String get progressDailyGoalMet;
+
+  /// No description provided for @progressStreakCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get progressStreakCalendarTitle;
+
+  /// No description provided for @progressStreakFreezesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 freeze equipped} other{{count} freezes equipped}}'**
+  String progressStreakFreezesLabel(int count);
+
+  /// No description provided for @progressBuyFreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'BUY STREAK FREEZE (30 GEMS)'**
+  String get progressBuyFreeze;
+
+  /// No description provided for @progressGemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Gems'**
+  String progressGemsTitle(int count);
+
+  /// No description provided for @progressGemsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn gems by completing lessons and perfect sessions.'**
+  String get progressGemsSubtitle;
+
+  /// No description provided for @progressHeartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / 5 Hearts'**
+  String progressHeartsTitle(int count);
+
+  /// No description provided for @progressHeartsFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hearts are full!'**
+  String get progressHeartsFull;
+
+  /// No description provided for @progressHeartsNextRegen.
+  ///
+  /// In en, this message translates to:
+  /// **'Next heart in {time}'**
+  String progressHeartsNextRegen(String time);
+
+  /// No description provided for @progressRefillHearts.
+  ///
+  /// In en, this message translates to:
+  /// **'REFILL HEARTS (50 GEMS)'**
+  String get progressRefillHearts;
+
+  /// No description provided for @progressOutOfHeartsBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 0 hearts left. Refill with gems or wait for one to regenerate.'**
+  String get progressOutOfHeartsBanner;
 }
 
 class _AppLocalizationsDelegate

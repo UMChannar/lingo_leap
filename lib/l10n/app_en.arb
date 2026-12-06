@@ -275,5 +275,97 @@
   "lessonSpeakListening": "Listening… tap to stop",
   "lessonSpeakCantSpeak": "CAN'T SPEAK NOW",
   "lessonSpeakUnavailable": "Microphone isn’t available right now. You can skip speaking exercises for an hour.",
-  "lessonSpeakTranscriptLabel": "You said:"
+  "lessonSpeakTranscriptLabel": "You said:",
+  "lessonStatXp": "XP earned",
+  "lessonBonusCombo": "+{xp} combo",
+  "@lessonBonusCombo": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonBonusPerfect": "+{xp} perfect",
+  "@lessonBonusPerfect": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonGemsEarned": "+{gems} gems",
+  "@lessonGemsEarned": {
+    "placeholders": {
+      "gems": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStreakTitle": "{count, plural, =1{1 day streak} other{{count} day streak}}",
+  "@progressStreakTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressLongestStreak": "Longest streak: {count}",
+  "@progressLongestStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressDailyGoalTitle": "Daily goal",
+  "progressDailyGoalProgress": "{today} / {target} XP",
+  "@progressDailyGoalProgress": {
+    "placeholders": {
+      "today": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "progressDailyGoalMet": "Daily goal met!",
+  "progressStreakCalendarTitle": "Last 7 days",
+  "progressStreakFreezesLabel": "{count, plural, =1{1 freeze equipped} other{{count} freezes equipped}}",
+  "@progressStreakFreezesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressBuyFreeze": "BUY STREAK FREEZE (30 GEMS)",
+  "progressGemsTitle": "{count} Gems",
+  "@progressGemsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressGemsSubtitle": "Earn gems by completing lessons and perfect sessions.",
+  "progressHeartsTitle": "{count} / 5 Hearts",
+  "@progressHeartsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressHeartsFull": "Your hearts are full!",
+  "progressHeartsNextRegen": "Next heart in {time}",
+  "@progressHeartsNextRegen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "progressRefillHearts": "REFILL HEARTS (50 GEMS)",
+  "progressOutOfHeartsBanner": "You have 0 hearts left. Refill with gems or wait for one to regenerate."
 }
