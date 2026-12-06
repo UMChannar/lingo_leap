@@ -54,10 +54,10 @@
 - [x] Combo counter for consecutive correct answers
 
 ## 5. Practice & Review
-- [ ] **Spaced repetition** of learned words (simplified SM-2: interval + ease per word)
-- [ ] "Practice" button: builds a session from due/weak words
-- [ ] Mistakes review: redo exercises answered wrong recently
-- [ ] Vocabulary list: all learned words with strength bars, tap to hear (TTS)
+- [x] **Spaced repetition** of learned words (simplified SM-2: interval + ease per word)
+- [x] "Practice" button: builds a session from due/weak words
+- [x] Mistakes review: redo exercises answered wrong recently
+- [x] Vocabulary list: all learned words with strength bars, tap to hear (TTS)
 
 ## 6. Profile & Social
 - [ ] Profile: avatar, name, joined date, total XP, streak, league, courses
@@ -154,3 +154,4 @@ exercise {
 - **Speech & remaining exercises (M4):** added `flutter_tts` (`TextToSpeechService`) and `speech_to_text` (`SpeechRecognitionService`) with Android/iOS mic & speech permissions. Enabled all 8 exercise types (10 mixed exercises per lesson): `TypeTranslateExerciseView`, `FillBlankExerciseView`, `ListenTapExerciseView`, `ListenTypeExerciseView`, and `SpeakExerciseView`, plus Guidebook key-phrase speaker buttons.
 - **Speaking similarity & skip (M4):** `AnswerChecker.checkSpeech` compares normalized transcripts with a 0.75 similarity threshold. Tapping "Can't speak now" stores `speak_disabled_until` (+1h in `PreferencesService`), skips remaining `SpeakExercise` items in the current queue without losing hearts, and filters them in `LoadLesson` until the hour elapses.
 - **Gamification & progress (M5):** Migration v3 adds XP/gems/hearts/streak columns to `user_stats` and creates `xp_log` (daily local-date XP totals). `XpCalculator` (2 XP/exercise + 10/20 completion + 5 perfect + 2/5 combo bonus, 5/15 base gems + 5 perfect gems), `HeartsCalculator` (max 5, -1 per mistake, +1 per 4h, 50-gem refill), and `StreakService` (local-day streak, 30-gem freeze up to 2 held) power `ProgressCubit` (1s regen ticker) and interactive top-bar sheets (`StreakSheet` with `DailyGoalRing` + 7-day calendar, `GemsSheet`, `HeartsSheet`). `LessonBloc` persists heart loss via `ConsumeHeart` and awards XP/gems/streak via `RecordLessonReward`, displayed on `LessonCompleteView`. Practice-to-earn-hearts connects in M6.
+- **Practice & review (M6):** Migration v4 adds `words` (SM-2 strength, ease, interval_days, repetitions, due_at) and `mistakes` tables. `LessonBloc` records missed exercises via `RecordMistake` and extracts vocabulary from completed lessons via `LessonWordExtractor` + `RecordLearnedWords`. `Sm2Scheduler` drives `PracticeSessionPage` (due/weak word recall with TTS and +1 heart earned via `EarnPracticeHeart`), `MistakesReviewPage` replays and clears missed exercises, and `VocabularyPage` shows searchable learned words with color-coded strength bars and tap-to-hear TTS.
