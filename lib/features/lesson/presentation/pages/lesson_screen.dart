@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lingo_leap/core/di/injection.dart';
+import 'package:lingo_leap/core/services/sound_effects_service.dart';
 import 'package:lingo_leap/core/theme/app_motion.dart';
 import 'package:lingo_leap/core/theme/app_radius.dart';
 import 'package:lingo_leap/core/theme/app_spacing.dart';
@@ -35,18 +39,30 @@ class LessonScreen extends StatelessWidget {
   }
 
   void _triggerHaptics(LessonState previous, LessonState current) {
+    final sfx = sl.isRegistered<SoundEffectsService>()
+        ? sl<SoundEffectsService>()
+        : null;
+    if (previous.phase != LessonPhase.completed &&
+        current.phase == LessonPhase.completed) {
+      HapticFeedback.mediumImpact();
+      if (sfx != null) unawaited(sfx.playComplete());
+      return;
+    }
     if (previous.phase != LessonPhase.feedback &&
         current.phase == LessonPhase.feedback) {
       if (current.lastResult?.correct ?? false) {
         HapticFeedback.lightImpact();
+        if (sfx != null) unawaited(sfx.playCorrect());
       } else {
         HapticFeedback.heavyImpact();
+        if (sfx != null) unawaited(sfx.playWrong());
       }
       return;
     }
     if (current.phase == LessonPhase.outOfHearts &&
         previous.phase != LessonPhase.outOfHearts) {
       HapticFeedback.heavyImpact();
+      if (sfx != null) unawaited(sfx.playWrong());
       return;
     }
     final prevAnswer = previous.answer;
@@ -54,9 +70,11 @@ class LessonScreen extends StatelessWidget {
     if (currAnswer is MatchPairsAnswer && prevAnswer is MatchPairsAnswer) {
       if (currAnswer.hasMismatch && !prevAnswer.hasMismatch) {
         HapticFeedback.heavyImpact();
+        if (sfx != null) unawaited(sfx.playWrong());
       } else if (currAnswer.matchedTargets.length >
           prevAnswer.matchedTargets.length) {
         HapticFeedback.lightImpact();
+        if (sfx != null) unawaited(sfx.playCorrect());
       }
     }
   }

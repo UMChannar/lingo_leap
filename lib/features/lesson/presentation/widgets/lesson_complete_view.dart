@@ -5,8 +5,7 @@ import 'package:lingo_leap/core/utils/extensions/context_l10n.dart';
 import 'package:lingo_leap/core/utils/extensions/context_theme.dart';
 import 'package:lingo_leap/core/widgets/app_button.dart';
 import 'package:lingo_leap/core/widgets/app_button_variant.dart';
-import 'package:lingo_leap/core/widgets/mascot/hop_gaze.dart';
-import 'package:lingo_leap/core/widgets/mascot/hop_mascot.dart';
+import 'package:lingo_leap/features/lesson/presentation/widgets/celebration_mascot.dart';
 import 'package:lingo_leap/features/progress/domain/entities/lesson_reward_result.dart';
 import 'package:lingo_leap/features/progress/presentation/widgets/daily_goal_ring.dart';
 
@@ -60,12 +59,8 @@ class LessonCompleteView extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const HopMascot(
-                        width: 120,
-                        gaze: HopGaze.center,
-                        showCheeks: true,
-                      ),
-                      const SizedBox(height: AppSpacing.l),
+                      const CelebrationMascot(),
+                      const SizedBox(height: AppSpacing.m),
                       Text(
                         isCheckpoint
                             ? l10n.lessonCheckpointCompleteTitle
