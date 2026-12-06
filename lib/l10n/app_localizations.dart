@@ -628,23 +628,221 @@ abstract class AppLocalizations {
   /// **'We couldn\'t load the guidebook'**
   String get guidebookErrorTitle;
 
-  /// No description provided for @lessonPlaceholderTitle.
+  /// No description provided for @lessonLoadingLabel.
   ///
   /// In en, this message translates to:
-  /// **'Lessons are almost here'**
-  String get lessonPlaceholderTitle;
+  /// **'Loading lesson'**
+  String get lessonLoadingLabel;
 
-  /// No description provided for @lessonPlaceholderMessage.
+  /// No description provided for @lessonErrorTitle.
   ///
   /// In en, this message translates to:
-  /// **'The lesson player arrives in the next update.'**
-  String get lessonPlaceholderMessage;
+  /// **'We couldn\'t load this lesson'**
+  String get lessonErrorTitle;
 
-  /// No description provided for @lessonPlaceholderClose.
+  /// No description provided for @lessonEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No exercises available'**
+  String get lessonEmptyTitle;
+
+  /// No description provided for @lessonEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson does not have playable exercises yet.'**
+  String get lessonEmptyMessage;
+
+  /// No description provided for @lessonBackToPath.
+  ///
+  /// In en, this message translates to:
+  /// **'BACK TO PATH'**
+  String get lessonBackToPath;
+
+  /// No description provided for @lessonClose.
   ///
   /// In en, this message translates to:
   /// **'Close lesson'**
-  String get lessonPlaceholderClose;
+  String get lessonClose;
+
+  /// No description provided for @lessonProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson progress: {percent}%'**
+  String lessonProgressLabel(int percent);
+
+  /// No description provided for @lessonRetryBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PREVIOUS MISTAKE'**
+  String get lessonRetryBadge;
+
+  /// No description provided for @lessonCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'CHECK'**
+  String get lessonCheck;
+
+  /// No description provided for @lessonContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTINUE'**
+  String get lessonContinue;
+
+  /// No description provided for @lessonMcqInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the correct image'**
+  String get lessonMcqInstruction;
+
+  /// No description provided for @lessonWordBankInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate this sentence'**
+  String get lessonWordBankInstruction;
+
+  /// No description provided for @lessonWordBankPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap words below to build your answer'**
+  String get lessonWordBankPlaceholder;
+
+  /// No description provided for @lessonMatchPairsInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the matching pairs'**
+  String get lessonMatchPairsInstruction;
+
+  /// No description provided for @lessonFeedbackCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Nicely done!'**
+  String get lessonFeedbackCorrect;
+
+  /// No description provided for @lessonFeedbackCombo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in a row!'**
+  String lessonFeedbackCombo(int count);
+
+  /// No description provided for @lessonFeedbackTypo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch out for a small typo:'**
+  String get lessonFeedbackTypo;
+
+  /// No description provided for @lessonFeedbackWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite'**
+  String get lessonFeedbackWrong;
+
+  /// No description provided for @lessonFeedbackExpectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer:'**
+  String get lessonFeedbackExpectedLabel;
+
+  /// No description provided for @lessonQuitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait, don’t go!'**
+  String get lessonQuitTitle;
+
+  /// No description provided for @lessonQuitMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll lose your progress in this lesson if you quit now.'**
+  String get lessonQuitMessage;
+
+  /// No description provided for @lessonQuitKeepLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'KEEP LEARNING'**
+  String get lessonQuitKeepLearning;
+
+  /// No description provided for @lessonQuitEndSession.
+  ///
+  /// In en, this message translates to:
+  /// **'END SESSION'**
+  String get lessonQuitEndSession;
+
+  /// No description provided for @lessonCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson complete!'**
+  String get lessonCompleteTitle;
+
+  /// No description provided for @lessonCheckpointCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit checkpoint passed!'**
+  String get lessonCheckpointCompleteTitle;
+
+  /// No description provided for @lessonCompleteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished {title}.'**
+  String lessonCompleteSubtitle(String title);
+
+  /// No description provided for @lessonStatAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get lessonStatAccuracy;
+
+  /// No description provided for @lessonStatTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get lessonStatTime;
+
+  /// No description provided for @lessonStatExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get lessonStatExercises;
+
+  /// No description provided for @lessonSaveProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your progress'**
+  String get lessonSaveProgressTitle;
+
+  /// No description provided for @lessonSaveProgressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re learning as a guest. Create an account later to back up your lessons.'**
+  String get lessonSaveProgressBody;
+
+  /// No description provided for @lessonSaveProgressAction.
+  ///
+  /// In en, this message translates to:
+  /// **'CREATE ACCOUNT'**
+  String get lessonSaveProgressAction;
+
+  /// No description provided for @lessonOutOfHeartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You ran out of hearts!'**
+  String get lessonOutOfHeartsTitle;
+
+  /// No description provided for @lessonOutOfHeartsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every mistake costs a heart. Take a breath and give this lesson another try.'**
+  String get lessonOutOfHeartsMessage;
+
+  /// No description provided for @lessonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'TRY AGAIN'**
+  String get lessonTryAgain;
+
+  /// No description provided for @lessonUnsupportedExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'This exercise type arrives in the next update.'**
+  String get lessonUnsupportedExercise;
 }
 
 class _AppLocalizationsDelegate

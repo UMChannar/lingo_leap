@@ -8,7 +8,7 @@ import 'package:lingo_leap/core/widgets/app_shell.dart';
 import 'package:lingo_leap/core/widgets/placeholder_tab_page.dart';
 import 'package:lingo_leap/features/course/presentation/pages/guidebook_page.dart';
 import 'package:lingo_leap/features/course/presentation/pages/learning_path_page.dart';
-import 'package:lingo_leap/features/course/presentation/pages/lesson_placeholder_page.dart';
+import 'package:lingo_leap/features/lesson/presentation/pages/lesson_page.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:lingo_leap/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lingo_leap/features/onboarding/presentation/pages/welcome_page.dart';
@@ -48,7 +48,7 @@ GoRouter createAppRouter(OnboardingStatusCubit status) {
                     path: Routes.lessonSegment,
                     name: Routes.lessonName,
                     parentNavigatorKey: rootNavigatorKey,
-                    builder: (context, state) => LessonPlaceholderPage(
+                    builder: (context, state) => LessonPage(
                       lessonId: state.pathParameters[Routes.lessonIdParam]!,
                     ),
                   ),

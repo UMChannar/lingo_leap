@@ -337,12 +337,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guidebookErrorTitle => 'We couldn\'t load the guidebook';
 
   @override
-  String get lessonPlaceholderTitle => 'Lessons are almost here';
+  String get lessonLoadingLabel => 'Loading lesson';
 
   @override
-  String get lessonPlaceholderMessage =>
-      'The lesson player arrives in the next update.';
+  String get lessonErrorTitle => 'We couldn\'t load this lesson';
 
   @override
-  String get lessonPlaceholderClose => 'Close lesson';
+  String get lessonEmptyTitle => 'No exercises available';
+
+  @override
+  String get lessonEmptyMessage =>
+      'This lesson does not have playable exercises yet.';
+
+  @override
+  String get lessonBackToPath => 'BACK TO PATH';
+
+  @override
+  String get lessonClose => 'Close lesson';
+
+  @override
+  String lessonProgressLabel(int percent) {
+    return 'Lesson progress: $percent%';
+  }
+
+  @override
+  String get lessonRetryBadge => 'PREVIOUS MISTAKE';
+
+  @override
+  String get lessonCheck => 'CHECK';
+
+  @override
+  String get lessonContinue => 'CONTINUE';
+
+  @override
+  String get lessonMcqInstruction => 'Select the correct image';
+
+  @override
+  String get lessonWordBankInstruction => 'Translate this sentence';
+
+  @override
+  String get lessonWordBankPlaceholder =>
+      'Tap words below to build your answer';
+
+  @override
+  String get lessonMatchPairsInstruction => 'Tap the matching pairs';
+
+  @override
+  String get lessonFeedbackCorrect => 'Nicely done!';
+
+  @override
+  String lessonFeedbackCombo(int count) {
+    return '$count in a row!';
+  }
+
+  @override
+  String get lessonFeedbackTypo => 'Watch out for a small typo:';
+
+  @override
+  String get lessonFeedbackWrong => 'Not quite';
+
+  @override
+  String get lessonFeedbackExpectedLabel => 'Correct answer:';
+
+  @override
+  String get lessonQuitTitle => 'Wait, don’t go!';
+
+  @override
+  String get lessonQuitMessage =>
+      'You’ll lose your progress in this lesson if you quit now.';
+
+  @override
+  String get lessonQuitKeepLearning => 'KEEP LEARNING';
+
+  @override
+  String get lessonQuitEndSession => 'END SESSION';
+
+  @override
+  String get lessonCompleteTitle => 'Lesson complete!';
+
+  @override
+  String get lessonCheckpointCompleteTitle => 'Unit checkpoint passed!';
+
+  @override
+  String lessonCompleteSubtitle(String title) {
+    return 'You finished $title.';
+  }
+
+  @override
+  String get lessonStatAccuracy => 'Accuracy';
+
+  @override
+  String get lessonStatTime => 'Time';
+
+  @override
+  String get lessonStatExercises => 'Exercises';
+
+  @override
+  String get lessonSaveProgressTitle => 'Save your progress';
+
+  @override
+  String get lessonSaveProgressBody =>
+      'You’re learning as a guest. Create an account later to back up your lessons.';
+
+  @override
+  String get lessonSaveProgressAction => 'CREATE ACCOUNT';
+
+  @override
+  String get lessonOutOfHeartsTitle => 'You ran out of hearts!';
+
+  @override
+  String get lessonOutOfHeartsMessage =>
+      'Every mistake costs a heart. Take a breath and give this lesson another try.';
+
+  @override
+  String get lessonTryAgain => 'TRY AGAIN';
+
+  @override
+  String get lessonUnsupportedExercise =>
+      'This exercise type arrives in the next update.';
 }

@@ -206,7 +206,61 @@
   "guidebookKeyPhrases": "Key phrases",
   "guidebookGrammarTip": "Grammar tip",
   "guidebookErrorTitle": "We couldn't load the guidebook",
-  "lessonPlaceholderTitle": "Lessons are almost here",
-  "lessonPlaceholderMessage": "The lesson player arrives in the next update.",
-  "lessonPlaceholderClose": "Close lesson"
+  "lessonLoadingLabel": "Loading lesson",
+  "lessonErrorTitle": "We couldn't load this lesson",
+  "lessonEmptyTitle": "No exercises available",
+  "lessonEmptyMessage": "This lesson does not have playable exercises yet.",
+  "lessonBackToPath": "BACK TO PATH",
+  "lessonClose": "Close lesson",
+  "lessonProgressLabel": "Lesson progress: {percent}%",
+  "@lessonProgressLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonRetryBadge": "PREVIOUS MISTAKE",
+  "lessonCheck": "CHECK",
+  "lessonContinue": "CONTINUE",
+  "lessonMcqInstruction": "Select the correct image",
+  "lessonWordBankInstruction": "Translate this sentence",
+  "lessonWordBankPlaceholder": "Tap words below to build your answer",
+  "lessonMatchPairsInstruction": "Tap the matching pairs",
+  "lessonFeedbackCorrect": "Nicely done!",
+  "lessonFeedbackCombo": "{count} in a row!",
+  "@lessonFeedbackCombo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonFeedbackTypo": "Watch out for a small typo:",
+  "lessonFeedbackWrong": "Not quite",
+  "lessonFeedbackExpectedLabel": "Correct answer:",
+  "lessonQuitTitle": "Wait, don’t go!",
+  "lessonQuitMessage": "You’ll lose your progress in this lesson if you quit now.",
+  "lessonQuitKeepLearning": "KEEP LEARNING",
+  "lessonQuitEndSession": "END SESSION",
+  "lessonCompleteTitle": "Lesson complete!",
+  "lessonCheckpointCompleteTitle": "Unit checkpoint passed!",
+  "lessonCompleteSubtitle": "You finished {title}.",
+  "@lessonCompleteSubtitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonStatAccuracy": "Accuracy",
+  "lessonStatTime": "Time",
+  "lessonStatExercises": "Exercises",
+  "lessonSaveProgressTitle": "Save your progress",
+  "lessonSaveProgressBody": "You’re learning as a guest. Create an account later to back up your lessons.",
+  "lessonSaveProgressAction": "CREATE ACCOUNT",
+  "lessonOutOfHeartsTitle": "You ran out of hearts!",
+  "lessonOutOfHeartsMessage": "Every mistake costs a heart. Take a breath and give this lesson another try.",
+  "lessonTryAgain": "TRY AGAIN",
+  "lessonUnsupportedExercise": "This exercise type arrives in the next update."
 }
