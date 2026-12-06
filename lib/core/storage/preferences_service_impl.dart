@@ -30,4 +30,22 @@ class PreferencesServiceImpl implements PreferencesService {
   @override
   Future<void> setFirstRunDone() =>
       _prefs.setBool(PreferenceKeys.firstRunDone, true);
+
+  @override
+  DateTime? get speakDisabledUntil {
+    final ms = _prefs.getInt(PreferenceKeys.speakDisabledUntil);
+    if (ms == null) return null;
+    return DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true);
+  }
+
+  @override
+  Future<void> setSpeakDisabledUntil(DateTime? value) {
+    if (value == null) {
+      return _prefs.remove(PreferenceKeys.speakDisabledUntil);
+    }
+    return _prefs.setInt(
+      PreferenceKeys.speakDisabledUntil,
+      value.toUtc().millisecondsSinceEpoch,
+    );
+  }
 }

@@ -6,6 +6,10 @@ import 'package:lingo_leap/core/constants/app_constants.dart';
 import 'package:lingo_leap/core/database/app_database.dart';
 import 'package:lingo_leap/core/database/db_change_notifier.dart';
 import 'package:lingo_leap/core/router/app_router.dart';
+import 'package:lingo_leap/core/services/device_speech_recognition_service.dart';
+import 'package:lingo_leap/core/services/flutter_text_to_speech_service.dart';
+import 'package:lingo_leap/core/services/speech_recognition_service.dart';
+import 'package:lingo_leap/core/services/text_to_speech_service.dart';
 import 'package:lingo_leap/core/storage/first_run_cleanup.dart';
 import 'package:lingo_leap/core/storage/preferences_service.dart';
 import 'package:lingo_leap/core/storage/preferences_service_impl.dart';
@@ -40,6 +44,10 @@ Future<void> configureDependencies() async {
     ..registerSingleton<Uuid>(const Uuid())
     ..registerSingleton<DbChangeNotifier>(DbChangeNotifier())
     ..registerSingleton<AssetBundle>(rootBundle)
+    ..registerLazySingleton<TextToSpeechService>(FlutterTextToSpeechService.new)
+    ..registerLazySingleton<SpeechRecognitionService>(
+      DeviceSpeechRecognitionService.new,
+    )
     ..registerLazySingleton<FirstRunCleanup>(
       () =>
           FirstRunCleanup(sl<PreferencesService>(), sl<SecureStorageService>()),
