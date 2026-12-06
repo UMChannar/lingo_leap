@@ -9,6 +9,7 @@ import 'package:lingo_leap/features/progress/domain/services/streak_service.dart
 import 'package:lingo_leap/features/progress/domain/services/xp_calculator.dart';
 import 'package:lingo_leap/features/progress/domain/usecases/buy_streak_freeze.dart';
 import 'package:lingo_leap/features/progress/domain/usecases/consume_heart.dart';
+import 'package:lingo_leap/features/progress/domain/usecases/earn_practice_heart.dart';
 import 'package:lingo_leap/features/progress/domain/usecases/get_user_progress.dart';
 import 'package:lingo_leap/features/progress/domain/usecases/record_lesson_reward.dart';
 import 'package:lingo_leap/features/progress/domain/usecases/refill_hearts_with_gems.dart';
@@ -42,6 +43,9 @@ void registerProgressFeature(GetIt sl) {
     )
     ..registerLazySingleton<ConsumeHeart>(
       () => ConsumeHeart(sl<ProgressRepository>()),
+    )
+    ..registerLazySingleton<EarnPracticeHeart>(
+      () => EarnPracticeHeart(sl<ProgressRepository>()),
     )
     ..registerLazySingleton<RecordLessonReward>(
       () => RecordLessonReward(sl<ProgressRepository>()),

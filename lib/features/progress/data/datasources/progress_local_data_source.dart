@@ -162,6 +162,52 @@ class ProgressLocalDataSource {
     }
   }
 
+  Future<int> earnPracticeHeart() async {
+    try {
+      final now = _clock.now();
+      final nextHearts = await _db.transaction((txn) async {
+        final row = await _readUserStatsRow(txn);
+        if (row == null) return HeartsCalculator.maxHearts;
+
+        final storedHearts =
+            (row['hearts'] as int?) ?? HeartsCalculator.maxHearts;
+        final storedRegenMs = row['hearts_last_regen_at'] as int?;
+        final storedRegenAt = storedRegenMs == null
+            ? null
+            : DateTime.fromMillisecondsSinceEpoch(storedRegenMs, isUtc: true);
+
+        final current = _heartsCalculator.heartsAt(
+          storedHearts: storedHearts,
+          lastRegenAt: storedRegenAt,
+          now: now,
+        );
+        final updatedHearts = (current.hearts + 1).clamp(
+          0,
+          HeartsCalculator.maxHearts,
+        );
+        final nextRegenAt = updatedHearts >= HeartsCalculator.maxHearts
+            ? null
+            : current.lastRegenAt;
+
+        await txn.update(
+          DbTables.userStats,
+          {
+            'hearts': updatedHearts,
+            'hearts_last_regen_at': nextRegenAt?.millisecondsSinceEpoch,
+            'updated_at': now.millisecondsSinceEpoch,
+          },
+          where: 'id = ?',
+          whereArgs: [row['id']],
+        );
+        return updatedHearts;
+      });
+      _notifier.notify(const {DbTables.userStats});
+      return nextHearts;
+    } on Object {
+      throw const CacheException('Could not update hearts');
+    }
+  }
+
   Future<LessonRewardResult> recordLessonReward(
     RecordLessonRewardParams params,
   ) async {

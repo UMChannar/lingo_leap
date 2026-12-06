@@ -26,6 +26,10 @@ class ProgressRepositoryImpl implements ProgressRepository {
   Future<Result<int>> consumeHeart() => guard(_localDataSource.consumeHeart);
 
   @override
+  Future<Result<int>> earnPracticeHeart() =>
+      guard(_localDataSource.earnPracticeHeart);
+
+  @override
   Future<Result<LessonRewardResult>> recordLessonReward(
     RecordLessonRewardParams params,
   ) => guard(() => _localDataSource.recordLessonReward(params));

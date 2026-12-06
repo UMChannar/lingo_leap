@@ -10,6 +10,8 @@ abstract interface class ProgressRepository {
 
   Future<Result<int>> consumeHeart();
 
+  Future<Result<int>> earnPracticeHeart();
+
   Future<Result<LessonRewardResult>> recordLessonReward(
     RecordLessonRewardParams params,
   );
