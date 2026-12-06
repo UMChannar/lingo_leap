@@ -14,6 +14,7 @@ import 'package:lingo_leap/core/storage/secure_storage_service_impl.dart';
 import 'package:lingo_leap/core/utils/clock.dart';
 import 'package:lingo_leap/core/utils/system_clock.dart';
 import 'package:lingo_leap/features/course/course_injection.dart';
+import 'package:lingo_leap/features/lesson/lesson_injection.dart';
 import 'package:lingo_leap/features/onboarding/onboarding_injection.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:path/path.dart';
@@ -46,6 +47,7 @@ Future<void> configureDependencies() async {
 
   registerOnboardingFeature(sl);
   registerCourseFeature(sl);
+  registerLessonFeature(sl);
 
   sl.registerLazySingleton<GoRouter>(
     () => createAppRouter(sl<OnboardingStatusCubit>()),
