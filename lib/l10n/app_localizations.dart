@@ -1035,6 +1035,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have 0 hearts left. Refill with gems or wait for one to regenerate.'**
   String get progressOutOfHeartsBanner;
+
+  /// No description provided for @practiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get practiceTitle;
+
+  /// No description provided for @practiceLoadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading practice hub'**
+  String get practiceLoadingLabel;
+
+  /// No description provided for @practiceErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your practice hub'**
+  String get practiceErrorTitle;
+
+  /// No description provided for @practiceEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review yet'**
+  String get practiceEmptyTitle;
+
+  /// No description provided for @practiceEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your first lesson to unlock spaced repetition, mistakes review, and your vocabulary list.'**
+  String get practiceEmptyMessage;
+
+  /// No description provided for @practiceSrsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaced repetition'**
+  String get practiceSrsTitle;
+
+  /// No description provided for @practiceSrsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{dueCount, plural, =0{Review your weakest words to stay sharp} =1{1 word due for review today} other{{dueCount} words due for review today}}'**
+  String practiceSrsSubtitle(int dueCount);
+
+  /// No description provided for @practiceStartButton.
+  ///
+  /// In en, this message translates to:
+  /// **'PRACTICE'**
+  String get practiceStartButton;
+
+  /// No description provided for @practiceMistakesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes review'**
+  String get practiceMistakesTitle;
+
+  /// No description provided for @practiceMistakesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No recent mistakes — great work!} =1{1 recent mistake to redo} other{{count} recent mistakes to redo}}'**
+  String practiceMistakesSubtitle(int count);
+
+  /// No description provided for @practiceMistakesButton.
+  ///
+  /// In en, this message translates to:
+  /// **'REVIEW MISTAKES'**
+  String get practiceMistakesButton;
+
+  /// No description provided for @practiceVocabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary'**
+  String get practiceVocabTitle;
+
+  /// No description provided for @practiceVocabSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No words learned yet} =1{1 word learned} other{{count} words learned}}'**
+  String practiceVocabSubtitle(int count);
+
+  /// No description provided for @practiceVocabButton.
+  ///
+  /// In en, this message translates to:
+  /// **'VIEW WORDS'**
+  String get practiceVocabButton;
+
+  /// No description provided for @practiceSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Word review'**
+  String get practiceSessionTitle;
+
+  /// No description provided for @practiceSessionReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'REVEAL ANSWER'**
+  String get practiceSessionReveal;
+
+  /// No description provided for @practiceSessionStillLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'STILL LEARNING'**
+  String get practiceSessionStillLearning;
+
+  /// No description provided for @practiceSessionGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'GOT IT!'**
+  String get practiceSessionGotIt;
+
+  /// No description provided for @practiceSessionCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice complete!'**
+  String get practiceSessionCompleteTitle;
+
+  /// No description provided for @practiceSessionCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You reviewed {count, plural, =1{1 word} other{{count} words}} and earned +1 heart.'**
+  String practiceSessionCompleteBody(int count);
+
+  /// No description provided for @practiceSessionEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No words to practice'**
+  String get practiceSessionEmptyTitle;
+
+  /// No description provided for @practiceSessionEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a lesson first to add words to your practice deck.'**
+  String get practiceSessionEmptyMessage;
+
+  /// No description provided for @mistakesReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes review'**
+  String get mistakesReviewTitle;
+
+  /// No description provided for @mistakesReviewEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up!'**
+  String get mistakesReviewEmptyTitle;
+
+  /// No description provided for @mistakesReviewEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no recent mistakes left to review.'**
+  String get mistakesReviewEmptyMessage;
+
+  /// No description provided for @mistakesReviewCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes cleared!'**
+  String get mistakesReviewCompleteTitle;
+
+  /// No description provided for @mistakesReviewCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice work turning tricky exercises into strengths.'**
+  String get mistakesReviewCompleteBody;
+
+  /// No description provided for @vocabularyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary'**
+  String get vocabularyTitle;
+
+  /// No description provided for @vocabularySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search words…'**
+  String get vocabularySearchHint;
+
+  /// No description provided for @vocabularyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vocabulary is empty'**
+  String get vocabularyEmptyTitle;
+
+  /// No description provided for @vocabularyEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Words from completed lessons will appear here with strength bars and audio.'**
+  String get vocabularyEmptyMessage;
+
+  /// No description provided for @vocabularyNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No words match your search.'**
+  String get vocabularyNoMatches;
+
+  /// No description provided for @vocabularyStrengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength {percent}%'**
+  String vocabularyStrengthLabel(int percent);
 }
 
 class _AppLocalizationsDelegate

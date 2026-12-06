@@ -12,6 +12,10 @@ import 'package:lingo_leap/features/lesson/presentation/pages/lesson_page.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:lingo_leap/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lingo_leap/features/onboarding/presentation/pages/welcome_page.dart';
+import 'package:lingo_leap/features/practice/presentation/pages/mistakes_review_page.dart';
+import 'package:lingo_leap/features/practice/presentation/pages/practice_page.dart';
+import 'package:lingo_leap/features/practice/presentation/pages/practice_session_page.dart';
+import 'package:lingo_leap/features/practice/presentation/pages/vocabulary_page.dart';
 
 GoRouter createAppRouter(OnboardingStatusCubit status) {
   final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -69,11 +73,27 @@ GoRouter createAppRouter(OnboardingStatusCubit status) {
               GoRoute(
                 path: Routes.practice,
                 name: Routes.practiceName,
-                builder: (context, state) => PlaceholderTabPage(
-                  icon: Icons.fitness_center_outlined,
-                  title: context.l10n.placeholderPracticeTitle,
-                  message: context.l10n.placeholderPracticeMessage,
-                ),
+                builder: (context, state) => const PracticePage(),
+                routes: [
+                  GoRoute(
+                    path: Routes.practiceSessionSegment,
+                    name: Routes.practiceSessionName,
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => const PracticeSessionPage(),
+                  ),
+                  GoRoute(
+                    path: Routes.mistakesReviewSegment,
+                    name: Routes.mistakesReviewName,
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => const MistakesReviewPage(),
+                  ),
+                  GoRoute(
+                    path: Routes.vocabularySegment,
+                    name: Routes.vocabularyName,
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => const VocabularyPage(),
+                  ),
+                ],
               ),
             ],
           ),

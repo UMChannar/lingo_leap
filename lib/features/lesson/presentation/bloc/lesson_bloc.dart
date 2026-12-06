@@ -23,6 +23,10 @@ import 'package:lingo_leap/features/lesson/domain/usecases/mark_lesson_started.d
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_event.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_phase.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_state.dart';
+import 'package:lingo_leap/features/practice/domain/entities/practice_params.dart';
+import 'package:lingo_leap/features/practice/domain/services/lesson_word_extractor.dart';
+import 'package:lingo_leap/features/practice/domain/usecases/record_learned_words.dart';
+import 'package:lingo_leap/features/practice/domain/usecases/record_mistake.dart';
 import 'package:lingo_leap/features/progress/domain/entities/lesson_reward_result.dart';
 import 'package:lingo_leap/features/progress/domain/entities/record_lesson_reward_params.dart';
 import 'package:lingo_leap/features/progress/domain/usecases/consume_heart.dart';
@@ -41,8 +45,11 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     this._answerChecker,
     this._ttsService,
     this._speechService,
-    this._clock,
-  ) : super(const LessonState()) {
+    this._clock, [
+    this._recordMistake,
+    this._recordLearnedWords,
+    this._wordExtractor = const LessonWordExtractor(),
+  ]) : super(const LessonState()) {
     on<LessonStarted>(_onStarted, transformer: restartable());
     on<LessonRetried>(_onRetried, transformer: restartable());
     on<McqOptionSelected>(_onMcqOptionSelected);
@@ -73,6 +80,9 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
   final TextToSpeechService _ttsService;
   final SpeechRecognitionService _speechService;
   final Clock _clock;
+  final RecordMistake? _recordMistake;
+  final RecordLearnedWords? _recordLearnedWords;
+  final LessonWordExtractor _wordExtractor;
 
   Future<void> _onStarted(
     LessonStarted event,
@@ -341,6 +351,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     final remainingHearts = state.hearts > 0 ? state.hearts - 1 : 0;
     final nextMistakes = state.mistakes + 1;
     unawaited(_consumeHeart(const NoParams()));
+    _trackMistake(exercise.id);
     emit(
       state.copyWith(
         hearts: remainingHearts,
@@ -571,6 +582,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     } else {
       final remainingHearts = state.hearts > 0 ? state.hearts - 1 : 0;
       unawaited(_consumeHeart(const NoParams()));
+      _trackMistake(exercise.id);
       emit(
         state.copyWith(
           phase: LessonPhase.feedback,
@@ -657,6 +669,14 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
             'Could not record lesson rewards: ${failure.message}',
           );
       }
+      final words = _wordExtractor.extract(content.exercises);
+      if (words.isNotEmpty && _recordLearnedWords != null) {
+        unawaited(
+          _recordLearnedWords(
+            RecordLearnedWordsParams(courseId: content.courseId, words: words),
+          ),
+        );
+      }
     }
     final startedAt = state.startedAt ?? _clock.now();
     final elapsed = _clock.now().difference(startedAt);
@@ -702,6 +722,21 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
   Future<void> _stopAudioAndSpeech() async {
     await _ttsService.stop();
     await _speechService.stopListening();
+  }
+
+  void _trackMistake(String exerciseId) {
+    final content = state.content;
+    final recordMistake = _recordMistake;
+    if (content == null || recordMistake == null) return;
+    unawaited(
+      recordMistake(
+        RecordMistakeParams(
+          exerciseId: exerciseId,
+          lessonId: content.lesson.id,
+          courseId: content.courseId,
+        ),
+      ),
+    );
   }
 
   void _speakIfListenExercise(Exercise? exercise) {

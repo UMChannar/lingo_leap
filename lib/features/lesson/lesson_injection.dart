@@ -13,6 +13,8 @@ import 'package:lingo_leap/features/lesson/domain/usecases/disable_speaking_temp
 import 'package:lingo_leap/features/lesson/domain/usecases/load_lesson.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/mark_lesson_started.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_bloc.dart';
+import 'package:lingo_leap/features/practice/domain/usecases/record_learned_words.dart';
+import 'package:lingo_leap/features/practice/domain/usecases/record_mistake.dart';
 import 'package:lingo_leap/features/progress/domain/usecases/consume_heart.dart';
 import 'package:lingo_leap/features/progress/domain/usecases/get_user_progress.dart';
 import 'package:lingo_leap/features/progress/domain/usecases/record_lesson_reward.dart';
@@ -60,6 +62,8 @@ void registerLessonFeature(GetIt sl) {
         sl<TextToSpeechService>(),
         sl<SpeechRecognitionService>(),
         sl<Clock>(),
+        sl<RecordMistake>(),
+        sl<RecordLearnedWords>(),
       ),
     );
 }

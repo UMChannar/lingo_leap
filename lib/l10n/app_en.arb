@@ -367,5 +367,73 @@
     }
   },
   "progressRefillHearts": "REFILL HEARTS (50 GEMS)",
-  "progressOutOfHeartsBanner": "You have 0 hearts left. Refill with gems or wait for one to regenerate."
+  "progressOutOfHeartsBanner": "You have 0 hearts left. Refill with gems or wait for one to regenerate.",
+  "practiceTitle": "Practice",
+  "practiceLoadingLabel": "Loading practice hub",
+  "practiceErrorTitle": "We couldn't load your practice hub",
+  "practiceEmptyTitle": "Nothing to review yet",
+  "practiceEmptyMessage": "Finish your first lesson to unlock spaced repetition, mistakes review, and your vocabulary list.",
+  "practiceSrsTitle": "Spaced repetition",
+  "practiceSrsSubtitle": "{dueCount, plural, =0{Review your weakest words to stay sharp} =1{1 word due for review today} other{{dueCount} words due for review today}}",
+  "@practiceSrsSubtitle": {
+    "placeholders": {
+      "dueCount": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceStartButton": "PRACTICE",
+  "practiceMistakesTitle": "Mistakes review",
+  "practiceMistakesSubtitle": "{count, plural, =0{No recent mistakes — great work!} =1{1 recent mistake to redo} other{{count} recent mistakes to redo}}",
+  "@practiceMistakesSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceMistakesButton": "REVIEW MISTAKES",
+  "practiceVocabTitle": "Vocabulary",
+  "practiceVocabSubtitle": "{count, plural, =0{No words learned yet} =1{1 word learned} other{{count} words learned}}",
+  "@practiceVocabSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceVocabButton": "VIEW WORDS",
+  "practiceSessionTitle": "Word review",
+  "practiceSessionReveal": "REVEAL ANSWER",
+  "practiceSessionStillLearning": "STILL LEARNING",
+  "practiceSessionGotIt": "GOT IT!",
+  "practiceSessionCompleteTitle": "Practice complete!",
+  "practiceSessionCompleteBody": "You reviewed {count, plural, =1{1 word} other{{count} words}} and earned +1 heart.",
+  "@practiceSessionCompleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceSessionEmptyTitle": "No words to practice",
+  "practiceSessionEmptyMessage": "Complete a lesson first to add words to your practice deck.",
+  "mistakesReviewTitle": "Mistakes review",
+  "mistakesReviewEmptyTitle": "All caught up!",
+  "mistakesReviewEmptyMessage": "You have no recent mistakes left to review.",
+  "mistakesReviewCompleteTitle": "Mistakes cleared!",
+  "mistakesReviewCompleteBody": "Nice work turning tricky exercises into strengths.",
+  "vocabularyTitle": "Vocabulary",
+  "vocabularySearchHint": "Search words…",
+  "vocabularyEmptyTitle": "Your vocabulary is empty",
+  "vocabularyEmptyMessage": "Words from completed lessons will appear here with strength bars and audio.",
+  "vocabularyNoMatches": "No words match your search.",
+  "vocabularyStrengthLabel": "Strength {percent}%",
+  "@vocabularyStrengthLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

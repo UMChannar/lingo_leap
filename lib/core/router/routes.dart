@@ -10,10 +10,18 @@ abstract final class Routes {
   static const String lessonSegment = 'lesson/:lessonId';
   static const String guidebookSegment = 'unit/:unitId/guidebook';
 
+  /// Child segments under [practice].
+  static const String practiceSessionSegment = 'session';
+  static const String mistakesReviewSegment = 'mistakes';
+  static const String vocabularySegment = 'vocabulary';
+
   static const String welcomeName = 'welcome';
   static const String onboardingName = 'onboarding';
   static const String learnName = 'learn';
   static const String practiceName = 'practice';
+  static const String practiceSessionName = 'practice_session';
+  static const String mistakesReviewName = 'mistakes_review';
+  static const String vocabularyName = 'vocabulary';
   static const String leaguesName = 'leagues';
   static const String profileName = 'profile';
   static const String lessonName = 'lesson';

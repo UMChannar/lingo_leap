@@ -585,4 +585,145 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get progressOutOfHeartsBanner =>
       'You have 0 hearts left. Refill with gems or wait for one to regenerate.';
+
+  @override
+  String get practiceTitle => 'Practice';
+
+  @override
+  String get practiceLoadingLabel => 'Loading practice hub';
+
+  @override
+  String get practiceErrorTitle => 'We couldn\'t load your practice hub';
+
+  @override
+  String get practiceEmptyTitle => 'Nothing to review yet';
+
+  @override
+  String get practiceEmptyMessage =>
+      'Finish your first lesson to unlock spaced repetition, mistakes review, and your vocabulary list.';
+
+  @override
+  String get practiceSrsTitle => 'Spaced repetition';
+
+  @override
+  String practiceSrsSubtitle(int dueCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      dueCount,
+      locale: localeName,
+      other: '$dueCount words due for review today',
+      one: '1 word due for review today',
+      zero: 'Review your weakest words to stay sharp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practiceStartButton => 'PRACTICE';
+
+  @override
+  String get practiceMistakesTitle => 'Mistakes review';
+
+  @override
+  String practiceMistakesSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recent mistakes to redo',
+      one: '1 recent mistake to redo',
+      zero: 'No recent mistakes — great work!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practiceMistakesButton => 'REVIEW MISTAKES';
+
+  @override
+  String get practiceVocabTitle => 'Vocabulary';
+
+  @override
+  String practiceVocabSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words learned',
+      one: '1 word learned',
+      zero: 'No words learned yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practiceVocabButton => 'VIEW WORDS';
+
+  @override
+  String get practiceSessionTitle => 'Word review';
+
+  @override
+  String get practiceSessionReveal => 'REVEAL ANSWER';
+
+  @override
+  String get practiceSessionStillLearning => 'STILL LEARNING';
+
+  @override
+  String get practiceSessionGotIt => 'GOT IT!';
+
+  @override
+  String get practiceSessionCompleteTitle => 'Practice complete!';
+
+  @override
+  String practiceSessionCompleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return 'You reviewed $_temp0 and earned +1 heart.';
+  }
+
+  @override
+  String get practiceSessionEmptyTitle => 'No words to practice';
+
+  @override
+  String get practiceSessionEmptyMessage =>
+      'Complete a lesson first to add words to your practice deck.';
+
+  @override
+  String get mistakesReviewTitle => 'Mistakes review';
+
+  @override
+  String get mistakesReviewEmptyTitle => 'All caught up!';
+
+  @override
+  String get mistakesReviewEmptyMessage =>
+      'You have no recent mistakes left to review.';
+
+  @override
+  String get mistakesReviewCompleteTitle => 'Mistakes cleared!';
+
+  @override
+  String get mistakesReviewCompleteBody =>
+      'Nice work turning tricky exercises into strengths.';
+
+  @override
+  String get vocabularyTitle => 'Vocabulary';
+
+  @override
+  String get vocabularySearchHint => 'Search words…';
+
+  @override
+  String get vocabularyEmptyTitle => 'Your vocabulary is empty';
+
+  @override
+  String get vocabularyEmptyMessage =>
+      'Words from completed lessons will appear here with strength bars and audio.';
+
+  @override
+  String get vocabularyNoMatches => 'No words match your search.';
+
+  @override
+  String vocabularyStrengthLabel(int percent) {
+    return 'Strength $percent%';
+  }
 }
