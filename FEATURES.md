@@ -21,23 +21,23 @@
 - [x] Vertical winding path of lesson nodes per unit
 - [x] Node states: locked / current (bouncing) / completed (crown/stars)
 - [x] Unit header: title, description, color theme, guidebook (key phrases & grammar tips)
-- [ ] Unit checkpoint test at the end of each unit (unlocks next)
+- [x] Unit checkpoint test at the end of each unit (unlocks next)
 - [ ] Top bar: streak 🔥, XP/gems 💎, hearts ❤️, language flag
 
 ## 3. Lesson Engine
 - [ ] Lesson = 10–15 exercises, mixed types
-- [ ] Progress bar at top, close (with "are you sure?" sheet)
-- [ ] Check button → feedback sheet: green (correct) / red (correct answer shown)
-- [ ] Wrong answers re-queued at end of lesson
+- [x] Progress bar at top, close (with "are you sure?" sheet)
+- [x] Check button → feedback sheet: green (correct) / red (correct answer shown)
+- [x] Wrong answers re-queued at end of lesson
 - [ ] Sound effects for correct / wrong; haptics
 - [ ] Lesson complete screen: XP earned, accuracy %, time taken, combo bonus
 - [ ] Animated celebration (Lottie / Rive mascot)
 
 ### Exercise Types
-- [ ] **Multiple choice (image)**: "Which one is 'the apple'?", 3–4 picture cards
-- [ ] **Translate (word bank)**: tap word tiles to build a sentence; tiles animate into answer row
+- [x] **Multiple choice (image)**: "Which one is 'the apple'?", 3–4 picture cards
+- [x] **Translate (word bank)**: tap word tiles to build a sentence; tiles animate into answer row
 - [ ] **Translate (typing)**: free text, lenient matching (case, punctuation, accents, typo tolerance via Levenshtein ≤1)
-- [ ] **Match pairs**: tap pairs of words (target ↔ native), 5 pairs
+- [x] **Match pairs**: tap pairs of words (target ↔ native), 5 pairs
 - [ ] **Listen & tap**: TTS plays sentence (normal + slow 🐢), build with tiles
 - [ ] **Listen & type**: type what you hear
 - [ ] **Fill in the blank**: choose missing word
@@ -148,3 +148,6 @@ exercise {
 - **Picture exercises:** `mcq_image` options store an `imageKey` from a fixed list of 17 words (`PictureKey`). M3 renders each as a Material icon on a tinted card.
 - **Derived colours (M2)** that the mockups do not define: unit 3 teal label/halo `#DDF6F3`, guidebook button `#0F968A` (border `#4CC9BC`), START text `#0D8379`, dark halo `#123330`, dark START text `#5FD9CC`; unit 1 dark halo `#1F2E14`, START text `#9BE04A`; unit 2 light halo `#EDE9FF`, START text `#5A43D6`; dark guidebook tip card background `#2E2713`, title `#FFC22E`, text `#E8DDBA`, mini cards `#121812`.
 - **Typography:** the path uses the nearest existing text styles (unit title 24 instead of 22, stat numbers 18 instead of 17, "Key phrases" 20 instead of 19, START bubble 17 instead of 16).
+- **Lesson engine (M3):** replaces `LessonPlaceholderPage` with `LessonPage` (`LessonBloc`, `LessonQueue`, `AnswerChecker` with `diacritic` + Levenshtein ≤ 1 for answers of length ≥ 3, and `ExerciseWidgetRegistry`). `LoadLesson` filters to `mcq_image`, `word_bank`, and `match_pairs` (4 exercises per lesson/checkpoint in `course.json`) until M4 adds the remaining 5 exercise widgets.
+- **Lesson progress & checkpoints (M3):** opening a lesson records `started_at` (activating the path's "JUMP BACK IN" state); completing a lesson or checkpoint updates `lesson_progress` and notifies `DbChangeNotifier`, immediately unlocking the next node or unit.
+- **Lesson completion & hearts (M3):** `LessonCompleteView` displays accuracy %, time taken, and exercise count, plus a guest "Save your progress" card after the learner's first completed lesson (tapping "Create account" shows the coming-soon snackbar until M8). XP earned, combo bonus, persistent hearts/regen, and SFX stay unticked until M5/M9; haptics are wired in M3.
