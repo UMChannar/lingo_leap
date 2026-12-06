@@ -94,4 +94,23 @@ abstract final class AppColors {
   static const Color flagInk = Color(0xFF1F2A1C);
   static const Color flagGreen = Color(0xFF2E9B4A);
   static const Color flagBorder = Color(0xFFE3E8DE);
+
+  static const Color lightWrongBackground = Color(0xFFFFE5E9);
+  static const Color lightWrongForeground = Color(0xFFB41C32);
+  static const Color darkWrongBackground = Color(0xFF38181E);
+  static const Color darkWrongForeground = Color(0xFFFF8A9A);
+
+  static const Color lightSelectionBackground = Color(0xFFE1F4FE);
+  static const Color darkSelectionBackground = Color(0xFF132B3A);
+
+  static const Color lightPictureGreenBg = Color(0xFFEAF6D9);
+  static const Color darkPictureGreenBg = Color(0xFF1F2E14);
+  static const Color lightPictureBlueBg = Color(0xFFE1F4FE);
+  static const Color darkPictureBlueBg = Color(0xFF132B3A);
+  static const Color lightPictureAmberBg = Color(0xFFFFF4D6);
+  static const Color darkPictureAmberBg = Color(0xFF2E2713);
+  static const Color lightPicturePurpleBg = Color(0xFFEDE9FF);
+  static const Color darkPicturePurpleBg = Color(0xFF2A2350);
+  static const Color lightPictureTealBg = Color(0xFFDDF6F3);
+  static const Color darkPictureTealBg = Color(0xFF123330);
 }
