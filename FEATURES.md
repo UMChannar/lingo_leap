@@ -25,7 +25,7 @@
 - [ ] Top bar: streak 🔥, XP/gems 💎, hearts ❤️, language flag
 
 ## 3. Lesson Engine
-- [ ] Lesson = 10–15 exercises, mixed types
+- [x] Lesson = 10–15 exercises, mixed types
 - [x] Progress bar at top, close (with "are you sure?" sheet)
 - [x] Check button → feedback sheet: green (correct) / red (correct answer shown)
 - [x] Wrong answers re-queued at end of lesson
@@ -36,12 +36,12 @@
 ### Exercise Types
 - [x] **Multiple choice (image)**: "Which one is 'the apple'?", 3–4 picture cards
 - [x] **Translate (word bank)**: tap word tiles to build a sentence; tiles animate into answer row
-- [ ] **Translate (typing)**: free text, lenient matching (case, punctuation, accents, typo tolerance via Levenshtein ≤1)
+- [x] **Translate (typing)**: free text, lenient matching (case, punctuation, accents, typo tolerance via Levenshtein ≤1)
 - [x] **Match pairs**: tap pairs of words (target ↔ native), 5 pairs
-- [ ] **Listen & tap**: TTS plays sentence (normal + slow 🐢), build with tiles
-- [ ] **Listen & type**: type what you hear
-- [ ] **Fill in the blank**: choose missing word
-- [ ] **Speak**: say the sentence; speech-to-text compared to target (similarity threshold), "Can't speak now" skip
+- [x] **Listen & tap**: TTS plays sentence (normal + slow 🐢), build with tiles
+- [x] **Listen & type**: type what you hear
+- [x] **Fill in the blank**: choose missing word
+- [x] **Speak**: say the sentence; speech-to-text compared to target (similarity threshold), "Can't speak now" skip
 
 ## 4. Gamification
 - [ ] **XP**: per exercise + lesson completion bonus + perfect lesson bonus
@@ -151,3 +151,5 @@ exercise {
 - **Lesson engine (M3):** replaces `LessonPlaceholderPage` with `LessonPage` (`LessonBloc`, `LessonQueue`, `AnswerChecker` with `diacritic` + Levenshtein ≤ 1 for answers of length ≥ 3, and `ExerciseWidgetRegistry`). `LoadLesson` filters to `mcq_image`, `word_bank`, and `match_pairs` (4 exercises per lesson/checkpoint in `course.json`) until M4 adds the remaining 5 exercise widgets.
 - **Lesson progress & checkpoints (M3):** opening a lesson records `started_at` (activating the path's "JUMP BACK IN" state); completing a lesson or checkpoint updates `lesson_progress` and notifies `DbChangeNotifier`, immediately unlocking the next node or unit.
 - **Lesson completion & hearts (M3):** `LessonCompleteView` displays accuracy %, time taken, and exercise count, plus a guest "Save your progress" card after the learner's first completed lesson (tapping "Create account" shows the coming-soon snackbar until M8). XP earned, combo bonus, persistent hearts/regen, and SFX stay unticked until M5/M9; haptics are wired in M3.
+- **Speech & remaining exercises (M4):** added `flutter_tts` (`TextToSpeechService`) and `speech_to_text` (`SpeechRecognitionService`) with Android/iOS mic & speech permissions. Enabled all 8 exercise types (10 mixed exercises per lesson): `TypeTranslateExerciseView`, `FillBlankExerciseView`, `ListenTapExerciseView`, `ListenTypeExerciseView`, and `SpeakExerciseView`, plus Guidebook key-phrase speaker buttons.
+- **Speaking similarity & skip (M4):** `AnswerChecker.checkSpeech` compares normalized transcripts with a 0.75 similarity threshold. Tapping "Can't speak now" stores `speak_disabled_until` (+1h in `PreferencesService`), skips remaining `SpeakExercise` items in the current queue without losing hearts, and filters them in `LoadLesson` until the hour elapses.
