@@ -50,3 +50,6 @@ env/dev.json
 
 # Design source files (Claude Design canvas export)
 /design/
+
+# Local demo screenshots and recordings
+/demo/
