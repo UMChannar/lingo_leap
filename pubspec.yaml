@@ -31,6 +31,7 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
   flutter_timezone: ^5.1.1
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -48,6 +49,9 @@ flutter:
     - assets/fonts/OFL-Fredoka.txt
     - assets/fonts/OFL-Nunito.txt
     - assets/content/es_en/course.json
+    - assets/audio/correct.wav
+    - assets/audio/wrong.wav
+    - assets/audio/complete.wav
 
   fonts:
     - family: Fredoka
