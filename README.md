@@ -12,6 +12,14 @@
 
 </div>
 
+## Download
+
+Android only: get the latest APK from the [Releases page](https://github.com/UMChannar/lingo_leap/releases/latest).
+
+1. On your phone, download `lingo-leap-<version>.apk` from the latest release.
+2. Open the file. Android will ask you to allow installing from unknown sources for your browser or file manager; allow it.
+3. Updates install over the old version and keep your progress.
+
 ## Screenshots
 
 | Learning path | Lesson engine | Practice | Leagues | Profile |
@@ -105,6 +113,28 @@ Checks:
 flutter test
 flutter analyze
 ```
+
+## Releasing
+
+Optional one-time release signing setup (without these secrets, CI builds with debug signing):
+
+1. Create an upload keystore outside the repo (alias `upload`) and back it up somewhere safe.
+2. For local signed builds, create the gitignored `android/key.properties` (`storeFile` must be an absolute path):
+
+   ```
+   storeFile=/absolute/path/to/lingo-leap-upload.jks
+   storePassword=<store password>
+   keyAlias=upload
+   keyPassword=<key password>
+   ```
+
+3. Add these repository secrets for CI: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+
+Each release:
+
+1. Bump `version:` in `pubspec.yaml` (raise the `+N` build number every time) and commit.
+2. Tag and push: `git tag vX.Y.Z`, then `git push origin main vX.Y.Z`. The tag must equal the `pubspec.yaml` version without `+N`.
+3. The GitHub Actions workflow verifies analysis + tests and publishes `lingo-leap-X.Y.Z.apk` as a GitHub Release.
 
 ## Roadmap
 
