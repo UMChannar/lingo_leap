@@ -20,6 +20,15 @@ final class SingleChoiceAnswer extends LessonAnswer {
   List<Object?> get props => [selectedOption];
 }
 
+final class TextInputAnswer extends LessonAnswer {
+  const TextInputAnswer(this.text);
+
+  final String text;
+
+  @override
+  List<Object?> get props => [text];
+}
+
 final class WordBankAnswer extends LessonAnswer {
   const WordBankAnswer(this.selectedIndices);
 

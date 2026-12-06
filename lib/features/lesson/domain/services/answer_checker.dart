@@ -45,6 +45,34 @@ class AnswerChecker {
     return AnswerResult(correct: false, typo: false, expected: expected);
   }
 
+  AnswerResult checkSpeech({
+    required String transcript,
+    required String expected,
+    double similarityThreshold = 0.75,
+  }) {
+    final normalizedInput = normalize(transcript);
+    final normalizedExpected = normalize(expected);
+    if (normalizedInput.isEmpty || normalizedExpected.isEmpty) {
+      return AnswerResult(correct: false, typo: false, expected: expected);
+    }
+
+    if (normalizedInput == normalizedExpected) {
+      return AnswerResult(correct: true, typo: false, expected: expected);
+    }
+
+    final distance = levenshtein(normalizedInput, normalizedExpected);
+    final maxLength = normalizedInput.length > normalizedExpected.length
+        ? normalizedInput.length
+        : normalizedExpected.length;
+    final similarity = 1.0 - (distance / maxLength);
+
+    return AnswerResult(
+      correct: similarity >= similarityThreshold,
+      typo: false,
+      expected: expected,
+    );
+  }
+
   int levenshtein(String a, String b) {
     if (a == b) return 0;
     if (a.isEmpty) return b.length;

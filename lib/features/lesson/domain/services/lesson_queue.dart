@@ -62,6 +62,33 @@ class LessonQueue extends Equatable {
     );
   }
 
+  LessonQueue skipSpeakingExercises() {
+    if (currentIndex >= items.length) return this;
+    final past = items.sublist(0, currentIndex);
+    final remaining = items.sublist(currentIndex);
+    final kept = <Exercise>[];
+    final skippedIds = <String>{};
+    for (final exercise in remaining) {
+      if (exercise is SpeakExercise) {
+        skippedIds.add(exercise.id);
+      } else {
+        kept.add(exercise);
+      }
+    }
+    if (skippedIds.isEmpty) return this;
+    final nextInitialCount = (initialCount - skippedIds.length).clamp(
+      0,
+      initialCount,
+    );
+    return LessonQueue(
+      items: List.unmodifiable([...past, ...kept]),
+      currentIndex: currentIndex,
+      initialCount: nextInitialCount,
+      completedCount: completedCount,
+      retriedIds: retriedIds,
+    );
+  }
+
   @override
   List<Object?> get props => [
     items,

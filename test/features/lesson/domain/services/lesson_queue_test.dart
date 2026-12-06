@@ -77,4 +77,37 @@ void main() {
     expect(done.markCorrect(), done);
     expect(done.markWrong(), done);
   });
+
+  test('skipSpeakingExercises removes current and remaining speak items', () {
+    var queue = LessonQueue.fromExercises([
+      mcqExercise,
+      speakExercise,
+      fillBlankExercise,
+      speakExercise,
+    ]);
+
+    queue = queue.markCorrect();
+    expect(queue.current, speakExercise);
+
+    queue = queue.skipSpeakingExercises();
+    expect(queue.current, fillBlankExercise);
+    expect(queue.initialCount, 3);
+    expect(queue.isComplete, isFalse);
+
+    queue = queue.markCorrect();
+    expect(queue.isComplete, isTrue);
+  });
+
+  test(
+    'skipSpeakingExercises completes queue when only speak items remain',
+    () {
+      var queue = LessonQueue.fromExercises([mcqExercise, speakExercise]);
+      queue = queue.markCorrect();
+      expect(queue.current, speakExercise);
+
+      queue = queue.skipSpeakingExercises();
+      expect(queue.isComplete, isTrue);
+      expect(queue.progress, 1.0);
+    },
+  );
 }

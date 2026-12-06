@@ -34,11 +34,37 @@ const matchPairsExercise = MatchPairsExercise(
   ],
 );
 
-const unsupportedTypeExercise = TypeTranslateExercise(
+const typeTranslateExercise = TypeTranslateExercise(
   id: 'es_en.u1.l1.e06',
   prompt: 'Hi, how are you?',
   answer: 'Hola, ¿qué tal?',
-  acceptedAnswers: [],
+  acceptedAnswers: ['Hola, ¿cómo estás?'],
+);
+
+const fillBlankExercise = FillBlankExercise(
+  id: 'es_en.u1.l1.e04',
+  prompt: '¡___ días!',
+  translation: 'Good morning!',
+  options: ['Bueno', 'Buenas', 'Buenos'],
+  answer: 'Buenos',
+);
+
+const listenTapExercise = ListenTapExercise(
+  id: 'es_en.u1.l1.e05',
+  answer: 'Buenas tardes, ¿qué tal?',
+  tiles: ['buenas', 'tardes', 'qué', 'noches', 'tal'],
+);
+
+const listenTypeExercise = ListenTypeExercise(
+  id: 'es_en.u1.l1.e08',
+  answer: 'Muchas gracias.',
+  acceptedAnswers: ['Muchas gracias'],
+);
+
+const speakExercise = SpeakExercise(
+  id: 'es_en.u1.l1.e09',
+  answer: 'Buenos días.',
+  translation: 'Good morning.',
 );
 
 const sampleLesson = CourseLesson(

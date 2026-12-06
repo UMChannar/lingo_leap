@@ -147,4 +147,39 @@ void main() {
       });
     }
   });
+
+  group('checkSpeech', () {
+    final cases =
+        <(String description, String transcript, String expected, bool ok)>[
+          ('exact match', 'Buenos días.', 'Buenos días.', true),
+          (
+            'ignores accents and punctuation',
+            'buenos dias',
+            'Buenos días.',
+            true,
+          ),
+          (
+            'accepts minor recognition drift >= 75%',
+            'bueno dias',
+            'Buenos días.',
+            true,
+          ),
+          (
+            'rejects unrelated transcript',
+            'hasta luego',
+            'Buenos días.',
+            false,
+          ),
+          ('rejects empty transcript', '   ', 'Buenos días.', false),
+        ];
+
+    for (final (desc, transcript, expected, ok) in cases) {
+      test(desc, () {
+        expect(
+          checker.checkSpeech(transcript: transcript, expected: expected),
+          AnswerResult(correct: ok, typo: false, expected: expected),
+        );
+      });
+    }
+  });
 }
