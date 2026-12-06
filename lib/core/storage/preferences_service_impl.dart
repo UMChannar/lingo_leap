@@ -48,4 +48,36 @@ class PreferencesServiceImpl implements PreferencesService {
       value.toUtc().millisecondsSinceEpoch,
     );
   }
+
+  @override
+  String get themeMode =>
+      _prefs.getString(PreferenceKeys.themeMode) ?? 'system';
+
+  @override
+  Future<void> setThemeMode(String value) =>
+      _prefs.setString(PreferenceKeys.themeMode, value);
+
+  @override
+  bool get soundEffectsEnabled =>
+      _prefs.getBool(PreferenceKeys.soundEffectsEnabled) ?? true;
+
+  @override
+  Future<void> setSoundEffectsEnabled(bool value) =>
+      _prefs.setBool(PreferenceKeys.soundEffectsEnabled, value);
+
+  @override
+  bool get speakingExercisesEnabled =>
+      _prefs.getBool(PreferenceKeys.speakingExercisesEnabled) ?? true;
+
+  @override
+  Future<void> setSpeakingExercisesEnabled(bool value) =>
+      _prefs.setBool(PreferenceKeys.speakingExercisesEnabled, value);
+
+  @override
+  bool get listeningExercisesEnabled =>
+      _prefs.getBool(PreferenceKeys.listeningExercisesEnabled) ?? true;
+
+  @override
+  Future<void> setListeningExercisesEnabled(bool value) =>
+      _prefs.setBool(PreferenceKeys.listeningExercisesEnabled, value);
 }

@@ -18,16 +18,23 @@ class LoadLesson implements UseCase<LessonContent, String> {
   Future<Result<LessonContent>> call(String lessonId) async {
     final result = await _repository.getLessonContent(lessonId);
     final disabledUntil = _preferences.speakDisabledUntil;
-    final speakingDisabled =
+    final speakingTemporarilyDisabled =
         disabledUntil != null && _clock.now().isBefore(disabledUntil);
+    final speakingAllowed =
+        _preferences.speakingExercisesEnabled && !speakingTemporarilyDisabled;
+    final listeningAllowed = _preferences.listeningExercisesEnabled;
 
     return switch (result) {
       Ok(:final value) => Ok(
         value.copyWith(
-          exercises: value.exercises
-              .where(isExerciseSupported)
-              .where((e) => !speakingDisabled || e is! SpeakExercise)
-              .toList(),
+          exercises: value.exercises.where(isExerciseSupported).where((e) {
+            if (!speakingAllowed && e is SpeakExercise) return false;
+            if (!listeningAllowed &&
+                (e is ListenTapExercise || e is ListenTypeExercise)) {
+              return false;
+            }
+            return true;
+          }).toList(),
         ),
       ),
       Err(:final failure) => Err(failure),

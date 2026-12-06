@@ -33,6 +33,8 @@ void main() {
     repository = _MockLessonRepository();
     preferences = _MockPreferencesService();
     when(() => preferences.speakDisabledUntil).thenReturn(null);
+    when(() => preferences.speakingExercisesEnabled).thenReturn(true);
+    when(() => preferences.listeningExercisesEnabled).thenReturn(true);
     useCase = LoadLesson(repository, preferences, _FixedClock(now));
   });
 
@@ -104,6 +106,35 @@ void main() {
       ]),
     );
   });
+
+  test(
+    'filters out speaking and listening exercises when disabled in settings',
+    () async {
+      when(() => preferences.speakingExercisesEnabled).thenReturn(false);
+      when(() => preferences.listeningExercisesEnabled).thenReturn(false);
+      final full = sampleLessonContent(
+        exercises: [
+          mcqExercise,
+          listenTapExercise,
+          listenTypeExercise,
+          speakExercise,
+        ],
+      );
+      when(() => repository.getLessonContent('es_en.u1.l1'))
+          .thenAnswer((_) async => Ok(full));
+
+      final result = await useCase('es_en.u1.l1');
+
+      expect(
+        result,
+        isA<Ok<LessonContent>>().having(
+          (ok) => ok.value.exercises,
+          'exercises',
+          [mcqExercise],
+        ),
+      );
+    },
+  );
 
   test('propagates repository failure', () async {
     const failure = CacheFailure('boom');
