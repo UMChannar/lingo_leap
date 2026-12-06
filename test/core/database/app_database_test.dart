@@ -16,8 +16,8 @@ Future<Set<String>> _tables(Database db) async {
 void main() {
   sqfliteFfiInit();
 
-  test('latest version is 3', () {
-    expect(Migrations.latestVersion, 3);
+  test('latest version is 4', () {
+    expect(Migrations.latestVersion, 4);
   });
 
   test('opens with user_stats table and foreign keys on', () async {
@@ -54,7 +54,7 @@ void main() {
     expect(fk.first['foreign_keys'], 1);
   });
 
-  test('a fresh open creates every v3 table', () async {
+  test('a fresh open creates every v4 table', () async {
     final db = await AppDatabase.open(
       factory: databaseFactoryFfi,
       path: inMemoryDatabasePath,
@@ -71,6 +71,8 @@ void main() {
         'content_meta',
         'lesson_progress',
         'xp_log',
+        'words',
+        'mistakes',
       ]),
     );
   });

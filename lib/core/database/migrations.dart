@@ -79,6 +79,31 @@ CREATE TABLE xp_log (
   updated_at INTEGER NOT NULL
 )''',
     ],
+    4: [
+      '''
+CREATE TABLE words (
+  id TEXT PRIMARY KEY,
+  course_id TEXT NOT NULL,
+  target TEXT NOT NULL,
+  native TEXT NOT NULL,
+  strength REAL NOT NULL DEFAULT 0.25,
+  ease REAL NOT NULL DEFAULT 2.5,
+  interval_days INTEGER NOT NULL DEFAULT 1,
+  repetitions INTEGER NOT NULL DEFAULT 0,
+  due_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+)''',
+      'CREATE INDEX idx_words_course_due ON words (course_id, due_at)',
+      '''
+CREATE TABLE mistakes (
+  exercise_id TEXT PRIMARY KEY,
+  lesson_id TEXT NOT NULL,
+  course_id TEXT NOT NULL,
+  wrong_count INTEGER NOT NULL DEFAULT 1,
+  last_wrong_at INTEGER NOT NULL
+)''',
+      'CREATE INDEX idx_mistakes_course_time ON mistakes (course_id, last_wrong_at DESC)',
+    ],
   };
 
   static int get latestVersion => all.keys.reduce((a, b) => a > b ? a : b);
