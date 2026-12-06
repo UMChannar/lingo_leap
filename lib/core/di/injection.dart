@@ -21,6 +21,7 @@ import 'package:lingo_leap/features/course/course_injection.dart';
 import 'package:lingo_leap/features/lesson/lesson_injection.dart';
 import 'package:lingo_leap/features/onboarding/onboarding_injection.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
+import 'package:lingo_leap/features/progress/progress_injection.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
@@ -54,6 +55,7 @@ Future<void> configureDependencies() async {
     );
 
   registerOnboardingFeature(sl);
+  registerProgressFeature(sl);
   registerCourseFeature(sl);
   registerLessonFeature(sl);
 
