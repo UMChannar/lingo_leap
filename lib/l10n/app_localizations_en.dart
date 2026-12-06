@@ -726,4 +726,114 @@ class AppLocalizationsEn extends AppLocalizations {
   String vocabularyStrengthLabel(int percent) {
     return 'Strength $percent%';
   }
+
+  @override
+  String get leaguesTitle => 'Leagues';
+
+  @override
+  String get leaguesLoadingLabel => 'Loading weekly leaderboard';
+
+  @override
+  String get leaguesErrorTitle => 'We couldn\'t load the leaderboard';
+
+  @override
+  String leaguesTierName(String tier) {
+    return '$tier League';
+  }
+
+  @override
+  String get leaguesPromotionZone => 'PROMOTION ZONE • TOP 7';
+
+  @override
+  String get leaguesDemotionZone => 'DEMOTION ZONE • BOTTOM 5';
+
+  @override
+  String get leaguesYouLabel => 'You';
+
+  @override
+  String leaguesXpLabel(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String leaguesRankSubtitle(int rank) {
+    return 'You are #$rank this week';
+  }
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileLoadingLabel => 'Loading profile';
+
+  @override
+  String get profileErrorTitle => 'We couldn\'t load your profile';
+
+  @override
+  String get profileGuestName => 'Guest Learner';
+
+  @override
+  String profileJoined(String date) {
+    return 'Joined $date';
+  }
+
+  @override
+  String get profileStatsTitle => 'Statistics';
+
+  @override
+  String get profileStatTotalXp => 'Total XP';
+
+  @override
+  String get profileStatStreak => 'Day streak';
+
+  @override
+  String get profileStatLeague => 'League';
+
+  @override
+  String get profileStatLessons => 'Lessons';
+
+  @override
+  String get profileStatWords => 'Words';
+
+  @override
+  String get profileWeeklyXpTitle => 'XP (Last 7 days)';
+
+  @override
+  String get profileAchievementsTitle => 'Achievements';
+
+  @override
+  String get achievementFirstLessonTitle => 'First Steps';
+
+  @override
+  String get achievementFirstLessonDesc => 'Complete your first lesson';
+
+  @override
+  String get achievementStreak7Title => 'Wildfire';
+
+  @override
+  String get achievementStreak7Desc => 'Reach a 7-day streak';
+
+  @override
+  String get achievementXp1000Title => 'XP Champion';
+
+  @override
+  String get achievementXp1000Desc => 'Earn 1,000 total XP';
+
+  @override
+  String get achievementLessons5Title => 'Steady Learner';
+
+  @override
+  String get achievementLessons5Desc => 'Complete 5 lessons';
+
+  @override
+  String get achievementWords20Title => 'Word Collector';
+
+  @override
+  String get achievementWords20Desc => 'Learn 20 Spanish words';
+
+  @override
+  String get achievementUnitMasterTitle => 'Unit Master';
+
+  @override
+  String get achievementUnitMasterDesc => 'Pass a unit checkpoint';
 }

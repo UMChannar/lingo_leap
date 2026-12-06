@@ -1233,6 +1233,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Strength {percent}%'**
   String vocabularyStrengthLabel(int percent);
+
+  /// No description provided for @leaguesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leagues'**
+  String get leaguesTitle;
+
+  /// No description provided for @leaguesLoadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading weekly leaderboard'**
+  String get leaguesLoadingLabel;
+
+  /// No description provided for @leaguesErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the leaderboard'**
+  String get leaguesErrorTitle;
+
+  /// No description provided for @leaguesTierName.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier} League'**
+  String leaguesTierName(String tier);
+
+  /// No description provided for @leaguesPromotionZone.
+  ///
+  /// In en, this message translates to:
+  /// **'PROMOTION ZONE • TOP 7'**
+  String get leaguesPromotionZone;
+
+  /// No description provided for @leaguesDemotionZone.
+  ///
+  /// In en, this message translates to:
+  /// **'DEMOTION ZONE • BOTTOM 5'**
+  String get leaguesDemotionZone;
+
+  /// No description provided for @leaguesYouLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get leaguesYouLabel;
+
+  /// No description provided for @leaguesXpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String leaguesXpLabel(int xp);
+
+  /// No description provided for @leaguesRankSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are #{rank} this week'**
+  String leaguesRankSubtitle(int rank);
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileLoadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading profile'**
+  String get profileLoadingLabel;
+
+  /// No description provided for @profileErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your profile'**
+  String get profileErrorTitle;
+
+  /// No description provided for @profileGuestName.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest Learner'**
+  String get profileGuestName;
+
+  /// No description provided for @profileJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {date}'**
+  String profileJoined(String date);
+
+  /// No description provided for @profileStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get profileStatsTitle;
+
+  /// No description provided for @profileStatTotalXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Total XP'**
+  String get profileStatTotalXp;
+
+  /// No description provided for @profileStatStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Day streak'**
+  String get profileStatStreak;
+
+  /// No description provided for @profileStatLeague.
+  ///
+  /// In en, this message translates to:
+  /// **'League'**
+  String get profileStatLeague;
+
+  /// No description provided for @profileStatLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get profileStatLessons;
+
+  /// No description provided for @profileStatWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get profileStatWords;
+
+  /// No description provided for @profileWeeklyXpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'XP (Last 7 days)'**
+  String get profileWeeklyXpTitle;
+
+  /// No description provided for @profileAchievementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get profileAchievementsTitle;
+
+  /// No description provided for @achievementFirstLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First Steps'**
+  String get achievementFirstLessonTitle;
+
+  /// No description provided for @achievementFirstLessonDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first lesson'**
+  String get achievementFirstLessonDesc;
+
+  /// No description provided for @achievementStreak7Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wildfire'**
+  String get achievementStreak7Title;
+
+  /// No description provided for @achievementStreak7Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a 7-day streak'**
+  String get achievementStreak7Desc;
+
+  /// No description provided for @achievementXp1000Title.
+  ///
+  /// In en, this message translates to:
+  /// **'XP Champion'**
+  String get achievementXp1000Title;
+
+  /// No description provided for @achievementXp1000Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn 1,000 total XP'**
+  String get achievementXp1000Desc;
+
+  /// No description provided for @achievementLessons5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady Learner'**
+  String get achievementLessons5Title;
+
+  /// No description provided for @achievementLessons5Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 5 lessons'**
+  String get achievementLessons5Desc;
+
+  /// No description provided for @achievementWords20Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Word Collector'**
+  String get achievementWords20Title;
+
+  /// No description provided for @achievementWords20Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn 20 Spanish words'**
+  String get achievementWords20Desc;
+
+  /// No description provided for @achievementUnitMasterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit Master'**
+  String get achievementUnitMasterTitle;
+
+  /// No description provided for @achievementUnitMasterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass a unit checkpoint'**
+  String get achievementUnitMasterDesc;
 }
 
 class _AppLocalizationsDelegate

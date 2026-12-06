@@ -435,5 +435,67 @@
         "type": "int"
       }
     }
-  }
+  },
+  "leaguesTitle": "Leagues",
+  "leaguesLoadingLabel": "Loading weekly leaderboard",
+  "leaguesErrorTitle": "We couldn't load the leaderboard",
+  "leaguesTierName": "{tier} League",
+  "@leaguesTierName": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "leaguesPromotionZone": "PROMOTION ZONE • TOP 7",
+  "leaguesDemotionZone": "DEMOTION ZONE • BOTTOM 5",
+  "leaguesYouLabel": "You",
+  "leaguesXpLabel": "{xp} XP",
+  "@leaguesXpLabel": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "leaguesRankSubtitle": "You are #{rank} this week",
+  "@leaguesRankSubtitle": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "profileTitle": "Profile",
+  "profileLoadingLabel": "Loading profile",
+  "profileErrorTitle": "We couldn't load your profile",
+  "profileGuestName": "Guest Learner",
+  "profileJoined": "Joined {date}",
+  "@profileJoined": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileStatsTitle": "Statistics",
+  "profileStatTotalXp": "Total XP",
+  "profileStatStreak": "Day streak",
+  "profileStatLeague": "League",
+  "profileStatLessons": "Lessons",
+  "profileStatWords": "Words",
+  "profileWeeklyXpTitle": "XP (Last 7 days)",
+  "profileAchievementsTitle": "Achievements",
+  "achievementFirstLessonTitle": "First Steps",
+  "achievementFirstLessonDesc": "Complete your first lesson",
+  "achievementStreak7Title": "Wildfire",
+  "achievementStreak7Desc": "Reach a 7-day streak",
+  "achievementXp1000Title": "XP Champion",
+  "achievementXp1000Desc": "Earn 1,000 total XP",
+  "achievementLessons5Title": "Steady Learner",
+  "achievementLessons5Desc": "Complete 5 lessons",
+  "achievementWords20Title": "Word Collector",
+  "achievementWords20Desc": "Learn 20 Spanish words",
+  "achievementUnitMasterTitle": "Unit Master",
+  "achievementUnitMasterDesc": "Pass a unit checkpoint"
 }

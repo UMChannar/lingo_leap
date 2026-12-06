@@ -10,6 +10,10 @@ import 'package:lingo_leap/core/widgets/loading_view.dart';
 import 'package:lingo_leap/features/course/presentation/bloc/path_bloc.dart';
 import 'package:lingo_leap/features/course/presentation/bloc/path_event.dart';
 import 'package:lingo_leap/features/course/presentation/bloc/path_state.dart';
+import 'package:lingo_leap/features/leagues/domain/entities/league_member.dart';
+import 'package:lingo_leap/features/leagues/domain/entities/league_standings.dart';
+import 'package:lingo_leap/features/leagues/domain/entities/league_tier.dart';
+import 'package:lingo_leap/features/leagues/presentation/bloc/league_cubit.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_state.dart';
 import 'package:lingo_leap/features/progress/presentation/bloc/progress_cubit.dart';
@@ -24,6 +28,8 @@ class _MockPathBloc extends MockBloc<PathEvent, PathState>
 
 class _MockProgressCubit extends MockCubit<ProgressState>
     implements ProgressCubit {}
+
+class _MockLeagueCubit extends MockCubit<LeagueState> implements LeagueCubit {}
 
 void main() {
   setUp(() {
@@ -42,6 +48,31 @@ void main() {
       initialState: const ProgressState(status: ProgressStatus.loading),
     );
     sl.registerFactory<ProgressCubit>(() => progressCubit);
+
+    final leagueCubit = _MockLeagueCubit();
+    whenListen(
+      leagueCubit,
+      const Stream<LeagueState>.empty(),
+      initialState: const LeagueState(
+        status: LeagueStatus.success,
+        standings: LeagueStandings(
+          tier: LeagueTier.bronze,
+          weekStartDate: '2026-03-09',
+          userRank: 1,
+          userZone: LeagueZone.promotion,
+          members: [
+            LeagueMember(
+              id: 'current_user',
+              name: 'You',
+              initials: 'YOU',
+              weeklyXp: 40,
+              isCurrentUser: true,
+            ),
+          ],
+        ),
+      ),
+    );
+    sl.registerFactory<LeagueCubit>(() => leagueCubit);
   });
 
   tearDown(sl.reset);
@@ -83,10 +114,7 @@ void main() {
 
     await tester.tap(find.text('Leagues'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Compete with other learners. Coming soon.'),
-      findsOneWidget,
-    );
+    expect(find.text('Bronze League'), findsOneWidget);
   });
 
   testWidgets('users who have not onboarded see Welcome', (tester) async {
