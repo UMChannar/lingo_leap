@@ -2,12 +2,16 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lingo_leap/core/error/failures.dart';
 import 'package:lingo_leap/core/error/result.dart';
+import 'package:lingo_leap/core/services/speech_recognition_service.dart';
+import 'package:lingo_leap/core/services/text_to_speech_service.dart';
+import 'package:lingo_leap/core/usecase/usecase.dart';
 import 'package:lingo_leap/core/utils/clock.dart';
 import 'package:lingo_leap/features/lesson/domain/entities/answer_result.dart';
 import 'package:lingo_leap/features/lesson/domain/entities/lesson_answer.dart';
 import 'package:lingo_leap/features/lesson/domain/entities/lesson_progress_params.dart';
 import 'package:lingo_leap/features/lesson/domain/services/answer_checker.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/complete_lesson.dart';
+import 'package:lingo_leap/features/lesson/domain/usecases/disable_speaking_temporarily.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/load_lesson.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/mark_lesson_started.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_bloc.dart';
@@ -24,6 +28,14 @@ class _MockMarkLessonStarted extends Mock implements MarkLessonStarted {}
 
 class _MockCompleteLesson extends Mock implements CompleteLesson {}
 
+class _MockDisableSpeakingTemporarily extends Mock
+    implements DisableSpeakingTemporarily {}
+
+class _MockTextToSpeechService extends Mock implements TextToSpeechService {}
+
+class _MockSpeechRecognitionService extends Mock
+    implements SpeechRecognitionService {}
+
 class _StepClock implements Clock {
   _StepClock(this.current);
 
@@ -37,30 +49,52 @@ void main() {
   late LoadLesson loadLesson;
   late MarkLessonStarted markLessonStarted;
   late CompleteLesson completeLesson;
+  late DisableSpeakingTemporarily disableSpeakingTemporarily;
+  late TextToSpeechService ttsService;
+  late SpeechRecognitionService speechService;
   late _StepClock clock;
 
   setUpAll(() {
     registerFallbackValue(
       const LessonProgressParams(lessonId: 'l', courseId: 'c'),
     );
+    registerFallbackValue(const NoParams());
   });
 
   setUp(() {
     loadLesson = _MockLoadLesson();
     markLessonStarted = _MockMarkLessonStarted();
     completeLesson = _MockCompleteLesson();
+    disableSpeakingTemporarily = _MockDisableSpeakingTemporarily();
+    ttsService = _MockTextToSpeechService();
+    speechService = _MockSpeechRecognitionService();
     clock = _StepClock(DateTime.utc(2026, 3, 1, 12));
 
     when(() => markLessonStarted(any()))
         .thenAnswer((_) async => const Ok<void>(null));
     when(() => completeLesson(any())).thenAnswer((_) async => const Ok(true));
+    when(() => disableSpeakingTemporarily(any()))
+        .thenAnswer((_) async => const Ok<void>(null));
+    when(
+      () => ttsService.speak(
+        any(),
+        languageCode: any(named: 'languageCode'),
+        slow: any(named: 'slow'),
+      ),
+    ).thenAnswer((_) async {});
+    when(() => ttsService.stop()).thenAnswer((_) async {});
+    when(() => speechService.isListening).thenReturn(false);
+    when(() => speechService.stopListening()).thenAnswer((_) async {});
   });
 
   LessonBloc buildBloc() => LessonBloc(
     loadLesson,
     markLessonStarted,
     completeLesson,
+    disableSpeakingTemporarily,
     const AnswerChecker(),
+    ttsService,
+    speechService,
     clock,
   );
 
@@ -266,6 +300,170 @@ void main() {
         bloc.state.lastResult,
         isNot(const AnswerResult(correct: true, typo: false, expected: '')),
       );
+    },
+  );
+
+  blocTest<LessonBloc, LessonState>(
+    'plays FillBlank, TypeTranslate, ListenTap and ListenType exercises',
+    build: () {
+      when(() => loadLesson('es_en.u1.l1')).thenAnswer(
+        (_) async => Ok(
+          sampleLessonContent(
+            exercises: [
+              fillBlankExercise,
+              typeTranslateExercise,
+              listenTapExercise,
+              listenTypeExercise,
+            ],
+          ),
+        ),
+      );
+      return buildBloc();
+    },
+    act: (bloc) async {
+      bloc.add(const LessonStarted('es_en.u1.l1'));
+      await Future<void>.delayed(Duration.zero);
+
+      // 1. Fill blank
+      bloc.add(const FillBlankOptionSelected('Buenos'));
+      await Future<void>.delayed(Duration.zero);
+      expect(bloc.state.canCheck, isTrue);
+      bloc.add(const AnswerSubmitted());
+      await Future<void>.delayed(Duration.zero);
+      expect(bloc.state.lastResult?.correct, isTrue);
+      bloc.add(const ContinuePressed());
+      await Future<void>.delayed(Duration.zero);
+
+      // 2. Type translate (lenient accent/punctuation + accepted answer)
+      bloc.add(const TextAnswerChanged('hola como estas'));
+      await Future<void>.delayed(Duration.zero);
+      bloc.add(const AnswerSubmitted());
+      await Future<void>.delayed(Duration.zero);
+      expect(bloc.state.lastResult?.correct, isTrue);
+      bloc.add(const ContinuePressed());
+      await Future<void>.delayed(Duration.zero);
+
+      // 3. Listen & tap (auto-plays TTS, supports slow replay)
+      bloc.add(const AudioRequested(slow: true));
+      bloc.add(const WordBankTileTapped(0)); // buenas
+      bloc.add(const WordBankTileTapped(1)); // tardes
+      bloc.add(const WordBankTileTapped(2)); // qué
+      bloc.add(const WordBankTileTapped(4)); // tal
+      await Future<void>.delayed(Duration.zero);
+      bloc.add(const AnswerSubmitted());
+      await Future<void>.delayed(Duration.zero);
+      expect(bloc.state.lastResult?.correct, isTrue);
+      bloc.add(const ContinuePressed());
+      await Future<void>.delayed(Duration.zero);
+
+      // 4. Listen & type
+      bloc.add(const TextAnswerChanged('muchas gracias'));
+      await Future<void>.delayed(Duration.zero);
+      bloc.add(const AnswerSubmitted());
+      await Future<void>.delayed(Duration.zero);
+      expect(bloc.state.lastResult?.correct, isTrue);
+      bloc.add(const ContinuePressed());
+    },
+    verify: (bloc) {
+      expect(bloc.state.phase, LessonPhase.completed);
+      verify(() => ttsService.speak(listenTapExercise.answer, slow: false))
+          .called(1);
+      verify(() => ttsService.speak(listenTapExercise.answer, slow: true))
+          .called(1);
+      verify(() => ttsService.speak(listenTypeExercise.answer, slow: false))
+          .called(1);
+    },
+  );
+
+  blocTest<LessonBloc, LessonState>(
+    'SpeakExercise records transcript via STT and evaluates similarity',
+    build: () {
+      when(() => loadLesson('es_en.u1.l1')).thenAnswer(
+        (_) async => Ok(sampleLessonContent(exercises: [speakExercise])),
+      );
+      when(
+        () => speechService.startListening(
+          onResult: any(named: 'onResult'),
+          onError: any(named: 'onError'),
+          onDone: any(named: 'onDone'),
+          localeId: any(named: 'localeId'),
+        ),
+      ).thenAnswer((invocation) async {
+        final onResult =
+            invocation.namedArguments[#onResult] as SpeechResultCallback;
+        onResult('buenos dias', true);
+        return true;
+      });
+      return buildBloc();
+    },
+    act: (bloc) async {
+      bloc.add(const LessonStarted('es_en.u1.l1'));
+      await Future<void>.delayed(Duration.zero);
+
+      bloc.add(const SpeakListenToggled());
+      await Future<void>.delayed(Duration.zero);
+      expect(bloc.state.answer, const TextInputAnswer('buenos dias'));
+      expect(bloc.state.isListening, isFalse);
+
+      bloc.add(const AnswerSubmitted());
+      await Future<void>.delayed(Duration.zero);
+      expect(bloc.state.lastResult?.correct, isTrue);
+      bloc.add(const ContinuePressed());
+    },
+    verify: (bloc) {
+      expect(bloc.state.phase, LessonPhase.completed);
+    },
+  );
+
+  blocTest<LessonBloc, LessonState>(
+    'SpeakExercise shows unavailable notice when STT fails to initialize',
+    build: () {
+      when(() => loadLesson('es_en.u1.l1')).thenAnswer(
+        (_) async => Ok(sampleLessonContent(exercises: [speakExercise])),
+      );
+      when(
+        () => speechService.startListening(
+          onResult: any(named: 'onResult'),
+          onError: any(named: 'onError'),
+          onDone: any(named: 'onDone'),
+          localeId: any(named: 'localeId'),
+        ),
+      ).thenAnswer((_) async => false);
+      return buildBloc();
+    },
+    act: (bloc) async {
+      bloc.add(const LessonStarted('es_en.u1.l1'));
+      await Future<void>.delayed(Duration.zero);
+      bloc.add(const SpeakListenToggled());
+    },
+    verify: (bloc) {
+      expect(bloc.state.isListening, isFalse);
+      expect(bloc.state.speechUnavailable, isTrue);
+    },
+  );
+
+  blocTest<LessonBloc, LessonState>(
+    'SpeakSkipped disables speaking for 1 hour and skips remaining speak exercises',
+    build: () {
+      when(() => loadLesson('es_en.u1.l1')).thenAnswer(
+        (_) async => Ok(
+          sampleLessonContent(
+            exercises: [speakExercise, fillBlankExercise, speakExercise],
+          ),
+        ),
+      );
+      return buildBloc();
+    },
+    act: (bloc) async {
+      bloc.add(const LessonStarted('es_en.u1.l1'));
+      await Future<void>.delayed(Duration.zero);
+      bloc.add(const SpeakSkipped());
+    },
+    verify: (bloc) {
+      verify(() => disableSpeakingTemporarily(any())).called(1);
+      expect(bloc.state.currentExercise, fillBlankExercise);
+      expect(bloc.state.queue.items, [fillBlankExercise]);
+      expect(bloc.state.hearts, 5);
     },
   );
 }

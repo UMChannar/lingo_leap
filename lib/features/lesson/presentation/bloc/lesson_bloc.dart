@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lingo_leap/core/constants/app_constants.dart';
 import 'package:lingo_leap/core/error/result.dart';
+import 'package:lingo_leap/core/services/speech_recognition_service.dart';
+import 'package:lingo_leap/core/services/text_to_speech_service.dart';
+import 'package:lingo_leap/core/usecase/usecase.dart';
 import 'package:lingo_leap/core/utils/app_logger.dart';
 import 'package:lingo_leap/core/utils/clock.dart';
 import 'package:lingo_leap/features/course/domain/entities/exercise.dart';
@@ -11,6 +16,7 @@ import 'package:lingo_leap/features/lesson/domain/entities/lesson_progress_param
 import 'package:lingo_leap/features/lesson/domain/services/answer_checker.dart';
 import 'package:lingo_leap/features/lesson/domain/services/lesson_queue.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/complete_lesson.dart';
+import 'package:lingo_leap/features/lesson/domain/usecases/disable_speaking_temporarily.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/load_lesson.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/mark_lesson_started.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_event.dart';
@@ -22,16 +28,26 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     this._loadLesson,
     this._markLessonStarted,
     this._completeLesson,
+    this._disableSpeakingTemporarily,
     this._answerChecker,
+    this._ttsService,
+    this._speechService,
     this._clock,
   ) : super(const LessonState()) {
     on<LessonStarted>(_onStarted, transformer: restartable());
     on<LessonRetried>(_onRetried, transformer: restartable());
     on<McqOptionSelected>(_onMcqOptionSelected);
+    on<FillBlankOptionSelected>(_onFillBlankOptionSelected);
+    on<TextAnswerChanged>(_onTextAnswerChanged);
     on<WordBankTileTapped>(_onWordBankTileTapped);
     on<WordBankSelectedRemoved>(_onWordBankSelectedRemoved);
     on<MatchTileTapped>(_onMatchTileTapped);
     on<MatchMismatchCleared>(_onMatchMismatchCleared);
+    on<AudioRequested>(_onAudioRequested);
+    on<SpeakListenToggled>(_onSpeakListenToggled);
+    on<SpeakTranscriptUpdated>(_onSpeakTranscriptUpdated);
+    on<SpeakListeningStopped>(_onSpeakListeningStopped);
+    on<SpeakSkipped>(_onSpeakSkipped, transformer: droppable());
     on<AnswerSubmitted>(_onAnswerSubmitted, transformer: droppable());
     on<ContinuePressed>(_onContinuePressed, transformer: droppable());
     on<LessonRestarted>(_onRestarted, transformer: droppable());
@@ -40,7 +56,10 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
   final LoadLesson _loadLesson;
   final MarkLessonStarted _markLessonStarted;
   final CompleteLesson _completeLesson;
+  final DisableSpeakingTemporarily _disableSpeakingTemporarily;
   final AnswerChecker _answerChecker;
+  final TextToSpeechService _ttsService;
+  final SpeechRecognitionService _speechService;
   final Clock _clock;
 
   Future<void> _onStarted(
@@ -59,6 +78,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
   }
 
   Future<void> _load(String lessonId, Emitter<LessonState> emit) async {
+    await _stopAudioAndSpeech();
     emit(LessonState(lessonId: lessonId, phase: LessonPhase.loading));
     final result = await _loadLesson(lessonId);
     switch (result) {
@@ -98,6 +118,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
             answer: _initialAnswerFor(queue.current),
           ),
         );
+        _speakIfListenExercise(queue.current);
     }
   }
 
@@ -112,14 +133,37 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     emit(state.copyWith(answer: SingleChoiceAnswer(event.optionText)));
   }
 
+  void _onFillBlankOptionSelected(
+    FillBlankOptionSelected event,
+    Emitter<LessonState> emit,
+  ) {
+    if (state.phase != LessonPhase.answering ||
+        state.currentExercise is! FillBlankExercise) {
+      return;
+    }
+    emit(state.copyWith(answer: SingleChoiceAnswer(event.optionText)));
+  }
+
+  void _onTextAnswerChanged(
+    TextAnswerChanged event,
+    Emitter<LessonState> emit,
+  ) {
+    if (state.phase != LessonPhase.answering) return;
+    final exercise = state.currentExercise;
+    if (exercise is! TypeTranslateExercise && exercise is! ListenTypeExercise) {
+      return;
+    }
+    emit(state.copyWith(answer: TextInputAnswer(event.text)));
+  }
+
   void _onWordBankTileTapped(
     WordBankTileTapped event,
     Emitter<LessonState> emit,
   ) {
     if (state.phase != LessonPhase.answering) return;
-    final exercise = state.currentExercise;
-    if (exercise is! WordBankExercise) return;
-    if (event.tileIndex < 0 || event.tileIndex >= exercise.tiles.length) return;
+    final tiles = _tilesFor(state.currentExercise);
+    if (tiles == null) return;
+    if (event.tileIndex < 0 || event.tileIndex >= tiles.length) return;
 
     final current = state.answer is WordBankAnswer
         ? (state.answer as WordBankAnswer).selectedIndices
@@ -137,10 +181,8 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     WordBankSelectedRemoved event,
     Emitter<LessonState> emit,
   ) {
-    if (state.phase != LessonPhase.answering ||
-        state.currentExercise is! WordBankExercise) {
-      return;
-    }
+    if (state.phase != LessonPhase.answering) return;
+    if (_tilesFor(state.currentExercise) == null) return;
     if (state.answer is! WordBankAnswer) return;
     final current = (state.answer as WordBankAnswer).selectedIndices;
     if (event.answerPosition < 0 || event.answerPosition >= current.length) {
@@ -300,14 +342,140 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     );
   }
 
+  Future<void> _onAudioRequested(
+    AudioRequested event,
+    Emitter<LessonState> emit,
+  ) async {
+    final text = _audioTextFor(state.currentExercise);
+    if (text == null) return;
+    await _ttsService.speak(text, slow: event.slow);
+  }
+
+  Future<void> _onSpeakListenToggled(
+    SpeakListenToggled event,
+    Emitter<LessonState> emit,
+  ) async {
+    if (state.phase != LessonPhase.answering ||
+        state.currentExercise is! SpeakExercise) {
+      return;
+    }
+
+    if (state.isListening) {
+      await _speechService.stopListening();
+      emit(state.copyWith(isListening: false));
+      return;
+    }
+
+    await _ttsService.stop();
+    emit(state.copyWith(isListening: true, speechUnavailable: false));
+
+    final started = await _speechService.startListening(
+      onResult: (transcript, isFinal) {
+        if (!isClosed) {
+          add(SpeakTranscriptUpdated(transcript));
+          if (isFinal) {
+            add(const SpeakListeningStopped());
+          }
+        }
+      },
+      onError: (_) {
+        if (!isClosed) {
+          add(const SpeakListeningStopped(hadError: true));
+        }
+      },
+      onDone: () {
+        if (!isClosed) {
+          add(const SpeakListeningStopped());
+        }
+      },
+    );
+
+    if (!started) {
+      emit(state.copyWith(isListening: false, speechUnavailable: true));
+    }
+  }
+
+  void _onSpeakTranscriptUpdated(
+    SpeakTranscriptUpdated event,
+    Emitter<LessonState> emit,
+  ) {
+    if (state.phase != LessonPhase.answering ||
+        state.currentExercise is! SpeakExercise) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        answer: TextInputAnswer(event.transcript),
+        speechUnavailable: false,
+      ),
+    );
+  }
+
+  void _onSpeakListeningStopped(
+    SpeakListeningStopped event,
+    Emitter<LessonState> emit,
+  ) {
+    if (!state.isListening && !event.hadError) return;
+    emit(
+      state.copyWith(
+        isListening: false,
+        speechUnavailable: event.hadError ? true : state.speechUnavailable,
+      ),
+    );
+  }
+
+  Future<void> _onSpeakSkipped(
+    SpeakSkipped event,
+    Emitter<LessonState> emit,
+  ) async {
+    if (state.phase != LessonPhase.answering ||
+        state.currentExercise is! SpeakExercise) {
+      return;
+    }
+    await _stopAudioAndSpeech();
+
+    final disableResult = await _disableSpeakingTemporarily(const NoParams());
+    if (disableResult case Err(:final failure)) {
+      AppLogger.warning(
+        'Could not persist speaking skip preference: ${failure.message}',
+      );
+    }
+
+    final nextQueue = state.queue.skipSpeakingExercises();
+    if (nextQueue.isComplete) {
+      await _finishLesson(nextQueue, emit);
+      return;
+    }
+
+    emit(
+      state.copyWith(
+        phase: LessonPhase.answering,
+        queue: nextQueue,
+        answer: _initialAnswerFor(nextQueue.current),
+        lastResult: null,
+        isListening: false,
+        speechUnavailable: false,
+      ),
+    );
+    _speakIfListenExercise(nextQueue.current);
+  }
+
   void _onAnswerSubmitted(AnswerSubmitted event, Emitter<LessonState> emit) {
     if (!state.canCheck) return;
     final exercise = state.currentExercise;
     if (exercise == null) return;
 
+    unawaited(_stopAudioAndSpeech());
+
     final AnswerResult result;
     switch (exercise) {
       case McqImageExercise():
+        final selected = (state.answer as SingleChoiceAnswer).selectedOption;
+        result = _answerChecker.check(
+          input: selected,
+          expected: exercise.answer,
+        );
+      case FillBlankExercise():
         final selected = (state.answer as SingleChoiceAnswer).selectedOption;
         result = _answerChecker.check(
           input: selected,
@@ -321,12 +489,34 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
           expected: exercise.answer,
           acceptedAnswers: exercise.acceptedAnswers,
         );
-      case MatchPairsExercise():
-      case TypeTranslateExercise():
       case ListenTapExercise():
+        final indices = (state.answer as WordBankAnswer).selectedIndices;
+        final assembled = indices.map((i) => exercise.tiles[i]).join(' ');
+        result = _answerChecker.check(
+          input: assembled,
+          expected: exercise.answer,
+        );
+      case TypeTranslateExercise():
+        final typed = (state.answer as TextInputAnswer).text;
+        result = _answerChecker.check(
+          input: typed,
+          expected: exercise.answer,
+          acceptedAnswers: exercise.acceptedAnswers,
+        );
       case ListenTypeExercise():
-      case FillBlankExercise():
+        final typed = (state.answer as TextInputAnswer).text;
+        result = _answerChecker.check(
+          input: typed,
+          expected: exercise.answer,
+          acceptedAnswers: exercise.acceptedAnswers,
+        );
       case SpeakExercise():
+        final transcript = (state.answer as TextInputAnswer).text;
+        result = _answerChecker.checkSpeech(
+          transcript: transcript,
+          expected: exercise.answer,
+        );
+      case MatchPairsExercise():
         return;
     }
 
@@ -336,6 +526,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
           phase: LessonPhase.feedback,
           combo: state.combo + 1,
           lastResult: result,
+          isListening: false,
         ),
       );
     } else {
@@ -347,6 +538,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
           combo: 0,
           mistakes: state.mistakes + 1,
           lastResult: result,
+          isListening: false,
         ),
       );
     }
@@ -357,6 +549,8 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
     Emitter<LessonState> emit,
   ) async {
     if (state.phase != LessonPhase.feedback) return;
+    unawaited(_stopAudioAndSpeech());
+
     if (state.hearts <= 0) {
       emit(state.copyWith(phase: LessonPhase.outOfHearts));
       return;
@@ -368,35 +562,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
         : state.queue.markWrong();
 
     if (nextQueue.isComplete) {
-      final content = state.content;
-      var isFirstLesson = false;
-      if (content != null) {
-        final saveResult = await _completeLesson(
-          LessonProgressParams(
-            lessonId: content.lesson.id,
-            courseId: content.courseId,
-          ),
-        );
-        switch (saveResult) {
-          case Ok(:final value):
-            isFirstLesson = value;
-          case Err(:final failure):
-            AppLogger.warning(
-              'Could not record lesson completion: ${failure.message}',
-            );
-        }
-      }
-      final startedAt = state.startedAt ?? _clock.now();
-      final elapsed = _clock.now().difference(startedAt);
-      emit(
-        state.copyWith(
-          phase: LessonPhase.completed,
-          queue: nextQueue,
-          lastResult: null,
-          isFirstCompletedLesson: isFirstLesson,
-          elapsed: elapsed.isNegative ? Duration.zero : elapsed,
-        ),
-      );
+      await _finishLesson(nextQueue, emit);
       return;
     }
 
@@ -406,11 +572,52 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
         queue: nextQueue,
         answer: _initialAnswerFor(nextQueue.current),
         lastResult: null,
+        isListening: false,
+        speechUnavailable: false,
+      ),
+    );
+    _speakIfListenExercise(nextQueue.current);
+  }
+
+  Future<void> _finishLesson(
+    LessonQueue nextQueue,
+    Emitter<LessonState> emit,
+  ) async {
+    final content = state.content;
+    var isFirstLesson = false;
+    if (content != null) {
+      final saveResult = await _completeLesson(
+        LessonProgressParams(
+          lessonId: content.lesson.id,
+          courseId: content.courseId,
+        ),
+      );
+      switch (saveResult) {
+        case Ok(:final value):
+          isFirstLesson = value;
+        case Err(:final failure):
+          AppLogger.warning(
+            'Could not record lesson completion: ${failure.message}',
+          );
+      }
+    }
+    final startedAt = state.startedAt ?? _clock.now();
+    final elapsed = _clock.now().difference(startedAt);
+    emit(
+      state.copyWith(
+        phase: LessonPhase.completed,
+        queue: nextQueue,
+        lastResult: null,
+        isFirstCompletedLesson: isFirstLesson,
+        elapsed: elapsed.isNegative ? Duration.zero : elapsed,
+        isListening: false,
+        speechUnavailable: false,
       ),
     );
   }
 
   void _onRestarted(LessonRestarted event, Emitter<LessonState> emit) {
+    unawaited(_stopAudioAndSpeech());
     final content = state.content;
     if (content == null || content.exercises.isEmpty) return;
     final queue = LessonQueue.fromExercises(content.exercises);
@@ -425,11 +632,53 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
         answer: _initialAnswerFor(queue.current),
       ),
     );
+    _speakIfListenExercise(queue.current);
+  }
+
+  @override
+  Future<void> close() async {
+    await _stopAudioAndSpeech();
+    return super.close();
+  }
+
+  Future<void> _stopAudioAndSpeech() async {
+    await _ttsService.stop();
+    await _speechService.stopListening();
+  }
+
+  void _speakIfListenExercise(Exercise? exercise) {
+    if (exercise is ListenTapExercise) {
+      unawaited(_ttsService.speak(exercise.answer));
+    } else if (exercise is ListenTypeExercise) {
+      unawaited(_ttsService.speak(exercise.answer));
+    }
+  }
+
+  List<String>? _tilesFor(Exercise? exercise) {
+    return switch (exercise) {
+      WordBankExercise(:final tiles) => tiles,
+      ListenTapExercise(:final tiles) => tiles,
+      _ => null,
+    };
+  }
+
+  String? _audioTextFor(Exercise? exercise) {
+    return switch (exercise) {
+      ListenTapExercise(:final answer) => answer,
+      ListenTypeExercise(:final answer) => answer,
+      SpeakExercise(:final answer) => answer,
+      _ => null,
+    };
   }
 
   LessonAnswer _initialAnswerFor(Exercise? exercise) {
-    if (exercise is MatchPairsExercise) return const MatchPairsAnswer();
-    if (exercise is WordBankExercise) return const WordBankAnswer([]);
-    return const NoAnswer();
+    return switch (exercise) {
+      MatchPairsExercise() => const MatchPairsAnswer(),
+      WordBankExercise() || ListenTapExercise() => const WordBankAnswer([]),
+      TypeTranslateExercise() ||
+      ListenTypeExercise() ||
+      SpeakExercise() => const TextInputAnswer(''),
+      McqImageExercise() || FillBlankExercise() || null => const NoAnswer(),
+    };
   }
 }

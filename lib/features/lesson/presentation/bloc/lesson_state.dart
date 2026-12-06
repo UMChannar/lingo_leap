@@ -24,6 +24,8 @@ final class LessonState extends Equatable {
     this.lastResult,
     this.isFirstCompletedLesson = false,
     this.elapsed = Duration.zero,
+    this.isListening = false,
+    this.speechUnavailable = false,
     this.failure,
   });
 
@@ -39,6 +41,8 @@ final class LessonState extends Equatable {
   final AnswerResult? lastResult;
   final bool isFirstCompletedLesson;
   final Duration elapsed;
+  final bool isListening;
+  final bool speechUnavailable;
   final Failure? failure;
 
   Exercise? get currentExercise => queue.current;
@@ -57,14 +61,16 @@ final class LessonState extends Equatable {
     final exercise = currentExercise;
     if (exercise == null) return false;
     return switch (exercise) {
-      McqImageExercise() =>
+      McqImageExercise() || FillBlankExercise() =>
         answer is SingleChoiceAnswer &&
             (answer as SingleChoiceAnswer).selectedOption.isNotEmpty,
-      WordBankExercise() =>
+      WordBankExercise() || ListenTapExercise() =>
         answer is WordBankAnswer &&
             (answer as WordBankAnswer).selectedIndices.isNotEmpty,
+      TypeTranslateExercise() || ListenTypeExercise() || SpeakExercise() =>
+        answer is TextInputAnswer &&
+            (answer as TextInputAnswer).text.trim().isNotEmpty,
       MatchPairsExercise() => false,
-      _ => false,
     };
   }
 
@@ -87,6 +93,8 @@ final class LessonState extends Equatable {
     Object? lastResult = _unset,
     bool? isFirstCompletedLesson,
     Duration? elapsed,
+    bool? isListening,
+    bool? speechUnavailable,
     Object? failure = _unset,
   }) {
     return LessonState(
@@ -109,6 +117,8 @@ final class LessonState extends Equatable {
       isFirstCompletedLesson:
           isFirstCompletedLesson ?? this.isFirstCompletedLesson,
       elapsed: elapsed ?? this.elapsed,
+      isListening: isListening ?? this.isListening,
+      speechUnavailable: speechUnavailable ?? this.speechUnavailable,
       failure: identical(failure, _unset) ? this.failure : failure as Failure?,
     );
   }
@@ -127,6 +137,8 @@ final class LessonState extends Equatable {
     lastResult,
     isFirstCompletedLesson,
     elapsed,
+    isListening,
+    speechUnavailable,
     failure,
   ];
 }

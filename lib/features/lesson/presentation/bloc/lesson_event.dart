@@ -29,6 +29,24 @@ final class McqOptionSelected extends LessonEvent {
   List<Object?> get props => [optionText];
 }
 
+final class FillBlankOptionSelected extends LessonEvent {
+  const FillBlankOptionSelected(this.optionText);
+
+  final String optionText;
+
+  @override
+  List<Object?> get props => [optionText];
+}
+
+final class TextAnswerChanged extends LessonEvent {
+  const TextAnswerChanged(this.text);
+
+  final String text;
+
+  @override
+  List<Object?> get props => [text];
+}
+
 final class WordBankTileTapped extends LessonEvent {
   const WordBankTileTapped(this.tileIndex);
 
@@ -59,6 +77,41 @@ final class MatchTileTapped extends LessonEvent {
 
 final class MatchMismatchCleared extends LessonEvent {
   const MatchMismatchCleared();
+}
+
+final class AudioRequested extends LessonEvent {
+  const AudioRequested({this.slow = false});
+
+  final bool slow;
+
+  @override
+  List<Object?> get props => [slow];
+}
+
+final class SpeakListenToggled extends LessonEvent {
+  const SpeakListenToggled();
+}
+
+final class SpeakTranscriptUpdated extends LessonEvent {
+  const SpeakTranscriptUpdated(this.transcript);
+
+  final String transcript;
+
+  @override
+  List<Object?> get props => [transcript];
+}
+
+final class SpeakListeningStopped extends LessonEvent {
+  const SpeakListeningStopped({this.hadError = false});
+
+  final bool hadError;
+
+  @override
+  List<Object?> get props => [hadError];
+}
+
+final class SpeakSkipped extends LessonEvent {
+  const SpeakSkipped();
 }
 
 final class AnswerSubmitted extends LessonEvent {

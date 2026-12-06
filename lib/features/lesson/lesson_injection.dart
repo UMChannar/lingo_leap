@@ -1,11 +1,15 @@
 import 'package:get_it/get_it.dart';
 import 'package:lingo_leap/core/database/db_change_notifier.dart';
+import 'package:lingo_leap/core/services/speech_recognition_service.dart';
+import 'package:lingo_leap/core/services/text_to_speech_service.dart';
+import 'package:lingo_leap/core/storage/preferences_service.dart';
 import 'package:lingo_leap/core/utils/clock.dart';
 import 'package:lingo_leap/features/lesson/data/datasources/lesson_local_data_source.dart';
 import 'package:lingo_leap/features/lesson/data/repositories/lesson_repository_impl.dart';
 import 'package:lingo_leap/features/lesson/domain/repositories/lesson_repository.dart';
 import 'package:lingo_leap/features/lesson/domain/services/answer_checker.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/complete_lesson.dart';
+import 'package:lingo_leap/features/lesson/domain/usecases/disable_speaking_temporarily.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/load_lesson.dart';
 import 'package:lingo_leap/features/lesson/domain/usecases/mark_lesson_started.dart';
 import 'package:lingo_leap/features/lesson/presentation/bloc/lesson_bloc.dart';
@@ -25,7 +29,11 @@ void registerLessonFeature(GetIt sl) {
     )
     ..registerLazySingleton<AnswerChecker>(() => const AnswerChecker())
     ..registerLazySingleton<LoadLesson>(
-      () => LoadLesson(sl<LessonRepository>()),
+      () => LoadLesson(
+        sl<LessonRepository>(),
+        sl<PreferencesService>(),
+        sl<Clock>(),
+      ),
     )
     ..registerLazySingleton<MarkLessonStarted>(
       () => MarkLessonStarted(sl<LessonRepository>()),
@@ -33,12 +41,18 @@ void registerLessonFeature(GetIt sl) {
     ..registerLazySingleton<CompleteLesson>(
       () => CompleteLesson(sl<LessonRepository>()),
     )
+    ..registerLazySingleton<DisableSpeakingTemporarily>(
+      () => DisableSpeakingTemporarily(sl<PreferencesService>(), sl<Clock>()),
+    )
     ..registerFactory<LessonBloc>(
       () => LessonBloc(
         sl<LoadLesson>(),
         sl<MarkLessonStarted>(),
         sl<CompleteLesson>(),
+        sl<DisableSpeakingTemporarily>(),
         sl<AnswerChecker>(),
+        sl<TextToSpeechService>(),
+        sl<SpeechRecognitionService>(),
         sl<Clock>(),
       ),
     );
