@@ -22,7 +22,7 @@
 - [x] Node states: locked / current (bouncing) / completed (crown/stars)
 - [x] Unit header: title, description, color theme, guidebook (key phrases & grammar tips)
 - [x] Unit checkpoint test at the end of each unit (unlocks next)
-- [ ] Top bar: streak 🔥, XP/gems 💎, hearts ❤️, language flag
+- [x] Top bar: streak 🔥, XP/gems 💎, hearts ❤️, language flag
 
 ## 3. Lesson Engine
 - [x] Lesson = 10–15 exercises, mixed types
@@ -30,7 +30,7 @@
 - [x] Check button → feedback sheet: green (correct) / red (correct answer shown)
 - [x] Wrong answers re-queued at end of lesson
 - [ ] Sound effects for correct / wrong; haptics
-- [ ] Lesson complete screen: XP earned, accuracy %, time taken, combo bonus
+- [x] Lesson complete screen: XP earned, accuracy %, time taken, combo bonus
 - [ ] Animated celebration (Lottie / Rive mascot)
 
 ### Exercise Types
@@ -44,14 +44,14 @@
 - [x] **Speak**: say the sentence; speech-to-text compared to target (similarity threshold), "Can't speak now" skip
 
 ## 4. Gamification
-- [ ] **XP**: per exercise + lesson completion bonus + perfect lesson bonus
-- [ ] **Daily goal** ring; goal-met celebration
-- [ ] **Streak**: +1 for each day goal met; streak calendar; streak freeze (buy with gems)
-- [ ] **Hearts**: 5 max, lose 1 per mistake, regen 1 per 4h; 0 hearts → practice to earn back or wait
-- [ ] **Gems**: earned from lessons/achievements; spend on streak freeze, heart refill
+- [x] **XP**: per exercise + lesson completion bonus + perfect lesson bonus
+- [x] **Daily goal** ring; goal-met celebration
+- [x] **Streak**: +1 for each day goal met; streak calendar; streak freeze (buy with gems)
+- [x] **Hearts**: 5 max, lose 1 per mistake, regen 1 per 4h; 0 hearts → practice to earn back or wait
+- [x] **Gems**: earned from lessons/achievements; spend on streak freeze, heart refill
 - [ ] **Leagues**: weekly leaderboard (Bronze → Silver → Gold…), groups of ~30, top 7 promote, bottom 5 demote (Cloud Function or mock bots for demo)
 - [ ] **Achievements**: First lesson, 7-day streak, 1000 XP, Perfect 10 lessons, Night owl, etc.
-- [ ] Combo counter for consecutive correct answers
+- [x] Combo counter for consecutive correct answers
 
 ## 5. Practice & Review
 - [ ] **Spaced repetition** of learned words (simplified SM-2: interval + ease per word)
@@ -153,3 +153,4 @@ exercise {
 - **Lesson completion & hearts (M3):** `LessonCompleteView` displays accuracy %, time taken, and exercise count, plus a guest "Save your progress" card after the learner's first completed lesson (tapping "Create account" shows the coming-soon snackbar until M8). XP earned, combo bonus, persistent hearts/regen, and SFX stay unticked until M5/M9; haptics are wired in M3.
 - **Speech & remaining exercises (M4):** added `flutter_tts` (`TextToSpeechService`) and `speech_to_text` (`SpeechRecognitionService`) with Android/iOS mic & speech permissions. Enabled all 8 exercise types (10 mixed exercises per lesson): `TypeTranslateExerciseView`, `FillBlankExerciseView`, `ListenTapExerciseView`, `ListenTypeExerciseView`, and `SpeakExerciseView`, plus Guidebook key-phrase speaker buttons.
 - **Speaking similarity & skip (M4):** `AnswerChecker.checkSpeech` compares normalized transcripts with a 0.75 similarity threshold. Tapping "Can't speak now" stores `speak_disabled_until` (+1h in `PreferencesService`), skips remaining `SpeakExercise` items in the current queue without losing hearts, and filters them in `LoadLesson` until the hour elapses.
+- **Gamification & progress (M5):** Migration v3 adds XP/gems/hearts/streak columns to `user_stats` and creates `xp_log` (daily local-date XP totals). `XpCalculator` (2 XP/exercise + 10/20 completion + 5 perfect + 2/5 combo bonus, 5/15 base gems + 5 perfect gems), `HeartsCalculator` (max 5, -1 per mistake, +1 per 4h, 50-gem refill), and `StreakService` (local-day streak, 30-gem freeze up to 2 held) power `ProgressCubit` (1s regen ticker) and interactive top-bar sheets (`StreakSheet` with `DailyGoalRing` + 7-day calendar, `GemsSheet`, `HeartsSheet`). `LessonBloc` persists heart loss via `ConsumeHeart` and awards XP/gems/streak via `RecordLessonReward`, displayed on `LessonCompleteView`. Practice-to-earn-hearts connects in M6.
