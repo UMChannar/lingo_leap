@@ -66,14 +66,14 @@
 - [ ] Friends: follow by username, friends' XP in a weekly list (stretch)
 
 ## 7. Notifications
-- [ ] Daily reminder at chosen time
-- [ ] Streak-at-risk reminder (evening if goal not met)
+- [x] Daily reminder at chosen time
+- [x] Streak-at-risk reminder (evening if goal not met)
 - [ ] Hearts refilled
 - [ ] League ending soon / promoted (push via FCM)
 
 ## 8. Settings
-- [ ] Daily goal, reminder time, sound effects on/off, speaking exercises on/off, listening on/off
-- [ ] Theme light/dark
+- [x] Daily goal, reminder time, sound effects on/off, speaking exercises on/off, listening on/off
+- [x] Theme light/dark
 - [ ] Account: email, password, logout, delete account
 
 ---
@@ -156,3 +156,4 @@ exercise {
 - **Gamification & progress (M5):** Migration v3 adds XP/gems/hearts/streak columns to `user_stats` and creates `xp_log` (daily local-date XP totals). `XpCalculator` (2 XP/exercise + 10/20 completion + 5 perfect + 2/5 combo bonus, 5/15 base gems + 5 perfect gems), `HeartsCalculator` (max 5, -1 per mistake, +1 per 4h, 50-gem refill), and `StreakService` (local-day streak, 30-gem freeze up to 2 held) power `ProgressCubit` (1s regen ticker) and interactive top-bar sheets (`StreakSheet` with `DailyGoalRing` + 7-day calendar, `GemsSheet`, `HeartsSheet`). `LessonBloc` persists heart loss via `ConsumeHeart` and awards XP/gems/streak via `RecordLessonReward`, displayed on `LessonCompleteView`. Practice-to-earn-hearts connects in M6.
 - **Practice & review (M6):** Migration v4 adds `words` (SM-2 strength, ease, interval_days, repetitions, due_at) and `mistakes` tables. `LessonBloc` records missed exercises via `RecordMistake` and extracts vocabulary from completed lessons via `LessonWordExtractor` + `RecordLearnedWords`. `Sm2Scheduler` drives `PracticeSessionPage` (due/weak word recall with TTS and +1 heart earned via `EarnPracticeHeart`), `MistakesReviewPage` replays and clears missed exercises, and `VocabularyPage` shows searchable learned words with color-coded strength bars and tap-to-hear TTS.
 - **Leagues, achievements & profile (M7):** Added `fl_chart` for the 7-day XP bar chart. `LeagueRules` (top 7 promote, bottom 5 demote, Bronze → Diamond) + deterministic `LeagueBotSeeder` (20 bots per week) power `LeaguesPage` from local weekly `xp_log`. `AchievementEvaluator` computes 6 milestones (First Steps, Wildfire 7-day streak, XP Champion 1000 XP, Steady Learner 5 lessons, Word Collector 20 words, Unit Master checkpoint) displayed in `AchievementsGrid` on `ProfilePage`. Friends remain unticked (stretch, local-only MVP).
+- **Settings & local notifications (M8):** Added `flutter_local_notifications`, `timezone`, and `flutter_timezone` with Android `POST_NOTIFICATIONS` permission. `LocalNotificationService` requests notification permission and schedules repeating daily + 20:00 streak-at-risk reminders. `SettingsPage` (opened from Profile header) updates daily goal, reminder time, sound/speaking/listening toggles (wired into `LoadLesson` exercise filtering), live `ThemeCubit` (System/Light/Dark), and local progress reset. Cloud account auth/FCM push remain unticked per the local-only MVP decision.
