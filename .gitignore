@@ -47,6 +47,7 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 env/dev.json
+android/key.properties
 
 # Design source files (Claude Design canvas export)
 /design/
