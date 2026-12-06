@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lingo_leap/core/constants/app_constants.dart';
 import 'package:lingo_leap/core/database/app_database.dart';
 import 'package:lingo_leap/core/database/db_change_notifier.dart';
+import 'package:lingo_leap/core/database/demo_data_seeder.dart';
 import 'package:lingo_leap/core/router/app_router.dart';
 import 'package:lingo_leap/core/services/audio_player_sound_effects_service.dart';
 import 'package:lingo_leap/core/services/device_speech_recognition_service.dart';
@@ -22,12 +23,15 @@ import 'package:lingo_leap/core/storage/secure_storage_service_impl.dart';
 import 'package:lingo_leap/core/utils/clock.dart';
 import 'package:lingo_leap/core/utils/system_clock.dart';
 import 'package:lingo_leap/features/course/course_injection.dart';
+import 'package:lingo_leap/features/leagues/domain/services/league_bot_seeder.dart';
+import 'package:lingo_leap/features/leagues/domain/services/league_rules.dart';
 import 'package:lingo_leap/features/leagues/leagues_injection.dart';
 import 'package:lingo_leap/features/lesson/lesson_injection.dart';
 import 'package:lingo_leap/features/onboarding/onboarding_injection.dart';
 import 'package:lingo_leap/features/onboarding/presentation/bloc/onboarding_status_cubit.dart';
 import 'package:lingo_leap/features/practice/practice_injection.dart';
 import 'package:lingo_leap/features/profile/profile_injection.dart';
+import 'package:lingo_leap/features/progress/domain/services/streak_service.dart';
 import 'package:lingo_leap/features/progress/progress_injection.dart';
 import 'package:lingo_leap/features/settings/settings_injection.dart';
 import 'package:path/path.dart';
@@ -74,6 +78,18 @@ Future<void> configureDependencies() async {
   registerSettingsFeature(sl);
   registerCourseFeature(sl);
   registerLessonFeature(sl);
+
+  sl.registerLazySingleton<DemoDataSeeder>(
+    () => DemoDataSeeder(
+      sl<Database>(),
+      sl<PreferencesService>(),
+      sl<DbChangeNotifier>(),
+      sl<Clock>(),
+      sl<StreakService>(),
+      sl<LeagueRules>(),
+      sl<LeagueBotSeeder>(),
+    ),
+  );
 
   sl.registerLazySingleton<GoRouter>(
     () => createAppRouter(sl<OnboardingStatusCubit>()),

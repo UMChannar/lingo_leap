@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lingo_leap/app.dart';
+import 'package:lingo_leap/core/database/demo_data_seeder.dart';
 import 'package:lingo_leap/core/di/injection.dart';
 import 'package:lingo_leap/core/services/notification_service.dart';
 import 'package:lingo_leap/core/storage/first_run_cleanup.dart';
@@ -47,6 +48,7 @@ Future<void> bootstrap() async {
   for (final course in CourseLanguage.values.where((c) => c.isAvailable)) {
     await sl<SeedCourseContent>()(course.courseId);
   }
+  await sl<DemoDataSeeder>().seedIfEmpty();
   await sl<OnboardingStatusCubit>().check();
 
   runApp(const App());
