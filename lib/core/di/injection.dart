@@ -6,10 +6,12 @@ import 'package:lingo_leap/core/constants/app_constants.dart';
 import 'package:lingo_leap/core/database/app_database.dart';
 import 'package:lingo_leap/core/database/db_change_notifier.dart';
 import 'package:lingo_leap/core/router/app_router.dart';
+import 'package:lingo_leap/core/services/audio_player_sound_effects_service.dart';
 import 'package:lingo_leap/core/services/device_speech_recognition_service.dart';
 import 'package:lingo_leap/core/services/flutter_text_to_speech_service.dart';
 import 'package:lingo_leap/core/services/local_notification_service.dart';
 import 'package:lingo_leap/core/services/notification_service.dart';
+import 'package:lingo_leap/core/services/sound_effects_service.dart';
 import 'package:lingo_leap/core/services/speech_recognition_service.dart';
 import 'package:lingo_leap/core/services/text_to_speech_service.dart';
 import 'package:lingo_leap/core/storage/first_run_cleanup.dart';
@@ -56,6 +58,9 @@ Future<void> configureDependencies() async {
       DeviceSpeechRecognitionService.new,
     )
     ..registerLazySingleton<NotificationService>(LocalNotificationService.new)
+    ..registerLazySingleton<SoundEffectsService>(
+      () => AudioPlayerSoundEffectsService(sl<PreferencesService>()),
+    )
     ..registerLazySingleton<FirstRunCleanup>(
       () =>
           FirstRunCleanup(sl<PreferencesService>(), sl<SecureStorageService>()),
