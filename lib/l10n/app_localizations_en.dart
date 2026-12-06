@@ -331,6 +331,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guidebookKeyPhrases => 'Key phrases';
 
   @override
+  String get guidebookPlayPhrase => 'Play pronunciation';
+
+  @override
   String get guidebookGrammarTip => 'Grammar tip';
 
   @override
@@ -453,6 +456,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lessonTryAgain => 'TRY AGAIN';
 
   @override
-  String get lessonUnsupportedExercise =>
-      'This exercise type arrives in the next update.';
+  String get lessonTypeTranslateInstruction => 'Type the Spanish translation';
+
+  @override
+  String get lessonTypeHint => 'Type in Spanish…';
+
+  @override
+  String get lessonFillBlankInstruction => 'Fill in the blank';
+
+  @override
+  String get lessonListenTapInstruction => 'Tap what you hear';
+
+  @override
+  String get lessonListenTypeInstruction => 'Type what you hear';
+
+  @override
+  String get lessonPlayAudio => 'Play audio';
+
+  @override
+  String get lessonPlaySlowAudio => 'Play slowly';
+
+  @override
+  String get lessonSpeakInstruction => 'Speak this sentence';
+
+  @override
+  String get lessonSpeakTapToSpeak => 'TAP TO SPEAK';
+
+  @override
+  String get lessonSpeakListening => 'Listening… tap to stop';
+
+  @override
+  String get lessonSpeakCantSpeak => 'CAN\'T SPEAK NOW';
+
+  @override
+  String get lessonSpeakUnavailable =>
+      'Microphone isn’t available right now. You can skip speaking exercises for an hour.';
+
+  @override
+  String get lessonSpeakTranscriptLabel => 'You said:';
 }

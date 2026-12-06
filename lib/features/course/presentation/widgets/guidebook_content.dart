@@ -8,9 +8,14 @@ import 'package:lingo_leap/features/course/presentation/widgets/guidebook_header
 import 'package:lingo_leap/features/course/presentation/widgets/key_phrase_list.dart';
 
 class GuidebookContent extends StatelessWidget {
-  const GuidebookContent({required this.guidebook, super.key});
+  const GuidebookContent({
+    required this.guidebook,
+    this.onPlayPhrase,
+    super.key,
+  });
 
   final UnitGuidebook guidebook;
+  final ValueChanged<String>? onPlayPhrase;
 
   static const double _verticalPadding = 20;
   static const double _gap = 14;
@@ -39,7 +44,10 @@ class GuidebookContent extends StatelessWidget {
                     child: Text(l10n.guidebookKeyPhrases, style: headingStyle),
                   ),
                   const SizedBox(height: _gap),
-                  KeyPhraseList(phrases: guidebook.keyPhrases),
+                  KeyPhraseList(
+                    phrases: guidebook.keyPhrases,
+                    onPlayPhrase: onPlayPhrase,
+                  ),
                   const SizedBox(height: _gap),
                   Padding(
                     padding: headingPadding,

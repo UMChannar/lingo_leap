@@ -23,7 +23,11 @@ class GuidebookPage extends StatelessWidget {
         body: BlocBuilder<GuidebookCubit, GuidebookState>(
           builder: (context, state) {
             if (state.status == GuidebookStatus.success) {
-              return GuidebookContent(guidebook: state.guidebook!);
+              return GuidebookContent(
+                guidebook: state.guidebook!,
+                onPlayPhrase: (phrase) =>
+                    context.read<GuidebookCubit>().speakPhrase(phrase),
+              );
             }
             return SafeArea(
               child: Column(

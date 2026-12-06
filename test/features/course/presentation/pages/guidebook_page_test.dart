@@ -51,6 +51,7 @@ void main() {
   setUp(() {
     cubit = _MockGuidebookCubit();
     when(() => cubit.load(any())).thenAnswer((_) async {});
+    when(() => cubit.speakPhrase(any())).thenAnswer((_) async {});
     sl.registerFactory<GuidebookCubit>(() => cubit);
   });
 
@@ -107,6 +108,11 @@ void main() {
       return true;
     });
     expect(bold, ['tú', 'usted']);
+
+    final speakerButtons = find.byTooltip('Play pronunciation');
+    expect(speakerButtons, findsNWidgets(3));
+    await tester.tap(speakerButtons.first);
+    verify(() => cubit.speakPhrase('Hola, ¿qué tal?')).called(1);
   });
 
   testWidgets('success renders in dark mode without errors', (tester) async {

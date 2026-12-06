@@ -248,4 +248,137 @@ void main() {
     verify(() => bloc.add(const LessonRestarted())).called(1);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'renders TypeTranslate exercise, accent helper chips and dispatches text',
+    (tester) async {
+      final queue = LessonQueue.fromExercises([typeTranslateExercise]);
+      await pumpScreen(
+        tester,
+        LessonState(
+          lessonId: 'es_en.u1.l1',
+          phase: LessonPhase.answering,
+          content: sampleLessonContent(exercises: [typeTranslateExercise]),
+          queue: queue,
+          answer: const TextInputAnswer(''),
+        ),
+        surfaceSize: const Size(360, 780),
+        textScale: 1.3,
+      );
+
+      expect(find.text('Type the Spanish translation'), findsOneWidget);
+      expect(find.text('Hi, how are you?'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'Hola');
+      verify(() => bloc.add(const TextAnswerChanged('Hola'))).called(1);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('renders FillBlank exercise and dispatches option tap', (
+    tester,
+  ) async {
+    final queue = LessonQueue.fromExercises([fillBlankExercise]);
+    await pumpScreen(
+      tester,
+      LessonState(
+        lessonId: 'es_en.u1.l1',
+        phase: LessonPhase.answering,
+        content: sampleLessonContent(exercises: [fillBlankExercise]),
+        queue: queue,
+        answer: const SingleChoiceAnswer('Buenos'),
+      ),
+      theme: AppTheme.dark,
+      surfaceSize: const Size(360, 780),
+      textScale: 1.3,
+    );
+
+    expect(find.text('Fill in the blank'), findsOneWidget);
+    expect(find.text('Good morning!'), findsOneWidget);
+    await tester.tap(find.text('Buenas'));
+    verify(() => bloc.add(const FillBlankOptionSelected('Buenas'))).called(1);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('renders ListenTap exercise and dispatches audio + tile taps', (
+    tester,
+  ) async {
+    final queue = LessonQueue.fromExercises([listenTapExercise]);
+    await pumpScreen(
+      tester,
+      LessonState(
+        lessonId: 'es_en.u1.l1',
+        phase: LessonPhase.answering,
+        content: sampleLessonContent(exercises: [listenTapExercise]),
+        queue: queue,
+        answer: const WordBankAnswer([]),
+      ),
+      surfaceSize: const Size(360, 780),
+      textScale: 1.3,
+    );
+
+    expect(find.text('Tap what you hear'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Play audio'));
+    verify(() => bloc.add(const AudioRequested())).called(1);
+
+    await tester.tap(find.bySemanticsLabel('Play slowly'));
+    verify(() => bloc.add(const AudioRequested(slow: true))).called(1);
+
+    await tester.tap(find.byKey(const ValueKey('listen_bank_0')));
+    verify(() => bloc.add(const WordBankTileTapped(0))).called(1);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('renders ListenType exercise in dark mode without overflow', (
+    tester,
+  ) async {
+    final queue = LessonQueue.fromExercises([listenTypeExercise]);
+    await pumpScreen(
+      tester,
+      LessonState(
+        lessonId: 'es_en.u1.l1',
+        phase: LessonPhase.answering,
+        content: sampleLessonContent(exercises: [listenTypeExercise]),
+        queue: queue,
+        answer: const TextInputAnswer('Muchas'),
+      ),
+      theme: AppTheme.dark,
+      surfaceSize: const Size(360, 780),
+      textScale: 1.3,
+    );
+
+    expect(find.text('Type what you hear'), findsOneWidget);
+    await tester.tap(find.text('CHECK'));
+    verify(() => bloc.add(const AnswerSubmitted())).called(1);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'renders Speak exercise, mic button, transcript and skip action',
+    (tester) async {
+      final queue = LessonQueue.fromExercises([speakExercise]);
+      await pumpScreen(
+        tester,
+        LessonState(
+          lessonId: 'es_en.u1.l1',
+          phase: LessonPhase.answering,
+          content: sampleLessonContent(exercises: [speakExercise]),
+          queue: queue,
+          answer: const TextInputAnswer('Buenos días'),
+        ),
+        surfaceSize: const Size(360, 780),
+        textScale: 1.3,
+      );
+
+      expect(find.text('Speak this sentence'), findsOneWidget);
+      expect(find.text('Buenos días.'), findsOneWidget);
+      expect(find.text('You said:'), findsOneWidget);
+
+      await tester.tap(find.text('TAP TO SPEAK'));
+      verify(() => bloc.add(const SpeakListenToggled())).called(1);
+
+      await tester.tap(find.text("CAN'T SPEAK NOW"));
+      verify(() => bloc.add(const SpeakSkipped())).called(1);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

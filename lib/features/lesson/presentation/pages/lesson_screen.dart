@@ -237,6 +237,8 @@ class _LessonActiveView extends StatelessWidget {
                           exercise: exercise,
                           answer: state.answer,
                           enabled: state.phase == LessonPhase.answering,
+                          isListening: state.isListening,
+                          speechUnavailable: state.speechUnavailable,
                         ),
                       ),
                     ),

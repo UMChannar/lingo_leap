@@ -616,6 +616,12 @@ abstract class AppLocalizations {
   /// **'Key phrases'**
   String get guidebookKeyPhrases;
 
+  /// No description provided for @guidebookPlayPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Play pronunciation'**
+  String get guidebookPlayPhrase;
+
   /// No description provided for @guidebookGrammarTip.
   ///
   /// In en, this message translates to:
@@ -838,11 +844,83 @@ abstract class AppLocalizations {
   /// **'TRY AGAIN'**
   String get lessonTryAgain;
 
-  /// No description provided for @lessonUnsupportedExercise.
+  /// No description provided for @lessonTypeTranslateInstruction.
   ///
   /// In en, this message translates to:
-  /// **'This exercise type arrives in the next update.'**
-  String get lessonUnsupportedExercise;
+  /// **'Type the Spanish translation'**
+  String get lessonTypeTranslateInstruction;
+
+  /// No description provided for @lessonTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type in Spanish…'**
+  String get lessonTypeHint;
+
+  /// No description provided for @lessonFillBlankInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the blank'**
+  String get lessonFillBlankInstruction;
+
+  /// No description provided for @lessonListenTapInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap what you hear'**
+  String get lessonListenTapInstruction;
+
+  /// No description provided for @lessonListenTypeInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what you hear'**
+  String get lessonListenTypeInstruction;
+
+  /// No description provided for @lessonPlayAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Play audio'**
+  String get lessonPlayAudio;
+
+  /// No description provided for @lessonPlaySlowAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Play slowly'**
+  String get lessonPlaySlowAudio;
+
+  /// No description provided for @lessonSpeakInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak this sentence'**
+  String get lessonSpeakInstruction;
+
+  /// No description provided for @lessonSpeakTapToSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'TAP TO SPEAK'**
+  String get lessonSpeakTapToSpeak;
+
+  /// No description provided for @lessonSpeakListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… tap to stop'**
+  String get lessonSpeakListening;
+
+  /// No description provided for @lessonSpeakCantSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'CAN\'T SPEAK NOW'**
+  String get lessonSpeakCantSpeak;
+
+  /// No description provided for @lessonSpeakUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone isn’t available right now. You can skip speaking exercises for an hour.'**
+  String get lessonSpeakUnavailable;
+
+  /// No description provided for @lessonSpeakTranscriptLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You said:'**
+  String get lessonSpeakTranscriptLabel;
 }
 
 class _AppLocalizationsDelegate

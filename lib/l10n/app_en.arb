@@ -204,6 +204,7 @@
   },
   "guidebookClose": "Close guidebook",
   "guidebookKeyPhrases": "Key phrases",
+  "guidebookPlayPhrase": "Play pronunciation",
   "guidebookGrammarTip": "Grammar tip",
   "guidebookErrorTitle": "We couldn't load the guidebook",
   "lessonLoadingLabel": "Loading lesson",
@@ -262,5 +263,17 @@
   "lessonOutOfHeartsTitle": "You ran out of hearts!",
   "lessonOutOfHeartsMessage": "Every mistake costs a heart. Take a breath and give this lesson another try.",
   "lessonTryAgain": "TRY AGAIN",
-  "lessonUnsupportedExercise": "This exercise type arrives in the next update."
+  "lessonTypeTranslateInstruction": "Type the Spanish translation",
+  "lessonTypeHint": "Type in Spanish…",
+  "lessonFillBlankInstruction": "Fill in the blank",
+  "lessonListenTapInstruction": "Tap what you hear",
+  "lessonListenTypeInstruction": "Type what you hear",
+  "lessonPlayAudio": "Play audio",
+  "lessonPlaySlowAudio": "Play slowly",
+  "lessonSpeakInstruction": "Speak this sentence",
+  "lessonSpeakTapToSpeak": "TAP TO SPEAK",
+  "lessonSpeakListening": "Listening… tap to stop",
+  "lessonSpeakCantSpeak": "CAN'T SPEAK NOW",
+  "lessonSpeakUnavailable": "Microphone isn’t available right now. You can skip speaking exercises for an hour.",
+  "lessonSpeakTranscriptLabel": "You said:"
 }

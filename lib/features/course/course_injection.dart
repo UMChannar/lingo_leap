@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:lingo_leap/core/database/db_change_notifier.dart';
+import 'package:lingo_leap/core/services/text_to_speech_service.dart';
 import 'package:lingo_leap/core/utils/clock.dart';
 import 'package:lingo_leap/features/course/data/datasources/course_content_asset_data_source.dart';
 import 'package:lingo_leap/features/course/data/datasources/course_local_data_source.dart';
@@ -54,6 +55,6 @@ void registerCourseFeature(GetIt sl) {
       ),
     )
     ..registerFactory<GuidebookCubit>(
-      () => GuidebookCubit(sl<GetUnitGuidebook>()),
+      () => GuidebookCubit(sl<GetUnitGuidebook>(), sl<TextToSpeechService>()),
     );
 }
